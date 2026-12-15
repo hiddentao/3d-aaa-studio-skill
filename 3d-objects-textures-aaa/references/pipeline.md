@@ -763,6 +763,13 @@ buffers directly, it decompresses an optimized source first with a lossless copy
 that keeps node names and vertex order; the runtime keeps the compressed file,
 so the picture the author judges is the one that ships.
 
+**The light atlas never shares a material map's UV set.** A material's colour,
+normal and roughness maps read one texture coordinate set, and the light atlas
+owns another. Audit every material before the bake and remap any map that reads
+the light atlas's set: a map bound to those coordinates is drawn through the
+atlas's layout and returns the wrong texels. The atlas is separate data, and a
+bake that overwrites a material map's coordinates corrupts the surface.
+
 ### A decal bakes with its shadow off
 
 A flat decal, stain or wear patch that dresses a surface sits in that surface's
@@ -802,6 +809,12 @@ object must also declare a regime (map, glow, sky or unlit), and every baked
 material must be dielectric with its environment off or metal with its
 reflections kept; both are code rules with tests, and both cost nothing when
 they fail.
+
+**A dark face is not automatically a bake fault.** Sample the colour map and
+the normal map before blaming the light. Painted shading stays dark through
+any bake, and a carved crease stays dark because its geometry turns it from
+the light, so measure the albedo and the shading first. Only a face that is
+bright in both maps and dark in the frame points at the bake.
 
 When a black surface reaches a drawn frame, isolate the cause before any
 other change. Swap the colour map for a plain colour: if the black goes, the
@@ -858,6 +871,38 @@ measure the gutter around each island. Ship nothing while any image's after-pad
 black share is above zero; the report's numbers decide, not how the surface
 looks at one camera. The venue's own pipeline notes name its padding tool and
 report.
+
+### Mips, filtering and alpha masks
+
+Mip maps and sampler settings decide whether a texture holds its detail at
+distance or shimmers. Audit them on the files and on the material slots, not
+on the albedo alone.
+
+- **Every compressed texture carries a full mip chain.** Check each KTX2
+  file's levelCount and payload: every level down to 1x1, no missing level, no
+  truncation. Embedded PNG or JPEG images take engine-generated mips; verify
+  that they do. Judge the chain by its levels and payload, not by the albedo's
+  black share.
+- **Set linear magnification and linear mip filtering.** Every material
+  texture slot uses LINEAR magnification and LINEAR_MIPMAP_LINEAR minification.
+  Fail nearest magnification, minification without mips, and a missing
+  sampler. Record every omitted sampler and the wrap value it relies on;
+  wrap defaults to REPEAT.
+- **Request anisotropy on slanted surfaces.** Surfaces seen at a grazing angle
+  shimmer without anisotropic filtering. A glTF sampler has no anisotropy
+  field, so the value comes from the engine loader. Verify that the loader
+  exposes an anisotropy option and that its default is not off. When the
+  engine has no option, record it as an engine requirement or a known
+  limitation, not as an asset fault, and state the quality preset's cap.
+- **Check alpha-mask coverage under mips.** If a material uses alpha mask or
+  cutout, check the mask coverage at every mip level. A mask that thins or
+  vanishes at lower mips changes the silhouette at distance.
+- **Keep light maps valid.** A two-level light map holds radiance at level 0
+  and direction at level 1 at half size. Apply padding in memory and check for
+  a mip or level defect before approval.
+- **Report the audit numbers.** Count each used texture's chain, each material
+  slot's filters and wrap, and each material's alpha mode. Compare the result
+  against the gates for mip chain and sampler filtering.
 
 ### Light every display space from the top
 
@@ -1626,6 +1671,49 @@ Check both from the geometry, before anyone judges a frame.
   top. A loop in free air is a float, and a box that clears the wall does not
   prove a round body clears it.
 
+### No coincident surfaces or z-fighting
+
+Two faces that share a plane fight for the depth test. A box audit cannot see
+them. Scan triangles in world space after node and registry placement
+transforms, and fail any exposed coincident or near-coplanar pair.
+
+- **Fail exposed coplanar and near-coplanar triangles.** Look for pairs that
+  are parallel or near-parallel, lie within a small plane gap, and overlap in
+  area in that plane. Check pairs inside one model and pairs across objects.
+  Box bounds miss self-overlaps, duplicated faces and partial face overlaps.
+- **Test visibility from the judged and play or orbit cameras.** A pair is
+  exposed when either face can be seen from a camera through open space. Cast
+  rays from each camera to the overlap. Do not infer that a pair is hidden from
+  its box. A pair behind a skirting, behind beams, behind a wall or below
+  water is not z-fighting.
+- **Double-sided materials draw both faces.** Back-to-back coplanar faces in a
+  double-sided material fight even when one face points away. Delete duplicate
+  and internal faces. Do not rely on face winding to hide them.
+- **Build joints as butt joints.** Overlapping boxes at a joint share a face
+  plane and produce duplicate coplanar faces. Cut or offset the parts so one
+  face meets the other. A small normal offset of about 1 mm is the fallback
+  when the source geometry cannot change.
+- **Separate surfaces beyond the depth precision of the worst supported path.**
+  Reversed 32-bit float depth on WebGPU and WebGL2 with EXT_clip_control
+  resolves about 1e-6 relative separation. The WebGL2 reversed-gl path without
+  EXT_clip_control resolves about 4e-5 relative separation. Set every close
+  gap for the coarser path. Exact coplanar faces fight on every path.
+- **Lift decals and thin layers, or bias their material.** A flat decal on a
+  host surface needs a real gap or a material depth bias set at creation. A
+  blended or alpha decal must set depthWrite false. Depth bias and alpha blend
+  cannot separate coplanar faces in the same draw or material; fix that
+  geometry instead.
+- **Preserve light-map UVs when editing baked geometry.** A normal offset in a
+  shipped GLB must keep every UV set, including the light-map UV1. Update each
+  recorded source hash for the edited file, and verify bake freshness.
+- **Validate the audit before trusting a zero count.** Run the triangle scan on
+  a synthetic positive pair of two coincident quads and on known hidden pairs.
+  It must report the positive pair and clear the hidden pairs. A spatial query
+  that mixes coordinate spaces or bounds can silently prune true pairs.
+- **Verify the result in frames from the judged and play cameras.** A scan is
+  necessary, not sufficient. Move or orbit the camera past each repaired view
+  and check that no flicker remains.
+
 ### The itemised inventory, and the loop that uses it
 
 The content list from Stage 0 is a list of kinds. The inventory is a list of
@@ -1763,27 +1851,53 @@ cast light where nothing stands, and no picture of the room catches it.
   away from its surface deletes the light there. A direction map from before
   a repack lands on the new islands with other surfaces' directions, and the
   surface draws holes.
-- **Clamp the baked direction to the surface's own side.** A stored direction
-  that opposes the face deletes light the radiance holds, and the surface
-  draws a hard band independent of its texture and its shadows. The engine
-  weights the map by 1 at the mesh normal unless the stored direction is more
-  than 120 degrees behind it, and by 0 at exactly 180 degrees. Where the
-  direction build finds a vector behind the surface, replace it with the
-  surface normal. Grazing directions do not blacken a surface, so do not
+- **The direction belongs to the placed object, and stays on its face's
+  side.** The direction is a unit world-space vector at each light texel, so a
+  prop baked in its own frame must have it rotated by the placement transform,
+  or the loader must do it; a direction left in the prop's frame lands on the
+  wall at the wrong angle and deletes light. The engine weights the map by
+  `(1 + s·u) / (1 + n·u)`, from 0 to 2, where `s` is the shading normal, `n`
+  the geometric normal and `u` the stored direction; the weight is 1 at the
+  mesh normal, and a direction that is merely wrong must not blacken a lit
+  face. A stored direction that opposes the face deletes light the radiance
+  holds, and the surface draws a hard band independent of its texture and its
+  shadows: a direction more than 120 degrees behind is clamped, and one at
+  exactly 180 degrees gives 0. Where the direction build finds a vector behind
+  the surface, mirror it to the surface's side; lean a near-parallel one
+  toward the normal. Grazing directions do not blacken a surface, so do not
   chase them. Read this before blaming a light or a shadow for a band that
   survives both.
-- **Validate the packed light chart, not just its layout.** A face whose
-  light-map corners collapse onto a line samples a line of the atlas; where
-  that line crosses dark texels the face draws a black patch that survives
-  every change of light, probe and camera. A headless island pack can leave
-  collapsed faces and overlapping corners without reporting failure (one
-  room build finished with 655,006 overlapping corners). After the pack,
-  check every triangle's UV area against its neighbours and check for
-  overlaps, and fail the build on either; use a pack whose result is checked
-  or a deterministic one. A blank map is the negative control only when it
-  clears both payloads: clearing the radiance alone leaves the direction
-  the engine still multiplies in. Clear both, or disable the map through a
-  switch proven to change the image, before calling the result a proof.
+- **Give every triangle unique light-UV space.** Deduplicate vertices before
+  charting, then pack with no overlapping charts and no zero-area or collapsed
+  triangles. On a shared page, uniqueness holds across every model: two props
+  that overlap sample one texel, and one takes the other's light. A face whose
+  light-map corners collapse onto a line samples a line of the atlas, and the
+  black patch that follows survives every change of light, probe and camera.
+  A headless island pack can leave collapsed faces and overlapping corners
+  without reporting failure (one room build finished with 655,006 overlapping
+  corners). Detection does not repair: audit after packing and abort the bake
+  on any overlap or collapse, listing the triangle pairs, and keep a separate
+  repair step for an atlas that already failed. A repair that runs in place of
+  the audit hides the next fault. Use a pack whose result is checked or a
+  deterministic one.
+- **Chart the mesh that ships, or re-project it.** Build the light chart after
+  the model is simplified, or re-project the chart onto the simplified mesh.
+  A decimation after the chart is built folds the interpolated UVs, and the
+  folded chart overlaps where the surface is flat and visible. Verify the
+  chart on the mesh that ships, not on the source before simplification.
+- **Match vertices and triangles by position across a simplification.**
+  Simplifiers and optimizers do not preserve index order, so a tool that maps
+  or restores light UVs across a simplification step must match vertices and
+  triangles by position, never by index.
+- **A plane grouping cannot separate coplanar self-overlaps.** A triangle
+  that still folds onto its own plane after a height-field or planar chart
+  needs its own UV corners in reserved chart space. Grouping faces by plane is
+  not enough, and moving a shared corner reshapes its neighbours.
+- **Prove the map's effect with a blank or a switch, and clear both payloads.**
+  A blank map is the negative control only when it clears both payloads:
+  clearing the radiance alone leaves the direction the engine still
+  multiplies in. Clear both, or disable the map through a switch proven to
+  change the image, before calling the result a proof.
 - **Give every object the same texel density before the pack.** A pack that
   mixes UVs from two scales lets the object measured in the larger unit take
   the page and shrinks every other object's chart. Measure each object's
@@ -1806,6 +1920,11 @@ cast light where nothing stands, and no picture of the room catches it.
   room's figures.
 - Pad charts by at least 2 texels at the lowest light-map resolution the mesh
   will use, and about 4 when the map is block-compressed (Unity; Epic).
+- **State the island gap in baked-map texels at the shipped size.** A pack
+  margin shrinks with the final scale, so a gap that is safe before packing
+  may be below a texel after it. Hold the gap at the smallest sampled page,
+  which can be half the size of the radiance page, and never rely on the
+  loader's padding ring to hide a collision.
 - Keep neighbouring surfaces within a factor of 2 in light-map density.
   Frostbite's preview works best with "relatively consistent texel density over
   the scene", and a prop at a quarter of the density of the floor under it
@@ -1818,13 +1937,152 @@ cast light where nothing stands, and no picture of the room catches it.
   wider unlit region keeps its black centre, so sample every prop's light UVs
   in the shipped radiance and ship nothing until none returns zero.
 - **The compose floors every texel and fills the direction outside the
-  surface.** An encoded black still draws as a black patch, so raise every
+  surface.** The encoder's near-black line is about 0.0024 in decoded linear
+  light, between sRGB bytes 7 and 8, and a texel below it draws black at the
+  venue's exposure; an encoded black still draws as a black patch. A bake
+  keeps a bounce or an occluded ambient source, so the page carries light on
+  its own, or it writes a calibrated per-page floor and states the intensity
+  convention it uses (the map scale times the material intensity). Raise every
   page texel to at least one encoded byte above the black threshold (about
-  sRGB 8), and fill the direction outside the surface. A crevice or a face
-  with wrong light UVs then reads as deep shade, never black. The floor is a
-  guard at the encoding step, not a look control.
+  sRGB 8) as a guard at the encoding step, and fill the direction outside the
+  surface; a crevice or a face with wrong light UVs then reads as deep shade,
+  never black. A renderer-side minimum is a fallback for a page that cannot be
+  baked again, not the primary fix: it hides a dark page and moves every
+  surface the map lights.
 - Spend the map where the light changes fast and the camera looks; surfaces the
   player never sees take the lowest density (Epic).
+
+### Bake correctness
+
+Check these before any radiance bake is traced, and again before its output is
+judged. Each one fails in a way that no light or texture change can repair.
+
+1. **Bind every texture node to the material UV set, and refuse an unbound
+   node.** Textures sample the material UV set (`TEXCOORD_0`) and the light map
+   samples the light set (`TEXCOORD_1`). An importer can create image texture
+   nodes with no Vector input, and a bake that switches the active render UV to
+   the light set then samples every texture at the light UV: albedo draws black
+   or scrambled wherever it is dark in that mapping, in dark patches that no
+   light-direction work removes. Bind each texture node's Vector input to the
+   material UV layer before the scene is saved, refuse to bake a scene with an
+   unbound node, and prove it with a DIFFUSE COLOR pass. Its per-texel
+   correlation with a direct material-UV evaluation is about 1.0, with a mean
+   absolute difference near zero, and solved patches, such as a flat floor,
+   soot or slate, match the material values to rounding. This is the first
+   check of any bake scene, before any radiance bake.
+
+2. **Store incident E/π, and keep the material's specular share in the
+   interreflection.** The DIFFUSE INDIRECT pass stores incident E/π with no
+   primary-surface albedo, but the interreflection still uses the material
+   BSDF, including the specular energy compensation and the specular reflection
+   from surrounding surfaces. Measured at Principled Specular IOR Level 0.5 and
+   roughness 1, the effective per-bounce reflectance is ρ×0.9862 + 0.0138, and
+   a closed cube conserves the 0.0138 specular share. An energy-only share is
+   not enough once the scene is asymmetric or locally bright: model a
+   directional GGX lobe, or accept a material-model difference of a few per
+   cent. Compare references at matched clamp, and state which albedo the bounce
+   path uses.
+
+3. **Compare estimator outputs at clamp 0 and looks at the production clamp.**
+   Cycles' `sample_clamp_indirect` clamps the vector L1 form of each light
+   contribution; the internal limit is three times the UI value, and 0
+   disables it. Compare estimator outputs at clamp 0, compare the look at the
+   production clamp, and never cross-compare the two files.
+
+4. **Do not expect Cycles to honour a light's range.** Cycles ignores
+   `use_custom_distance` and the cutoff entirely, while EEVEE and glTF
+   consumers honour the punctual range. A bake that applies no range is
+   therefore not a bug: carry the range in the rig description for the engine,
+   and record a bake that applies one as a deliberate divergence.
+
+5. **Mirror the live rig's shadow flag on every bake light.** A bake uses each
+   light's `castShadows` as the live rig sets it, and the bake-only aperture
+   meshes are the only unshadowed geometry by design. A bake that makes a
+   shadowless light cast darkens recesses the engine lights.
+
+6. **Build the bake scene from the shipped page, and prove per-mesh chart
+   equality.** A packed page's per-mesh light UVs are atlas slots, while an
+   older scene's per-mesh UVs may hold local slots of the same islands, and a
+   union mask cannot see a slot permutation. When a page is repaired or
+   repacked after the bake scene was written, build the bake scene from the
+   shipped page itself and check every target triangle's chart against it.
+
+7. **Decode every reference with a program other than its writer.** The stored
+   EXR holds channel-planar scanlines (B, then G, then R per scanline), engine
+   frame row 0 is v = 0, and Blender's pixel buffer is bottom-up. Verify a
+   full-image load in a second program, never only the writer's own reader: an
+   interleaved-scanline writer and a missing vertical flip have each passed a
+   self round-trip and failed conforming readers.
+
+8. **Compare firefly replacement like with like.** Replacement is an
+   asymmetric filter, so two masks with different counts bias a comparison.
+   Compare raw to raw, or send the replaced-texel list with the rule's
+   parameters and the raw companion.
+
+9. **Calibrate the baker on a box with a closed-form answer.** A closed cube
+   with one interior point light has an analytic indirect, the normalized
+   per-bounce radiosity series. Bake a grey box, a coloured box, and a box
+   whose light is off-centre, with probes at face centres and quarter points to
+   expose a misplaced specular lobe, at clamp 0, and publish the analytic
+   values beside the files.
+
+10. **Gate the bake's footprint by geometry, and keep the share as a
+    diagnostic.** An outside-chart hit passes when its UV lies within the
+    loader's padding ring, 8 texels at the shipped radiance size and half a
+    ring for the direction, plus a stated epsilon. Geometric integrity is the
+    hard test: no triangle without a covered texel, and no centroid-uncovered
+    area beyond recorded exceptions. Keep the flat outside share and the
+    per-target table in the record as diagnostics.
+
+### Before a baked page ships: run the gates and the debug views
+
+A page is not finished because it looks right in one frame. Run the engine's
+gates and read its debug views before the page ships.
+
+- **The engine's gates:** the uv-audit on the light set, the padding and
+  black-share gate, the light-map report, and a diff against the reference
+  page. A gate that cannot fail proves nothing
+  ([gates and thresholds](#gates-and-thresholds)).
+- **The runtime debug views,** at the judged cameras: the light map, the
+  zero-light view, the direction view and the weight view, plus a per-pixel
+  probe where a face reads wrong.
+- **The scene's lighting report is a gate, not advice.** A surface with no
+  light path, or a shadow light too close to geometry, is a failure until it
+  is fixed or declared with its reason. A warning left in the report is a
+  defect the frame checks are not asked to find.
+
+### What a new baker must guarantee
+
+A new baker, or a replacement for the one that made the current map, meets
+these terms before anyone judges its output:
+
+- **Unique charts:** every triangle owns its own light-UV space, deduplicated
+  before charting, with no overlap or collapse across every model on the page
+  ([light-map layout](#light-map-layout)).
+- **Linear radiance without albedo:** the page stores light only, never surface
+  colour ([albedo from a calibrated reference](#albedo-from-a-calibrated-reference)).
+- **Raw linear output:** the baker passes the raw linear float buffer to the
+  encoder, never a display-encoded file. A save path that applies the display
+  transform is a bake fault, even when the image is tagged linear: Blender's
+  image save can display-encode an EXR that is tagged Linear Rec.709. Verify
+  one texel with a known analytic value through the full write and encode
+  path, and compare it to the analytic value, not to a reference file produced
+  the same way; a test that compares two files from the same wrong path proves
+  nothing.
+- **A calibrated floor:** above the encoder's near-black line, with its
+  intensity convention stated ([light-map layout](#light-map-layout)).
+- **Placement-aware direction:** unit world-space vectors, rotated by each
+  prop's placement, on the surface's own side
+  ([light-map layout](#light-map-layout)).
+- **The engine's exact file layout:** radiance rows top-down, and the
+  direction at half resolution.
+- **An edge-repeating padding ring:** every unused texel filled from its
+  nearest island ([every texture carries a gutter](#every-texture-carries-a-gutter)).
+- **Determinism:** the same sources produce the same bytes.
+- **NaN is a failed bake:** reject the pass, never clamp it and ship it.
+
+Passing the engine's audits is the acceptance test. A baker that cannot pass
+them is not ready, however its frames look.
 
 ## Delivery to a browser
 
@@ -1835,15 +2093,20 @@ For a browser target, the first thing a player sees is the loading screen, so
 its progress is part of the quality bar. A frozen bar for a few seconds reads
 as a hang. Other targets keep the rules that apply to them.
 
-- **Repair light UVs after every optimize pass.** An optimizer can collapse
-  a face's light-map UVs to a point, and the face then samples one texel
-  across its whole area and draws a flat dark mark. Changing the albedo or
-  the light does not remove it. Measure every triangle's light-map UV area
-  after each optimize pass, move one corner by one texel where the area is
-  zero, and repeat until a dry run reports none. One shipped room carried 44
-  such triangles that a missed repair left in the model, and the repair
-  removed the bands. Padding and a rebake do not repair this fault, because
-  the face still samples one texel.
+- **Repair light UVs after every optimize pass, and before the bake.** An
+  optimizer can collapse a face's light-map UVs to a point, and the face then
+  samples one texel across its whole area and draws a flat dark mark.
+  Changing the albedo or the light does not remove it. Measure every
+  triangle's light-map UV area after each optimize pass, move one corner by
+  one texel where the area is zero, and repeat until a dry run reports none.
+  Moving a triangle's light UVs after the bake makes it sample light that was
+  never baked for it, so a post-export repair is valid only for sub-texel
+  rounding, or for a collapse that keeps the triangle inside its own padded
+  island. A real move of a texel or more needs the atlas repaired before the
+  bake, then a rebake. One shipped room carried 44 such triangles that a
+  missed repair left in the model, and the repair removed the bands. Padding
+  and a rebake alone do not repair a collapsed face, because it still samples
+  one texel.
 - **Ship bulk data as binary files beside a small JSON manifest.** Base64 adds
   a third to the download, and its decode is the slow step: on a fast desktop
   at full CPU speed, 56 MB took about 10 ms with `Uint8Array.fromBase64`,
@@ -1949,6 +2212,14 @@ sees in a frame. Paper, wear decals and distant backdrops are named with their
 reason, and a built-to-touch pair is declared in `touch` with its reason. A
 surviving stand-in, a floating prop or an undeclared overlap fails here,
 before anyone spends time judging a frame that cannot be finished.
+
+A box audit is not enough for surfaces. Boxes cannot see two faces in the same
+plane, duplicate faces at a joint or a self-overlap inside one model. Run the
+triangle-level coplanar and overlap scan from "No coincident surfaces or
+z-fighting" in world space after node and placement transforms, and validate
+it on a synthetic positive pair and known hidden pairs before trusting a zero
+count. Visibility must be tested from the judged and play or orbit cameras,
+not inferred from boxes.
 
 ### Mock-up-to-final parity
 
@@ -2258,6 +2529,8 @@ and the risk.
 | Scanned albedo on the board | Rendered lightness within 1/2 stop of the path-traced frame under the test light | 2 | A larger gap points at the colour path, not the scan; risk: none | synthesis |
 | Detail map | Detail density at least 4 times the base, tile 0.5 m or less at a ratio that is not a whole number, albedo within about 10 to 15% of neutral | 2 | Below that the detail repeats in step with the base; risk: a visible repeat at grazing angles | synthesis |
 | Smallest readable feature | At least 3 texels and 2 screen pixels at the closest normal distance | 2 | Block compression needs 3 to 4 texels for a crisp edge; risk: temporal anti-aliasing blurs a little more | synthesis |
+| Mip chain | Every compressed texture has a complete mip chain to 1x1 with every level present and no truncation | 2 | Missing lower mips sample black or one texel and show bands at distance; risk: a single-level texture needs a recorded exemption; negative control: a texture with levelCount 1 | synthesis |
+| Sampler filtering | Every texture slot uses linear magnification and linear mip filtering, with anisotropy requested on surfaces seen at a slant | 2 | Nearest magnification shows texel edges and non-mipmapped minification shimmers; risk: the anisotropy cap varies by device preset; negative control: nearest or non-mipmapped sampler | synthesis |
 | Interior levels of detail | The full mesh plus one level at half the triangles, only for props of 5,000 triangles or more, switched by screen size; no impostors inside a room | 3 | Engines switch by screen size, and nothing in a room is far; risk: a pop on slow camera moves, so cross-fade | synthesis |
 | Bevel width | At least 2 screen pixels at the nearest normal distance | 3 | Below that the highlight on the edge vanishes; risk: thin triangles cost GPU time, so bevel trims in the normal map | synthesis |
 | Wall dressing | Every wall has a large anchor; each wall's dressed length within about 15 percentage points of the concept's, or a written reason | 3 | A wall without an anchor reads undressed; risk: a generated concept can overfill | synthesis |
@@ -2267,6 +2540,8 @@ and the risk.
 | Model colour | Mean dE00 3 or less on the masked albedo; fail above 5 | 3 | A starting value; risk: the reference crop holds the scene's light | synthesis |
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
+| Exposed coincident surfaces | 0 exposed coplanar or near-coplanar visible triangle pairs at the judged and play cameras, inside one model and across objects | 3 | Coplanar faces fight at every depth precision; risk: a hidden pair needs an occlusion check, not a box test; negative control: two coincident quads | synthesis |
+| Surface separation and decals | Every close surface pair is separated by more than the depth precision of the worst supported path, or biased; blended decals write no depth | 2, 3 | A thin gap resolves on the best path and fails on the worst; risk: depth bias is set when the material is created; negative control: a coplanar decal | synthesis |
 | Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing; the audit passes before the clay placement signature | 1, 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |
 | Inventory | 0 rows missing; every present row's apparent size within half to twice the concept's | 3, 5 | A starting value; risk: a generated concept may overfill | synthesis |
 | Scene rebuild | 0 losses the change does not name; a clean rebuild reproduces the shipped file's hashes | 3 | A rebuild from an older script reverts finished work unseen; risk: a tool that writes timestamps breaks the hash | synthesis |

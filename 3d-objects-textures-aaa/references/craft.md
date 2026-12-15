@@ -15,6 +15,7 @@ Sections:
 - [Kits, trims and tiling](#kits-trims-and-tiling)
 - [Layers, blends and decals](#layers-blends-and-decals)
 - [Texel density in practice](#texel-density-in-practice)
+- [Mips and filtering in practice](#mips-and-filtering-in-practice)
 - [Levels of detail, shadow proxies and
   bevels](#levels-of-detail-shadow-proxies-and-bevels)
 - [Materials in practice](#materials-in-practice)
@@ -138,6 +139,16 @@ Sections:
 - **Mesh decals on edges, projected decals on flat surfaces.** Projected
   decals suit mostly flat surfaces and shear on others; mesh decals follow
   edges, curves and splines, and cost fewer pixels and draw calls (Epic).
+- **Offset or bias a decal above its host.** A flat decal cannot share its
+  host's plane. Lift the mesh a gap wider than the depth precision of the
+  worst supported path, or set a material depth bias when the material is
+  created. A blended or alpha decal sets depthWrite false. Depth bias and
+  alpha blend cannot separate coplanar faces in one draw or material, so fix
+  the geometry there.
+- **Build joints as butt joints, not overlapping boxes.** Two boxes that meet
+  at a corner or rail share a face plane when they overlap. Cut the parts to
+  butt together and remove duplicate or internal faces. A double-sided
+  material draws both faces, so back-to-back coplanar faces still fight.
 
 ## Texel density in practice
 
@@ -160,6 +171,24 @@ Sections:
   the two never repeat in step. Keep the detail albedo within about 10 to 15%
   of neutral so the material's mean does not move, and fade the detail where
   it falls below one texel per pixel.
+
+## Mips and filtering in practice
+
+- **Ship a full mip chain.** Every compressed texture holds valid levels down
+  to 1x1 with no truncation. Embedded PNG or JPEG images need engine-generated
+  mips. Check the file's level count and payload, not only the albedo.
+- **Use linear magnification and linear mip filtering.** Set LINEAR
+  magnification and LINEAR_MIPMAP_LINEAR minification on every texture slot.
+  Nearest filtering shows texel edges, and minification without mips shimmers
+  at distance.
+- **Turn anisotropy on for slanted surfaces.** Floors, walls, rails and any
+  surface seen at a grazing angle need anisotropic filtering. The quality
+  preset caps the level. Check that the engine loader exposes an anisotropy
+  option and that its default is not off: glTF samplers carry no anisotropy
+  field, so the loader sets it.
+- **Check alpha masks under mips.** If a material uses alpha mask or cutout,
+  check that the mask coverage holds at each level. A mask that thins or
+  vanishes at lower mips changes the silhouette at distance.
 
 ## Levels of detail, shadow proxies and bevels
 

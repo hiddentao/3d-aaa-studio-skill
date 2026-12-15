@@ -240,6 +240,12 @@ through the approved mock-up and mark each check pass or fail:
     lit and shadowed as it would be in the real place. For a scene meant to
     resemble real life this check is critical: it is the one an isolated
     model review cannot make.
+11. No visible z-fighting or coplanar flicker appears as the camera moves. No
+    duplicate or overlapping faces show inside one model or across objects,
+    and every decal clears its host surface.
+12. No mip or filter shimmer appears at play distance or during camera
+    movement: compressed textures carry full mip chains with linear mip
+    filtering, and slanted surfaces request anisotropy.
 
 A failed check returns that group to the mock-up stage: fix the group, have
 the author pass it again, and redraw the final frame. Record the checks with

@@ -42,8 +42,9 @@ costly to undo: a paid generation run, a production bake and a final target.
    or a mesh whose bounds or origin differ from the finished piece; a
    human-height figure; the reserved zones; and orthographic elevations, a
    plan and the judged views. The placed-mesh audit runs first and fails on
-   any undeclared interpenetration and on any item whose declared support its
-   geometry contradicts or that nothing holds. The author signs the placement
+   any undeclared interpenetration, any exposed coincident surface and any
+   item whose declared support its geometry contradicts or that nothing holds.
+   The author signs the placement
    sheet: item list, sizes, clearances, supports and touching pairs. The lit
    review then lights the stand-ins at their class's planned albedo and
    roughness as flat values, with the planned fixtures in lumens and Kelvin,
@@ -52,15 +53,22 @@ costly to undo: a paid generation run, a production bake and a final target.
    light sheet: the light plan and each camera's lens and heading. No paid
    run or bake comes before the placement signature.
 2. **Materials.** The route by surface class, albedo from a calibrated
-   reference inside its class band, and a calibration board under a neutral
-   test light.
+   reference inside its class band, a calibration board under a neutral test
+   light, and full mip chains with linear mip filtering and anisotropy on
+   slanted surfaces.
 3. **Models and dressing.** Each model judged in the scene's light at play
-   distance; every item placed by the signed table, checked and inventoried;
-   the scene rebuilt by one command, with every rebuild diffed.
+   distance; every item placed by the signed table, checked and inventoried,
+   with no exposed coincident faces; the scene rebuilt by one command, with
+   every rebuild diffed.
 4. **Freeze and production bake.** Freeze the shell, the light-mapped props
    and the light geometry, then bake. Every bake or capture scene reads its
    placements from the one registry, the bake records the hashes of its
-   sources, and the scene refuses to draw a missing or mismatched bake.
+   sources, and the scene refuses to draw a missing or mismatched bake. Every
+   triangle keeps its own light-UV space: audit after packing and stop the bake
+   on an overlap or collapse ([pipeline](references/pipeline.md#light-map-layout)).
+   Bind every texture to the material UV set, and check the bake scene's
+   shadow flags and light ranges, before tracing light
+   ([pipeline](references/pipeline.md#bake-correctness)).
 5. **Parity.** Measure the render against the concept on matched framing, and
    fix the gaps in the scene, never in a picture.
 6. **Final targets and verification.** Paint each target from the parity
