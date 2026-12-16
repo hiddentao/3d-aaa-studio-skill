@@ -13,6 +13,7 @@ Sections:
 - [What the plan is](#what-the-plan-is)
 - [Read the concept as a 3D scene](#read-the-concept-as-a-3d-scene)
 - [The plan's parts](#the-plans-parts)
+- [Pose, contact and orientation](#pose-contact-and-orientation)
 - [Adversarial review of the plan](#adversarial-review-of-the-plan)
 - [The plan template](#the-plan-template)
 - [From plan to mock-up](#from-plan-to-mock-up)
@@ -38,6 +39,18 @@ belongs to the material stage.
 Work on each picture, then reconcile the set. A picture is evidence about one
 moment of one space, not a flat layout.
 
+**Look at the whole picture before its parts.** A person sees the space first:
+the shell, the roof and floor planes, the two directions of structure, the
+main bays and the zones of use. Read that whole-picture structure first,
+before zooming into props. Then subdivide the picture into large regions
+(left bay, centre nave, stage, right aisle, roof slope, floor foreground),
+and subdivide each region into smaller sections and individual items. For
+every region and every smaller part, repeat the same reading: what structure
+is here, what items are here, how they are posed, what they touch, what they
+show, and how they are lit. Return to the whole picture after the parts to
+check that nothing large was lost, such as a member joining two frames, a
+beam running along the hall, or a line of posts hidden behind props.
+
 - **Recover the camera.** Record the eye height, the horizontal field of view
   or an estimate from the vanishing points, the heading, and where the
   horizon and the camera stand. Identify the foreground, midground and
@@ -55,6 +68,14 @@ moment of one space, not a flat layout.
 - **Divide the picture into sections.** Mark floor, walls, roof, openings,
   each wall bay, the stage or focal area, and each cluster of items. For each
   section write what part of the 3D space it shows and how deep it is.
+- **Use image tools as eyes, not as truth.** Crop and enlarge each region,
+  raise contrast to trace dark beams, mark a grid or vanishing lines, and use
+  edge or line detection, vanishing-point or camera fitting, segmentation or
+  monocular depth where a tool is available. The tools point at candidates
+  and measure angles; the plan still states the evidence and confidence.
+  When a picture hides a joint or a member, or the set lacks a side, ask for
+  an extra concept view or a measured detail drawing from the corrected
+  source and record it with the set. Generated views remain concept art.
 - **Read shadows and occlusion.** What overlaps what sets depth order. A
   contact shadow proves an item stands on or touches its support. A cast
   shadow gives the direction, height and softness of the light that throws
@@ -73,14 +94,21 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    the main bays and spans.
 2. **Structural skeleton and connections.** Walk the load path from the
    ground up: foundations and floor, walls and openings, posts and columns,
-   primary trusses or beams, secondary members (purlins, joists, braces,
-   rafters, battens), tertiary fixtures and cladding. For every member give
-   its id, kind, section size, material and finish, its span and bay rhythm,
-   its ends and how each end connects (post and beam, mortise or tenon,
-   bolted plate, strap, bracket, corbel, lap joint), its angle or pitch, and
-   what rests on it. State whether each post stands on a wall or inboard of
-   it. List roof pitch, brace angles, stair rise and run, and similar
-   geometric values, and check that every brace meets two members.
+   primary frames or trusses, longitudinal members that link the frames
+   along the other axis (wall plates, aisle or post-line plates, girts, sill
+   beams, ridge and purlins), secondary members (joists, braces, rafters,
+   battens), tertiary fixtures and cladding. Read the structure in both
+   directions and at every level: across the hall, along the hall, at floor,
+   eaves, mid and ridge. Count the bays and frames and list every member
+   family with its spacing. For every member give its id, kind, section
+   size, material and finish, its span and bay rhythm, its two ends, and how
+   each end connects (post and beam, mortise or tenon, bolted plate, strap,
+   bracket, corbel, lap joint); list what bears on it and what it bears on.
+   State whether each post stands on a wall or inboard of it. List roof
+   pitch, brace angles, stair rise and run, and similar values, and check
+   that every brace meets two members. A member family seen in one direction
+   does not excuse missing the members that tie those frames together along
+   the other direction.
 3. **Openings and fixed surfaces.** Doors, windows, hatches, arches and
    their frames, mullions, sills and heads, with their shapes, sizes,
    positions and the wall each pierces; floors, decking, steps, stage and
@@ -89,7 +117,8 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    camera paths, door swings, hanging fixture drops and judged sight lines.
 4. **Items.** One row for each item id, with its count, role and tier in the
    scene. Give its concept source (picture and the region that shows it),
-   approximate position in the scene frame, footprint, facing, and how it
+   position in the scene frame, footprint, full pose (yaw, pitch and roll),
+   and how it
    meets gravity and the structure: freestanding on the floor, resting on a
    named item, stacked on a named item, leaning against a named member or
    wall, hung from a named beam or hook on a chain or rope, or fixed to a
@@ -97,13 +126,26 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    volumes, lid, legs, glass, handle), their materials, colours and finish,
    the contents that show through or inside, the visible display detail such
    as a label, dial, painted motif, card face or crest, the wear at the
-   judged distance, and the estimated dimensions.
+   judged distance, and the estimated dimensions. Give the pose and contacts
+   judged distance, and the estimated dimensions. Give the pose and contacts
+   to the numbers in [pose and contact](#pose-contact-and-orientation).
 5. **Clusters and dressing density.** Group the items as the pictures group
    them, give each group its count of each piece, its front-to-back order,
    what it hides and what hides it, and the calm space the concept leaves
    between groups. A plan that lists one of each type where the picture
    shows a row fails the density check.
-6. **Lighting and shadow plan.** List every source per lighting state: sun
+6. **Pose and contact schedule.** For every item and structural member that
+   touches or leans on anything, list each contact as a pair: which part of
+   this object (a face, edge, corner, both feet, both upper rail ends, a
+   hook, a chain top) meets which part of the other object or surface, with
+   the contact coordinates and angle. A leaning object names all its
+   contacts: feet on the floor and its upper bearing point or edge flush on
+   the wall or member, with the lean angle that puts them there. Its width
+   runs along the supporting wall or member where the picture shows it so,
+   and both upper ends meet the wall. Derive the angle from the base and
+   contact positions, and check that nothing crosses another surface by
+   more than the declared tolerance.
+7. **Lighting and shadow plan.** List every source per lighting state: sun
    through a named opening, sky fill, practical spots, points, area lights
    and emissive surfaces. For each give its kind, position or direction,
    aim and cone, relative power, colour temperature, whether it casts a
@@ -113,31 +155,75 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    bounce, reflection and mist or dust in the beams. Mark each source on the
    plan and state which fixtures are on in which state. Do not add an
    ambient source the pictures do not show.
-7. **Materials, use and wear.** For each surface class give the material,
+8. **Materials, use and wear.** For each surface class give the material,
    the colour family, roughness and gloss character, the pattern and its
    scale and direction, and the wear and use marks visible at the judged
    camera: paths worn in the floor, soot above a lamp, dust on ledges, a
    chair pulled out, cards scattered. Tie each mark to where use happens.
-8. **Ambiguities and decisions.** List every item shown partly or only in
+9. **Ambiguities and decisions.** List every item shown partly or only in
    one view, every hidden side that will be invented, every view conflict,
    every item kept or cut and why, and every departure with the number that
    forced it. Put each question that needs the author in a numbered list.
-9. **Provenance.** Keep one table that links every plan item and structural
+10. **Provenance.** Keep one table that links every plan item and structural
    part to the picture and region that shows it, and later to its mock-up id
    and its model. An item that no picture shows needs the author's recorded
    reason before it enters the registry.
+
+## Pose, contact and orientation
+
+A place and a facing are not a pose. Two mock-ups can put a ladder "against
+the wall" while one stands on its rails with both upper ends flush on the
+wall and the other turns its width across the room and drives a rail into
+the brick. The plan records pose and touching the same way for every object:
+
+- **Position and orientation.** Record the origin point on the floor or
+  mount, the yaw about the vertical, any pitch or roll, and which local axis
+  of the model faces the room, the wall or the aisle. An object that leans
+  has a lean angle in a named plane, positive toward a named member.
+- **Contacts by body part.** Record every touching pair as
+  `object.part -> target.part` with the contact point or line and its
+  coordinates. Examples: ladder left rail foot and right rail foot -> floor;
+  both upper rail ends -> wall face at a given height and x; mirror frame
+  back top edge -> wall; roll tops -> post face; trunk lid underside -> trunk
+  base top; chain top -> tie beam underside; lantern hook -> chain bottom.
+  Record the body parts that touch, not only the objects.
+- **Flush and square.** For an edge that rests on a wall or post, every
+  point of that edge touches the plane, which means the object's width lies
+  along the wall, not across it. Check the two ends of the edge, not only
+  the centre. For a square object turned to a wall, record the yaw that
+  turns its face flat to the wall.
+- **Work from the geometry, not by eye.** Compute the contact height and
+  horizontal offset from the base position, height and lean angle. If the
+  top is short of the wall, the numbers are wrong; if it passes through the
+  wall, they are wrong too. State the small tolerance allowed, and check
+  both sides in 3D.
+- **Clearance is part of the pose.** Record the nearest gap from each
+  object to its neighbours, the post it stands beside, and the boundary of
+  the reserved aisle. An object posed in free space where the picture shows
+  it touching or leaning fails the pose check.
+- **Contact is evidence.** A contact shadow, an occlusion line where the
+  object meets its support, and the way its weight sits on the support
+  confirm the pose; a picture that shows a gap means the object is not
+  touching there.
 
 ## Adversarial review of the plan
 
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 
-- Walk each picture section by section. Every visible object, structural
-  member, connection, fixture and light source has a row; every row has a
-  place in a picture or an author decision.
-- Attack the geometry: members that float or miss a joint, braces that meet
-  nothing, angles and spans that contradict a view, posts on the wrong line,
-  items through walls, items with no support, stacks that cannot hold.
+- Walk each picture from the whole to its regions and then its sections.
+  Every visible object, structural member, connection, fixture and light
+  source has a row; every row has a place in a picture or an author decision.
+  Check the large structure first: bays and frames in both directions, every
+  longitudinal tie between them, and the floor framing.
+- Attack the structure: members that float or miss a joint, braces that
+  meet nothing, angles and spans that contradict a view, posts on the wrong
+  line, missing members in either direction or at any level, and frames
+  that no longitudinal member ties together.
+- Attack pose and contact: objects that touch the wrong body part, lean at
+  an angle that leaves their tops short of the wall or sinks them into it,
+  widths lying across a wall where the picture shows them along it, and
+  every contact pair whose coordinates or contact height fail a 3D check.
 - Attack the placement: moved items, reversed order, missing clusters, one
   piece where the picture shows many, clutter in a calm zone, items in free
   space instead of beside what they touch or lean on.
@@ -164,16 +250,17 @@ Review log: round, date, reviewer verdict, open findings
 
 1. Frame, cameras and dimensions
 2. Structural skeleton and connections
-| id | member | section | material | span | connections | angle | bears on |
+| id | member | section | material | span | ends/connections | angle | bears on | spans along |
 3. Openings, fixed surfaces and reserved zones
 4. Items
-| id | item | count | tier | source | position | facing | support/mount | parts | materials | display detail | size | confidence |
+| id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | confidence |
 5. Clusters and dressing density
-6. Lighting and shadow plan (per state)
+6. Pose and contact schedule
+7. Lighting and shadow plan (per state)
 | id | source | kind | place/aim | cone/power | colour | shadows | pools and evidence |
-7. Materials, use and wear
-8. Ambiguities, author questions and decisions
-9. Provenance: plan id -> picture region -> registry id -> model
+8. Materials, use and wear
+9. Ambiguities, author questions and decisions
+10. Provenance: plan id -> picture region -> registry id -> model
 ```
 
 ## From plan to mock-up

@@ -100,10 +100,18 @@ Sections:
   and supports, each picture section mapped to the 3D space, each item with
   its support or mount, neighbours, parts, materials and named display
   detail, cluster counts and density, the per-state light and shadow plan,
-  and an uncertainty list. Do not record cracks or texture grain. Have a
-  separate reviewer attack the plan section by section over as many rounds as
-  it needs, up to a soft cap of ten, then ask the author to rule on what is
-  still open. Build no stand-in until the plan is signed.
+  and an uncertainty list. Read the whole picture first, then subdivide into
+  regions and parts, and return to the whole to catch members that tie the
+  frames along both axes. Record each object's full pose and every touching
+  pair by body part (`object.part -> target.part`), with coordinates and
+  angles checked against a base, height and lean, so a leaning ladder is
+  flush on both upper ends and never enters the wall. Use image tools such
+  as crops, line detection, vanishing points, camera fitting or depth as
+  aids and ask for extra views where the set hides a joint. Do not record
+  cracks or texture grain. Have a separate reviewer attack the plan whole to
+  parts over as many rounds as it needs, up to a soft cap of ten, then ask
+  the author to rule on what is still open. Build no stand-in until the plan
+  is signed.
 - **Match a camera to the concept only to start the blockout.** Artists solve
   it (fSpy is one tool), overlay the concept on the engine view, and keep
   adjusting the camera as the blockout grows. Painted perspective often

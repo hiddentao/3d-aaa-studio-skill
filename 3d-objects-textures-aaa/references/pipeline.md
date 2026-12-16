@@ -280,23 +280,38 @@ set is taken apart into a written scene plan, and that plan is reviewed
 adversarially before any stand-in mesh exists. [scene-plan](scene-plan.md)
 holds the method, the plan template and the review loop; the rules are:
 
-- **Read every picture as a 3D space.** Recover the camera, fix one frame and
-  unit, measure from known-size anchors, divide each picture into sections
-  and reverse-engineer each section: the structure, the item, the item's
-  faces, its place, its support, and the light and shadow that prove it.
-- **Break down the structure and its joints.** List every structural member
-  with its section, material, span, angle and connection to what it bears on
-  and what bears on it. State whether a post stands on a wall or inboard of
-  it, where every brace lands, the roof pitch, the stair rise and run, and
-  the bay rhythm. A member with no joint or no support is a finding.
-- **Place every item against gravity and the structure.** For each item
-  record its support or mount: on the floor, resting on or stacked on a
-  named item, leaning against a named member or wall, hung from a named beam
-  or hook with its chain or rope, or fixed to a wall. Record what stands
-  beside, inside or on it, its facing, its parts and materials, and the
-  display detail a person can name at the judged camera: a label, dial, motif
-  or card face. Record the count and density of every cluster. Leave out
-  cracks and surface grain; those belong to materials.
+- **Read every picture as a 3D space, whole to parts.** Start with the
+  whole picture: shell, roof and floor planes, the structure running in both
+  directions, the bays and the zones of use. Then divide into regions and
+  sections and reverse-engineer each part: the structure, the item, the
+  item's faces, its pose, its contacts, its support, and the light and
+  shadow that prove it. Return to the whole to catch missing large members.
+  Recover the camera, fix one frame and unit, measure from known-size
+  anchors, and use image tools such as crops, line detection, vanishing
+  points, camera fitting or depth as aids, not as truth. Ask for extra
+  concept views or detail drawings where the set hides a joint or side.
+- **Break down the structure and its joints in both directions.** List every
+  structural member with its section, material, span, angle and connection
+  to what it bears on and what bears on it: frames across the hall and the
+  plates, girts and purlins that tie those frames along the hall, floor
+  framing, braces, rafters and cladding at every level. State whether a post
+  stands on a wall or inboard of it, where every brace lands, the roof pitch,
+  the stair rise and run, and the bay rhythm. A member with no joint, no
+  support, or a missing tie between frames is a finding.
+- **Place every item against gravity and the structure, with pose and
+  contacts.** For each item record its support or mount: on the floor,
+  resting on or stacked on a named item, leaning against a named member or
+  wall, hung from a named beam or hook with its chain or rope, or fixed to a
+  wall. Record its full pose (yaw, pitch, roll) and every touching pair by
+  body part (`object.part -> target.part`) with coordinates and angle. A
+  leaning object names its floor contacts and its upper bearing edge or
+  points; its width runs along the wall where the picture shows it and both
+  upper ends meet the wall. Compute contact height and offset from the base,
+  height and lean to check for gaps or penetration. Record what stands
+  beside, inside or on it, its parts and materials, and the display detail a
+  person can name at the judged camera: a label, dial, motif or card face.
+  Record the count and density of every cluster. Leave out cracks and
+  surface grain; those belong to materials.
 - **Use shadow and light as evidence.** A contact shadow proves contact; a
   cast shadow gives a light's direction, height and softness; a pool shows
   the cone and aim; a reflection shows what a glossy surface faces. Write the

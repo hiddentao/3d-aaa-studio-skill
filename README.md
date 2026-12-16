@@ -37,13 +37,14 @@ Blender and the Tripo3D CLI.
 0. **Mood art and cameras.** A few mood and colour-key pictures, each fitted
    to a judged camera. For several views, rotate one dressed picture with a
    multi-angle model.
-1. **The scene plan.** Decompose the concept pictures into a written plan:
-   frame and cameras, structural members with their connections and angles,
-   every item with its support, neighbours, materials and display detail,
-   clusters, per-state lighting and shadow evidence, and open questions. A
-   separate reviewer attacks the plan over rounds, with a soft cap of ten
-   before the author rules on open findings. No stand-in is built until the
-   plan is signed.
+1. **The scene plan.** Decompose the concept pictures from the whole
+   structure down to regions and parts into a written plan: frame and
+   cameras, structural members in both directions with their connections and
+   angles, every item with its full pose, body-part contacts, support,
+   neighbours, materials and display detail, clusters, per-state lighting and
+   shadow evidence, and open questions. A separate reviewer attacks the plan
+   over rounds, with a soft cap of ten before the author rules on open
+   findings. No stand-in is built until the plan is signed.
 2. **The mock-up review.** A true-size, low-fidelity mock-up from the signed
    plan and the one placement registry. An independent reviewer fails it
    against the concept pictures for structure, items and relative placement

@@ -318,15 +318,20 @@ in `3d-objects-textures-aaa/references/craft.md`.
 
 **38. Decompose the concept into a reviewed scene plan before any mock-up.**
 Write a detailed plan of the space before building stand-ins or the registry:
-the camera and frame, scale anchors and dimensions; the structural skeleton
-member by member with section sizes, spans, angles, materials and connections,
-including whether posts stand on a wall or inboard of it and where each brace
-lands; openings, fixed surfaces and reserved zones; every item with its
-count, support or mount, gravity, facing, neighbours, parts, materials and
-display detail visible at the judged camera; every cluster's count and
-density; the per-state lighting and shadow plan with each source's place,
-aim, cone and evidence; use, wear and ambiguities labelled seen, inferred or
-unknown. Omit every crack and surface grain. A separate reviewer who wrote
+read each picture from the whole structure down to regions and parts, then
+back to the whole, and use image tools or extra concept views where a joint
+or side is hidden. Cover the camera and frame, scale anchors and dimensions;
+the structural skeleton member by member in both directions and at every
+level, with section sizes, spans, angles, materials and connections, including
+longitudinal members tying frames together, whether posts stand on a wall or
+inboard of it and where each brace lands; openings, fixed surfaces and
+reserved zones; every item with its count, support or mount, gravity, full
+pose (yaw, pitch, roll), every touching pair by body part
+(`object.part -> target.part`) with coordinates and angle, neighbours, parts,
+materials and display detail visible at the judged camera; every cluster's
+count and density; the per-state lighting and shadow plan with each source's
+place, aim, cone and evidence; use, wear and ambiguities labelled seen,
+inferred or unknown. Omit every crack and surface grain. A separate reviewer who wrote
 none of the plan attacks it against each picture, section by section, over
 as many rounds as the findings need; it may pass early when only details too
 small to read at the judged camera remain, and the soft cap is ten rounds,
