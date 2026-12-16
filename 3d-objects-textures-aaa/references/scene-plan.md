@@ -108,7 +108,12 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    pitch, brace angles, stair rise and run, and similar values, and check
    that every brace meets two members. A member family seen in one direction
    does not excuse missing the members that tie those frames together along
-   the other direction.
+   the other direction. For every bearing, state the exact level of the
+   carrier's top and the borne member's underside from one shared plane
+   formula; a purlin or plate that sits above or below the member it is said
+   to carry is a finding. Where an opening sits in a framed surface, give the
+   position of every framing member around it and the clear gap to the
+   opening edge; no rafter, joist or bar crosses a window or door opening.
 3. **Openings and fixed surfaces.** Doors, windows, hatches, arches and
    their frames, mullions, sills and heads, with their shapes, sizes,
    positions and the wall each pierces; floors, decking, steps, stage and
@@ -126,7 +131,6 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    volumes, lid, legs, glass, handle), their materials, colours and finish,
    the contents that show through or inside, the visible display detail such
    as a label, dial, painted motif, card face or crest, the wear at the
-   judged distance, and the estimated dimensions. Give the pose and contacts
    judged distance, and the estimated dimensions. Give the pose and contacts
    to the numbers in [pose and contact](#pose-contact-and-orientation).
 5. **Clusters and dressing density.** Group the items as the pictures group
@@ -220,6 +224,15 @@ it then tries to fail it against the accepted pictures:
   meet nothing, angles and spans that contradict a view, posts on the wrong
   line, missing members in either direction or at any level, and frames
   that no longitudinal member ties together.
+- Attack the bearings and openings: every carried member's underside flush
+  on its carrier's top within the stated tolerance, every new member's
+  actual rectangle clear of wall-mounted and hung items in its zone (hoops,
+  rails, shelves, frames, pilasters, ladders, leaning poles), and every
+  opening flanked by framing with a measured clear gap.
+- Attack anchors after every change: when a member moves, shortens or is
+  removed, every item hung from it loses its anchor. Re-derive each anchor
+  on a member that exists at that point, with its drop, and check the item's
+  body and chain clear the new member.
 - Attack pose and contact: objects that touch the wrong body part, lean at
   an angle that leaves their tops short of the wall or sinks them into it,
   widths lying across a wall where the picture shows them along it, and
@@ -270,4 +283,8 @@ structural member, opening, stand-in item, support or mount, fixture and
 reserved zone has a plan id. A mock-up finding that comes from a missing or
 wrong plan row returns to the plan, is fixed there and re-reviewed before the
 mock-up is rebuilt. The mock-up review then checks the render against the
-plan and the pictures; it does not repeat the plan's work.
+plan and the pictures; it does not repeat the plan's work. The builder uses
+the same datum as the plan's contact schedule: a hung item's anchor point is
+its top contact, and every part of the body, including a dome or cap above
+the nominal body top, hangs inside the stated drop. A number changed in the
+plan is changed in the registry and builder in the same revision.
