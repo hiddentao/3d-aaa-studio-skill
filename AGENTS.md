@@ -158,7 +158,13 @@ room, give each group of neighbours (a windowsill, a tool board, a bench run, a
 shelf) its own close mock-up from the camera that judges that area, and have
 the author pass the group. Every one of these mock-ups is a low-fidelity
 render: the reference picture that feeds an item's run is a separate,
-high-fidelity drawing, never a mock-up frame. Render the lit review from every
+high-fidelity drawing, never a mock-up frame. Before the author sees the
+mock-up, an independent reviewer who placed nothing fails it against the
+approved concept pictures on structure, layout, item presence and each item's
+position relative to its neighbours, and every placed item names the concept
+picture and region that shows it there; an item the concept does not draw
+where the mock-up puts it fails even when the inventory lists it. Render the
+lit review from every
 judged camera and from above; the author checks the light alone (pools and
 falloff, contact and cast shadows, reflections on glossy proxies, the view
 through each opening), and the agent changes it and renders again until the

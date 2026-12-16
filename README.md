@@ -38,8 +38,10 @@ Blender and the Tripo3D CLI.
    to a judged camera. For several views, rotate one dressed picture with a
    multi-angle model.
 1. **The mock-up review.** A true-size, low-fidelity mock-up from the one
-   placement registry. Sign the clay pass for placement, then the lit pass for
-   light alone, before any final picture, paid run or production bake.
+   placement registry. An independent reviewer fails it against the concept
+   pictures for structure, items and relative placement before the author
+   sees it. Sign the clay pass for placement, then the lit pass for light
+   alone, before any final picture, paid run or production bake.
 2. **Materials.** A route by surface class, and albedo from a calibrated
    reference inside its class band.
 3. **Models and dressing.** Judge each model in the scene's own light at play

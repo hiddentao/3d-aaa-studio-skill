@@ -17,22 +17,19 @@ makes every refinement in Blender. Pay for a new run only when the shape is
 wrong. Size, facing, a lumpy hand, a texture tint and a triangle budget are
 all Blender fixes.
 
-The path has seven steps: what the human does first, setup, the spec, the
-concept art, the reference views, the run, and the Blender finish.
+The path has seven steps: setup, spec, concept art, views, run, finish.
 
 **A model, or a whole room, is not finished because it passed a review in
-Blender.** A scene is finished when a frame from the target engine matches its
-concept on matched framing, measured, and its final targets are signed. Every
-stage is built by one agent and judged by an adversarial reviewer agent that
-did not build it, and a builder never passes its own work.
+Blender.** A scene is finished when a target-engine frame matches its concept
+on matched framing, measured, and its final targets are signed. One agent
+builds each stage; an adversarial reviewer that did not build it judges it.
 
-**A scene is made in seven stages.** Passes overlap where studios overlap them,
-and only three steps wait for the author's signature, because only they are
-costly to undo: a paid generation run, a production bake and a final target.
+**A scene is made in seven stages.** Passes overlap where studios overlap;
+only three costly steps wait for the author's signature: a paid run, a
+production bake and a final target.
 
 0. **Mood art and cameras.** A few mood and colour-key pictures, never
-   geometry. Fit each concept to a real judged camera and record its lens and
-   heading.
+   geometry. Fit each to a real judged camera and record its lens and heading.
 1. **The mock-up review.** For any scene with a shell, or with items whose sizes
    or places the author has not confirmed at true size, a true-size mock-up
    from the one placement registry with two sign-offs. First the clay
@@ -44,30 +41,31 @@ costly to undo: a paid generation run, a production bake and a final target.
    plan and the judged views. The placed-mesh audit runs first and fails on
    any undeclared interpenetration, any exposed coincident surface and any
    item whose declared support its geometry contradicts or that nothing holds.
-   The author signs the placement
-   sheet: item list, sizes, clearances, supports and touching pairs. The lit
-   review then lights the stand-ins at their class's planned albedo and
+   An independent reviewer then fails the mock-up against the concept pictures
+   for structure, item presence and relative placement. The author signs the
+   placement sheet: item list, sizes, clearances, supports and touching pairs.
+   The lit review then lights the stand-ins at their class's planned albedo and
    roughness as flat values, with the planned fixtures in lumens and Kelvin,
    shadows, a preview bake, the reflection probes and one fixed exposure. The
    light pass runs on it. The author reviews the light alone and signs the
    light sheet: the light plan and each camera's lens and heading. No paid
    run or bake comes before the placement signature.
-2. **Materials.** The route by surface class, albedo from a calibrated
-   reference inside its class band, a calibration board under a neutral test
-   light, and full mip chains with linear mip filtering and anisotropy on
-   slanted surfaces.
+2. **Materials.** The route by surface class; albedo from a calibrated
+   reference in its class band; a calibration board under neutral test light;
+   full mip chains with linear filtering and anisotropy on slanted surfaces.
 3. **Models and dressing.** Each model judged in the scene's light at play
    distance; every item placed by the signed table, checked and inventoried,
    with no exposed coincident faces; the scene rebuilt by one command, with
    every rebuild diffed.
 4. **Freeze and production bake.** Freeze the shell, the light-mapped props
-   and the light geometry, then bake. Every bake or capture scene reads its
-   placements from the one registry, the bake records the hashes of its
-   sources, and the scene refuses to draw a missing or mismatched bake. Every
-   triangle keeps its own light-UV space: audit after packing and stop the bake
-   on an overlap or collapse ([pipeline](references/pipeline.md#light-map-layout)).
-   Bind every texture to the material UV set, and check the bake scene's
-   shadow flags and light ranges, before tracing light
+   and light geometry, then bake. Every bake or capture scene reads its
+   placements from the one registry, and the bake records the hashes of its
+   sources and refuses to draw a missing or mismatched bake. Every triangle
+   keeps its own light-UV space: audit after packing and stop the bake on an
+   overlap or collapse
+   ([pipeline](references/pipeline.md#light-map-layout)). Bind every texture
+   to the material UV set, and check the bake scene's shadow flags and light
+   ranges, before tracing light
    ([pipeline](references/pipeline.md#bake-correctness)).
 5. **Parity.** Measure the render against the concept on matched framing, and
    fix the gaps in the scene, never in a picture.
@@ -81,17 +79,16 @@ output, gate and numbers, and one table of thresholds with the source of each.
 
 **Realism is light first.** No constant, unoccluded ambient term lights the
 room; a fill or bounce light needs a believable source and direction, and no
-specular when it is faint. Lights go through one tested conversion from
-lumens and Kelvin, shared by live and baked lights, and the light-map strength
-stays at its physical value. Each area the light plan marks lit has a source
-close enough for the planned gradient; areas marked dark get none. Bake the
-static shadows of wall objects at about 0.75 cm a texel on the lit patches;
-openings show the outside in the same units and exposure; every visible
-fixture glows from its real output. Split a number into its sources before
-changing a light, and read light ratios on a linear capture. Every light map,
-material, reflection and surface effect is set to the photoreal standard,
-never to convenience. [pipeline](references/pipeline.md#the-light-rules) has
-the rules and their sources.
+specular when it is faint. Lights use one tested conversion from lumens and
+Kelvin, shared by live and baked lights, and the light-map strength stays at
+its physical value. Each area the light plan marks lit has a source close
+enough for the planned gradient; dark areas get none. Bake static wall-object
+shadows at about 0.75 cm a texel on lit patches; openings show the outside in
+the same units and exposure; each visible fixture glows from its real output.
+Split a number into its sources before changing a light, and read light
+ratios on a linear capture. Every light map, material, reflection and effect
+is set to the photoreal standard, never to convenience.
+[pipeline](references/pipeline.md#the-light-rules) has the rules and sources.
 
 **Realism is also use.** Light makes a surface believable; use makes a place
 believable. A working workshop or kitchen shows gear left in clusters, wear
@@ -108,29 +105,27 @@ none, and clutter stays out of the reserved zones.
 
 **Make one dressed picture, then rotate it.** When a scene needs several
 concept views, dress one picture fully and derive the others from it with a
-multi-angle model, rather than generating each view from the brief. fal.ai
-hosts these, for example `fal-ai/qwen-image-edit-2511-multiple-angles`, with
-azimuth, elevation and zoom controls. A rotation keeps the props, places and
-light consistent; correct the source first, because its mistakes repeat in
-every view. Review each output for invented, moved or lost items, and use the
-rotations as concept art, never as geometry.
-[concept](references/concept.md#one-dressed-picture-many-views) has the
-method.
+multi-angle model, not from the brief. fal.ai hosts these, for example
+`fal-ai/qwen-image-edit-2511-multiple-angles`, with azimuth, elevation and
+zoom controls. A rotation keeps the props, places and light consistent;
+correct the source first, because its mistakes repeat in every view. Review
+each output for invented, moved or lost items, and use the rotations as
+concept art, never as geometry.
+[concept](references/concept.md#one-dressed-picture-many-views) has the method.
 
 **Choose each material's route by its surface class.** Natural, irregular
 surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start
-from a calibrated scan. Patterned man-made layouts (tiles, brick bonds, board
-layouts, trims) are procedural, often with scanned material inside.
-Hard-surface props are painted from a shared base-material library. Wear,
-dirt and damp are procedural masks over scanned imperfection layers. A
-project may record its own order. Albedo comes from a calibrated reference
-and sits in its class band; a colour picked from concept art or a repaint
-holds that picture's light. Set texel density from the screen's pixels per
-metre at the closest camera. Free scans: Megascans on Fab (free since
-November 2026; use its Free pricing filter), Poly Haven and ambientCG.
-Record each licence and route, never enter credentials, and ask the owner
-when in doubt. [pipeline](references/pipeline.md#stage-2-materials) has the
-bands, boards and checks.
+from a calibrated scan. Patterned man-made layouts (tiles, brick bonds,
+boards, trims) are procedural, often with scanned material inside.
+Hard-surface props use a shared base-material library. Wear, dirt and damp
+are procedural masks over scanned imperfection layers; a project may record
+its own order. Albedo comes from a calibrated reference and sits in its band;
+a colour picked from concept art or a repaint holds that picture's light.
+Set texel density from the screen's pixels per metre at the closest camera.
+Free scans: Megascans on Fab (free since November 2026), Poly Haven and
+ambientCG. Record each licence and route, never enter credentials, and ask
+the owner when in doubt.
+[pipeline](references/pipeline.md#stage-2-materials) has the bands and checks.
 
 **Measure by one contract.** Every frame number has one definition, and a
 golden set with its expected values ships in `tools/golden/`; any
@@ -142,17 +137,15 @@ measuring. [pipeline](references/pipeline.md#measure-by-one-contract) has the
 contract.
 
 **Every judged view carries an itemised inventory, and the comparison is a
-loop.** List every item as a row with its asset id or the word missing and its
-apparent size; a model in the library or an item out of frame counts as
-missing. Draw, inventory, measure, fix the largest player-facing gap in this
-order (framing, then light, then content, then materials, then post), and
-draw again until nothing moves. Run it after every build without being asked.
+loop.** List each item with its asset id or the word missing and its apparent
+size; a model in the library or an item out of frame counts as missing. Draw,
+inventory, measure, fix the largest player-facing gap (framing, then light,
+then content, then materials, then post), and repeat until nothing moves.
 
 **Five changes do not help:** more polygons or larger textures everywhere;
-repainting targets before parity or redrawing the concept; tuning the fill,
-the light-map strength, the exposure or the post sliders to hit a mean;
-chasing the concept's object count; and small blind tests or whole-frame
-scores across framings.
+repainting targets before parity or redrawing the concept; tuning fill, light
+map strength, exposure or post sliders to hit a mean; chasing the concept's
+object count; small blind tests or whole-frame scores across framings.
 [pipeline](references/pipeline.md#what-does-not-help) gives the reasons.
 
 **Place by the signed table, then check it.** Record each item's position,
@@ -160,18 +153,17 @@ yaw, pitch, scale, support, contact and gaps, and check its size, facing,
 order and alignment from every judged camera; an item turned, scaled or
 offset wrongly counts as missing. Keep every item out of the zones others
 own: player bays, camera paths, hanging fixtures, door swings, fixture
-extents and judged sight lines. A reviewer who placed nothing re-derives
-every transform.
+extents and sight lines. A reviewer who placed nothing re-derives every
+transform.
 [pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
 the zones and the table.
 
 **Test a stand-in's real bounds, not only its anchor.** Measure each placed
 mesh's world box from its geometry and transforms, and check it against the
 walls, the floor and every reserved zone; declare each wall item's mount face
-and allowed recess, and the signed pieces that may enter a zone. An anchor
-test passes a wide item whose box crosses a line: one mock-up passed every
-anchor check while a bench crossed the cue reserve, two wall decals stood
-edge-on and a chair reached into it.
+and allowed recess. An anchor test passes a wide item whose box crosses a
+line: one mock-up passed every anchor check while a bench crossed the cue
+reserve and a chair reached into it.
 [pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one)
 has the method.
 
@@ -194,12 +186,12 @@ One model from setup to a finished GLB; open references only as needed.
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
 | [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 195 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 362 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 368 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2344 |
-| [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2659 |
+| [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 556 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The seven scripts this file runs are in `tools/` beside it. Below,

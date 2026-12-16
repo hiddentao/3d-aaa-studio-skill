@@ -14,9 +14,11 @@ scene.json:
              "reason": "the lid rests on the crate"}],
   "floor": 0.0,
   "allow_air": ["dinghy"],
+  "require_concept": true,
+  "invented": {"stool": "the author asked for a repair stool not in the concept"},
   "models": [
     {"name": "bench", "file": "bench.glb", "at": [1.2, -2.0, 0.0],
-     "support": "floor"},
+     "support": "floor", "concept": "concept-main.png: bench under the window"},
     {"name": "boot", "file": "boot.glb", "at": [1.3, -2.1, 0.45],
      "support": "bench"},
     {"name": "lantern", "file": "lantern.glb", "at": [4.0, 2.8, 2.2],
@@ -41,8 +43,11 @@ under "derived"; a model that no support claims fails. "allow_air" names an
 item exempted from the support check when it gives no declaration of its own,
 the older way a scene declared a suspended fixture or a shelf prop. "at" is
 the model's placement in world metres; without it the model is audited at the
-origin. --dir checks the models only for cards, since it places every one at
-the origin. Prints the findings as JSON and exits 1 when any is found.
+origin. With "require_concept": true, each model must also name its "concept"
+source (the picture and the region that show the item in place) or appear in
+"invented" with the author's recorded reason. --dir checks the models only for
+cards, since it places every one at the origin. Prints the findings as JSON
+and exits 1 when any is found.
 """
 import argparse
 import glob
@@ -213,6 +218,26 @@ def audit(entries, touch, floor):
     return findings, derived
 
 
+def check_concept_sources(models, invented):
+    """Fails each model with no concept source and no authored invented reason."""
+    findings = []
+    for model in models:
+        name = model.get('name', os.path.basename(model.get('file', '')))
+        concept = model.get('concept')
+        if isinstance(concept, str) and concept.strip():
+            continue
+        if name in invented:
+            reason = invented[name]
+            if isinstance(reason, str) and reason.strip():
+                continue
+            findings.append({'model': name,
+                             'fault': 'is listed as invented, but the entry gives no reason'})
+            continue
+        findings.append({'model': name,
+                         'fault': 'has no concept source and no invented reason'})
+    return findings
+
+
 def parse_touch(entries):
     """Maps a sorted model pair to its reason, or to None when it gives none."""
     touch = {}
@@ -287,6 +312,15 @@ def selftest():
     findings, derived = run([model('dinghy', [0, 0, 1], [1, 1, 1.2], exempt=True)])
     assert not findings and not derived, 'an allow_air item was not exempt'
 
+    sourced = [{'name': 'bench', 'concept': 'concept-main.png: under the window'}]
+    assert not check_concept_sources(sourced, {}), 'a sourced model failed'
+    findings = check_concept_sources([{'name': 'stool'}], {})
+    assert findings and 'no concept source' in findings[0]['fault'], 'an unsourced model passed'
+    findings = check_concept_sources([{'name': 'stool'}], {'stool': 'the author asked for it'})
+    assert not findings, 'a reasoned invented model failed'
+    findings = check_concept_sources([{'name': 'stool'}], {'stool': ''})
+    assert findings and 'no reason' in findings[0]['fault'], 'a bare invented entry passed'
+
     print('SELFTEST audit_scene ok')
 
 
@@ -300,6 +334,8 @@ def main():
     models = []
     floor = None
     allow_air = set()
+    require_concept = False
+    invented = {}
     if args.dir:
         for path in sorted(glob.glob(os.path.join(args.dir, '*.glb'))):
             models.append({'name': os.path.basename(path), 'file': path})
@@ -312,6 +348,8 @@ def main():
         touch = parse_touch(scene.get('touch', []))
         floor = scene.get('floor')
         allow_air = set(scene.get('allow_air', []))
+        require_concept = bool(scene.get('require_concept', False))
+        invented = scene.get('invented', {})
         models = scene.get('models', [])
 
     findings = []
@@ -347,6 +385,8 @@ def main():
                         'audited': not allowed and not args.dir,
                         'support': support, 'exempt': name in allow_air})
 
+    if require_concept and not args.dir:
+        findings.extend(check_concept_sources(models, invented))
     placed_findings, derived = audit(entries, touch, floor)
     report = {'models': len(models), 'findings': findings + placed_findings}
     if derived:

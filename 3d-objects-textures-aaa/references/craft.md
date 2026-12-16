@@ -87,6 +87,12 @@ Sections:
 - **Bands of detail are relative to the space.** Inside a room, judge detail
   in bands the room has (the focal object, the walls, the view outside), not
   in fixed distance bands that a small room never reaches.
+- **Furnish from the concept's clusters, not the free spots.** The density
+  of a concept comes from how its groups crowd a corner, a wall or a bench.
+  Copy each group's place and order, and have a separate reviewer fail the
+  mock-up against the concept region by region. An item moved to an open spot
+  because the list has one fails the review even when every listed item is
+  present.
 - **Match a camera to the concept only to start the blockout.** Artists solve
   it (fSpy is one tool), overlay the concept on the engine view, and keep
   adjusting the camera as the blockout grows. Painted perspective often

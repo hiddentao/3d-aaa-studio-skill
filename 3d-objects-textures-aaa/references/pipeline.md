@@ -390,6 +390,38 @@ cost, not the wait. Cut in this order:
    larger than its first view play early; it cannot make a first view of
    hundreds of megabytes fast on its own.
 
+### Fail the mock-up against the concept before the author sees it
+
+A mock-up built from the inventory alone can hold every listed item and still
+show a different room. Items drift into free floor and wall space, clusters
+lose their order, and extras appear where no concept picture draws them. A
+separate reviewer who placed nothing compares every judged render with the
+concept picture it matches, region by region, before the author sees it. Give
+the reviewer the concept pictures, the renders and the placement registry,
+and have the reviewer write the findings to a review file beside the mock-up.
+
+The reviewer fails the mock-up on four things:
+
+- Structure: trusses, posts, braces, openings, windows, stage, steps and
+  doors, and any beam, arch or opening that no concept picture shows.
+- Layout: where each cluster stands in the room, its wall and bay, its depth
+  from the judged camera, and the floor and wall space the concept leaves
+  clear.
+- Items: each item the concept shows and its count, with nothing added that
+  no concept picture shows.
+- Relative position: what stands beside, on, under or against what. An item
+  the concept draws beside another item sits beside it in the mock-up, not in
+  another free spot.
+
+Every placed item names the concept picture and the region that shows it
+there. An item the concept does not draw where the mock-up puts it fails the
+review even when the inventory lists it: move it to the place the concept
+draws, or record the author's decision to add it. `tools/audit_scene.py` with
+`"require_concept": true` fails any model whose entry names no concept source
+and is not listed in `invented` with the author's reason. Render again after
+the fixes and repeat until no finding remains open. Show the review file with
+the mock-up sheet so the author reads the findings already settled.
+
 ### The groups of neighbours pass before the whole room
 
 A room has natural groups: the sill set under one window, a tool board, a
@@ -2060,7 +2092,8 @@ these terms before anyone judges its output:
   before charting, with no overlap or collapse across every model on the page
   ([light-map layout](#light-map-layout)).
 - **Linear radiance without albedo:** the page stores light only, never surface
-  colour ([albedo from a calibrated reference](#albedo-from-a-calibrated-reference)).
+  colour
+  ([albedo from a calibrated reference](#albedo-from-a-calibrated-reference)).
 - **Raw linear output:** the baker passes the raw linear float buffer to the
   encoder, never a display-encoded file. A save path that applies the display
   transform is a bake fault, even when the image is tagged linear: Blender's
@@ -2077,7 +2110,8 @@ these terms before anyone judges its output:
 - **The engine's exact file layout:** radiance rows top-down, and the
   direction at half resolution.
 - **An edge-repeating padding ring:** every unused texel filled from its
-  nearest island ([every texture carries a gutter](#every-texture-carries-a-gutter)).
+  nearest island
+  ([every texture carries a gutter](#every-texture-carries-a-gutter)).
 - **Determinism:** the same sources produce the same bytes.
 - **NaN is a failed bake:** reject the pass, never clamp it and ship it.
 
@@ -2212,6 +2246,12 @@ sees in a frame. Paper, wear decals and distant backdrops are named with their
 reason, and a built-to-touch pair is declared in `touch` with its reason. A
 surviving stand-in, a floating prop or an undeclared overlap fails here,
 before anyone spends time judging a frame that cannot be finished.
+
+With `"require_concept": true` in the scene file, the same audit also fails
+any model whose entry has no `concept` source naming the picture and region
+that show it, unless the model is in `invented` with the author's recorded
+reason. This keeps every placed item traceable to the approved concept and
+every departure an authored decision.
 
 A box audit is not enough for surfaces. Boxes cannot see two faces in the same
 plane, duplicate faces at a joint or a self-overlap inside one model. Run the
