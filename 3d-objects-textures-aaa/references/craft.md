@@ -112,6 +112,17 @@ Sections:
   parts over as many rounds as it needs, up to a soft cap of ten, then ask
   the author to rule on what is still open. Build no stand-in until the plan
   is signed.
+- **Check every mock-up render against its light and shell claims.** Close
+  the shell at each junction (roof deck to wall top, eaves fascia) and scan
+  the side and hero renders for a bright slit where sky shows through. Put
+  each light outside its opaque mesh and nearby clutter, then measure the
+  pool it should make (bench, table, curtain) in pixels; a spot aimed only
+  at the first object often overshoots onto the back wall, so check the
+  flanking surfaces stay dark and highlights are not clipped. Project the
+  foreground and end clusters through the camera's field to confirm the
+  chosen lens frames them at the concept's proportions. Keep the plan view
+  square to the hall's length with roof framing hidden, and keep scale
+  figures in the grey pass only.
 - **Match a camera to the concept only to start the blockout.** Artists solve
   it (fSpy is one tool), overlay the concept on the engine view, and keep
   adjusting the camera as the blockout grows. Painted perspective often
