@@ -17,6 +17,8 @@ Sections:
 - [The rule that this file exists for](#the-rule-that-this-file-exists-for)
 - [The order of work](#the-order-of-work)
 - [Stage 0: mood art and cameras](#stage-0-mood-art-and-cameras)
+- [The scene plan: decompose the concept
+  before the mock-up](#the-scene-plan-decompose-the-concept-before-the-mock-up)
 - [Stage 1: the mock-up review](#stage-1-the-mock-up-review)
 - [Spend triangles and textures by
   role](#spend-triangles-and-textures-by-role)
@@ -58,6 +60,7 @@ never failed is not a gate.
 | Stage | What comes out | What it gates |
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
+| 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
 | 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
@@ -270,6 +273,50 @@ taken. Draw it to the dimensions the project has.
 Output of the stage: the mood pictures, the content list, the look numbers and
 the camera file, checked in beside the scene.
 
+## The scene plan: decompose the concept before the mock-up
+
+The mock-up never starts from a quick look at the pictures. First the concept
+set is taken apart into a written scene plan, and that plan is reviewed
+adversarially before any stand-in mesh exists. [scene-plan](scene-plan.md)
+holds the method, the plan template and the review loop; the rules are:
+
+- **Read every picture as a 3D space.** Recover the camera, fix one frame and
+  unit, measure from known-size anchors, divide each picture into sections
+  and reverse-engineer each section: the structure, the item, the item's
+  faces, its place, its support, and the light and shadow that prove it.
+- **Break down the structure and its joints.** List every structural member
+  with its section, material, span, angle and connection to what it bears on
+  and what bears on it. State whether a post stands on a wall or inboard of
+  it, where every brace lands, the roof pitch, the stair rise and run, and
+  the bay rhythm. A member with no joint or no support is a finding.
+- **Place every item against gravity and the structure.** For each item
+  record its support or mount: on the floor, resting on or stacked on a
+  named item, leaning against a named member or wall, hung from a named beam
+  or hook with its chain or rope, or fixed to a wall. Record what stands
+  beside, inside or on it, its facing, its parts and materials, and the
+  display detail a person can name at the judged camera: a label, dial, motif
+  or card face. Record the count and density of every cluster. Leave out
+  cracks and surface grain; those belong to materials.
+- **Use shadow and light as evidence.** A contact shadow proves contact; a
+  cast shadow gives a light's direction, height and softness; a pool shows
+  the cone and aim; a reflection shows what a glossy surface faces. Write the
+  per-state lighting plan with the sources, places, aims, colours and pools
+  the pictures show, and no ambient source they do not show.
+- **Record what is uncertain.** Mark each inference seen, inferred or
+  unknown. Where views conflict, say which governs and why; list hidden
+  sides to be invented, items kept or cut with reasons, and numbered
+  questions for the author.
+- **Review the plan adversarially over rounds.** A separate reviewer who
+  wrote none of the plan attacks it against the pictures, section by section,
+  for missing or invented structure, wrong joints, angles or supports, moved
+  or missing items, wrong density, unsupported light and unproven claims.
+  The builder revises and logs each round. The reviewer may pass the plan
+  early when the only findings left are details too small to read at the
+  judged cameras. The soft cap is ten rounds; if findings remain after ten,
+  stop and ask the author to rule on them. The signed plan is the input to
+  the mock-up, and every shell member, stand-in, fixture and zone carries its
+  plan id.
+
 ## Stage 1: the mock-up review
 
 The craft for this stage is in [craft](craft.md): blockout, scale and metrics,
@@ -278,7 +325,10 @@ the light gates block anything.
 
 Any scene with a shell, such as a room or a street, or with items whose sizes
 or places the author has not yet confirmed at true size, gets a mock-up review
-before any final picture, paid run or production bake. The review has two
+before any final picture, paid run or production bake. The mock-up is built
+from the signed scene plan
+([the scene plan](#the-scene-plan-decompose-the-concept-before-the-mock-up)),
+not from the inventory alone. The review has two
 sign-offs on one very low-fidelity 3D model of the scene, read from the one
 placement registry and drawn by the engine from its own judged cameras and
 from above: the clay pass first, for placement alone, then the lit review, for

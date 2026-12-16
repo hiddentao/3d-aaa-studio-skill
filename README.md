@@ -37,20 +37,28 @@ Blender and the Tripo3D CLI.
 0. **Mood art and cameras.** A few mood and colour-key pictures, each fitted
    to a judged camera. For several views, rotate one dressed picture with a
    multi-angle model.
-1. **The mock-up review.** A true-size, low-fidelity mock-up from the one
-   placement registry. An independent reviewer fails it against the concept
-   pictures for structure, items and relative placement before the author
-   sees it. Sign the clay pass for placement, then the lit pass for light
-   alone, before any final picture, paid run or production bake.
-2. **Materials.** A route by surface class, and albedo from a calibrated
+1. **The scene plan.** Decompose the concept pictures into a written plan:
+   frame and cameras, structural members with their connections and angles,
+   every item with its support, neighbours, materials and display detail,
+   clusters, per-state lighting and shadow evidence, and open questions. A
+   separate reviewer attacks the plan over rounds, with a soft cap of ten
+   before the author rules on open findings. No stand-in is built until the
+   plan is signed.
+2. **The mock-up review.** A true-size, low-fidelity mock-up from the signed
+   plan and the one placement registry. An independent reviewer fails it
+   against the concept pictures for structure, items and relative placement
+   before the author sees it. Sign the clay pass for placement, then the lit
+   pass for light alone, before any final picture, paid run or production
+   bake.
+3. **Materials.** The route by surface class, and albedo from a calibrated
    reference inside its class band.
-3. **Models and dressing.** Judge each model in the scene's own light at play
+4. **Models and dressing.** Judge each model in the scene's own light at play
    distance. Place every item by the signed table and inventory it.
-4. **Freeze and production bake.** Freeze the shell, the light-mapped props and
+5. **Freeze and production bake.** Freeze the shell, the light-mapped props and
    the light geometry, then bake and record the hashes of the sources.
-5. **Parity.** Measure the render against the concept on matched framing, and
+6. **Parity.** Measure the render against the concept on matched framing, and
    fix the scene rather than the picture.
-6. **Final targets and verification.** Paint each target from the parity render
+7. **Final targets and verification.** Paint each target from the parity render
    for finish only, sign it, and store the frames and numbers.
 
 Only a paid run, a production bake and a final target wait for a signature.

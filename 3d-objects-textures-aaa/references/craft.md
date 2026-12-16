@@ -95,6 +95,15 @@ Sections:
   separate reviewer fail the mock-up against the concept region by region. An
   item moved to an open spot because the list has one fails the review even
   when every listed item is present.
+- **Decompose the concept before any mock-up geometry.** Write the scene plan
+  first: frame and cameras, every structural member with its joints, angles
+  and supports, each picture section mapped to the 3D space, each item with
+  its support or mount, neighbours, parts, materials and named display
+  detail, cluster counts and density, the per-state light and shadow plan,
+  and an uncertainty list. Do not record cracks or texture grain. Have a
+  separate reviewer attack the plan section by section over as many rounds as
+  it needs, up to a soft cap of ten, then ask the author to rule on what is
+  still open. Build no stand-in until the plan is signed.
 - **Match a camera to the concept only to start the blockout.** Artists solve
   it (fSpy is one tool), overlay the concept on the engine view, and keep
   adjusting the camera as the blockout grows. Painted perspective often

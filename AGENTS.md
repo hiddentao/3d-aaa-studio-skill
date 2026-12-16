@@ -5,7 +5,7 @@ written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
 skills, install the `3d-objects-textures-aaa/` directory instead. It has the
-full detail in nine reference files and seven Blender scripts, and the agent
+full detail in ten reference files and seven Blender scripts, and the agent
 reads each reference only when a task needs it.
 
 ## The rules
@@ -315,6 +315,25 @@ sliders to hit a mean; chasing the concept's object count instead of dressing
 each wall from a written story and one anchor; and small blind tests or
 whole-frame scores across framings. The studio practice under each stage is
 in `3d-objects-textures-aaa/references/craft.md`.
+
+**38. Decompose the concept into a reviewed scene plan before any mock-up.**
+Write a detailed plan of the space before building stand-ins or the registry:
+the camera and frame, scale anchors and dimensions; the structural skeleton
+member by member with section sizes, spans, angles, materials and connections,
+including whether posts stand on a wall or inboard of it and where each brace
+lands; openings, fixed surfaces and reserved zones; every item with its
+count, support or mount, gravity, facing, neighbours, parts, materials and
+display detail visible at the judged camera; every cluster's count and
+density; the per-state lighting and shadow plan with each source's place,
+aim, cone and evidence; use, wear and ambiguities labelled seen, inferred or
+unknown. Omit every crack and surface grain. A separate reviewer who wrote
+none of the plan attacks it against each picture, section by section, over
+as many rounds as the findings need; it may pass early when only details too
+small to read at the judged camera remain, and the soft cap is ten rounds,
+after which the author rules on what is still open. The signed plan is the
+input to the mock-up, and every shell member, stand-in, fixture and zone
+keeps its plan id. `scene-plan.md` in the skill's references holds the
+template and method.
 
 ## Editing this skill itself
 
