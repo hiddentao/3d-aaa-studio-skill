@@ -402,13 +402,17 @@ and have the reviewer write the findings to a review file beside the mock-up.
 
 The reviewer fails the mock-up on four things:
 
-- Structure: trusses, posts, braces, openings, windows, stage, steps and
-  doors, and any beam, arch or opening that no concept picture shows.
+- Structure: trusses, posts and their braces, openings, windows, stage,
+  steps and doors, including whether a post stands inboard of the wall where
+  the picture shows a side aisle or on the wall, and any beam, arch or
+  opening that no concept picture shows.
 - Layout: where each cluster stands in the room, its wall and bay, its depth
   from the judged camera, and the floor and wall space the concept leaves
   clear.
-- Items: each item the concept shows and its count, with nothing added that
-  no concept picture shows.
+- Items: each item the concept shows, its count and the density of each
+  cluster, since a mock-up can hold one of each listed type in a thin row
+  where the concept crowds a corner, with nothing added that no concept
+  picture shows.
 - Relative position: what stands beside, on, under or against what. An item
   the concept draws beside another item sits beside it in the mock-up, not in
   another free spot.
