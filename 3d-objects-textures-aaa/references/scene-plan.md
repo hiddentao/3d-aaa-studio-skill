@@ -131,12 +131,13 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    the other direction. Add the attachment census: for each post, beam bay
    and brace list the props fixed to or hung from it (rope coils, wrapped
    rope, hooks, rings, chains, bracket lanterns, pulleys, cages, bags) with
-   position and mount, and record the members that carry none. For every bearing, state the exact level of the
-   carrier's top and the borne member's underside from one shared plane
-   formula; a purlin or plate that sits above or below the member it is said
-   to carry is a finding. Where an opening sits in a framed surface, give the
-   position of every framing member around it and the clear gap to the
-   opening edge; no rafter, joist or bar crosses a window or door opening.
+   position and mount, and record the members that carry none. For every
+   bearing, state the exact level of the carrier's top and the borne
+   member's underside from one shared plane formula; a purlin or plate that
+   sits above or below the member it is said to carry is a finding. Where
+   an opening sits in a framed surface, give the position of every framing
+   member around it and the clear gap to the opening edge; no rafter, joist
+   or bar crosses a window or door opening.
 3. **Openings and fixed surfaces.** Doors, windows, hatches, arches and
    their frames, mullions, sills and heads, with their shapes, sizes,
    positions and the wall each pierces; floors, decking, steps, stage and
@@ -146,9 +147,9 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
 4. **Items.** One row for each item id, with its count, role and tier in the
    scene. Include every attachment from the member census as its own row,
    with its member and mount; a prop seen on a post or beam is a planned
-   item, not clutter to improvise at the mock-up stage. Give its concept source (picture and the region that shows it),
-   position in the scene frame, footprint, full pose (yaw, pitch and roll),
-   and how it
+   item, not clutter to improvise at the mock-up stage. Give its concept
+   source (picture and the region that shows it), position in the scene
+   frame, footprint, full pose (yaw, pitch and roll), and how it
    meets gravity and the structure: freestanding on the floor, resting on a
    named item, stacked on a named item, leaning against a named member or
    wall, hung from a named beam or hook on a chain or rope, or fixed to a
