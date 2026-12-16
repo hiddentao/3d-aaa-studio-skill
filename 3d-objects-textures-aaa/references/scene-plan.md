@@ -68,6 +68,26 @@ beam running along the hall, or a line of posts hidden behind props.
 - **Divide the picture into sections.** Mark floor, walls, roof, openings,
   each wall bay, the stage or focal area, and each cluster of items. For each
   section write what part of the 3D space it shows and how deep it is.
+- **Census every member attachment.** Posts, columns, braces, tie beams,
+  rafters and purlins carry dressing props: rope coils, wrapped rope, iron
+  rings and hooks, hanging chains and padlocks, lanterns on brackets,
+  pulleys, birdcages, bags and garments. Before writing rows, make a close
+  crop of each post and each beam bay in every picture and list every
+  attachment on it, even when the object is small. Record the list per
+  member (including members with none) as the attachment census. A cluster
+  of small props on a post is not optional dressing; if the picture shows
+  it, the plan has a row and the mock-up has a stand-in.
+- **Check screen proportions by projection.** Before fixing the frame, pick
+  landmarks the pictures show clearly (post spacing, stage or curtain width,
+  main door width, wall height, foreground cluster inner edges) and measure
+  their pixel positions in each concept picture. Choose the camera position,
+  lens and hall dimensions so a perspective projection of the plan lands
+  those landmarks at the concept's frame fractions (for example the main tie
+  beam spans about 60% of the frame, the stage curtain about 20%, and the
+  foreground table and trunk stack enter the bottom corners). Record the
+  predicted pixel or fraction of each landmark. Do not wait for the mock-up
+  to discover that the lens is too wide or the room too broad: the plan
+  owns the camera fit, and the mock-up uses the plan's cameras.
 - **Use image tools as eyes, not as truth.** Crop and enlarge each region,
   raise contrast to trace dark beams, mark a grid or vanishing lines, and use
   edge or line detection, vanishing-point or camera fitting, segmentation or
@@ -108,7 +128,10 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    pitch, brace angles, stair rise and run, and similar values, and check
    that every brace meets two members. A member family seen in one direction
    does not excuse missing the members that tie those frames together along
-   the other direction. For every bearing, state the exact level of the
+   the other direction. Add the attachment census: for each post, beam bay
+   and brace list the props fixed to or hung from it (rope coils, wrapped
+   rope, hooks, rings, chains, bracket lanterns, pulleys, cages, bags) with
+   position and mount, and record the members that carry none. For every bearing, state the exact level of the
    carrier's top and the borne member's underside from one shared plane
    formula; a purlin or plate that sits above or below the member it is said
    to carry is a finding. Where an opening sits in a framed surface, give the
@@ -121,7 +144,9 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    and wear. Mark the reserved zones: clear aisles, focal working space,
    camera paths, door swings, hanging fixture drops and judged sight lines.
 4. **Items.** One row for each item id, with its count, role and tier in the
-   scene. Give its concept source (picture and the region that shows it),
+   scene. Include every attachment from the member census as its own row,
+   with its member and mount; a prop seen on a post or beam is a planned
+   item, not clutter to improvise at the mock-up stage. Give its concept source (picture and the region that shows it),
    position in the scene frame, footprint, full pose (yaw, pitch and roll),
    and how it
    meets gravity and the structure: freestanding on the floor, resting on a
@@ -215,6 +240,22 @@ the brick. The plan records pose and touching the same way for every object:
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 
+- **Recount before reading the rows.** First walk the pictures alone and
+  write an independent census: every item, every member attachment on each
+  post and beam bay, and every fixture. Only then compare it set by set
+  against the plan rows and report both missing and extra items. Checking
+  only the listed rows lets an omission pass every round.
+- **Attack completeness by census.** For each post and beam bay count the
+  visible attachments in the crops and compare with the census table; a
+  member that carries visible props in the picture and none in the plan
+  fails the round. Count clusters, not only kinds: if a picture shows three
+  cages near the posts and the plan lists one, the plan is short.
+- **Project the plan through its cameras.** Compute projected landmark
+  positions and frame fractions from the plan's coordinates and cameras and
+  compare them with the concept pictures, including the foreground cluster
+  entries, the main beam span, the opening or curtain width and the floor
+  share. A mismatch means the lens, camera position or room proportions are
+  wrong at plan stage; fix them there before any mock-up is built.
 - Walk each picture from the whole to its regions and then its sections.
   Every visible object, structural member, connection, fixture and light
   source has a row; every row has a place in a picture or an author decision.
@@ -254,6 +295,13 @@ soft cap is ten rounds: if open findings remain after ten rounds, stop and
 take the plan and findings to the author for a ruling instead of looping. The
 author may ask for more rounds.
 
+The early stop has limits: it covers only texture grain, stains and marks
+too small to name. A named prop on a post or beam, a missing cluster, a
+wrong item side or a camera whose projected proportions differ from the
+picture is never a sub-visible detail, however many rounds have passed.
+Before any pass, the reviewer repeats the independent census and projection
+check, and confirms the count of member attachments matches the pictures.
+
 ## The plan template
 
 ```markdown
@@ -265,6 +313,8 @@ Review log: round, date, reviewer verdict, open findings
 2. Structural skeleton and connections
 | id | member | section | material | span | ends/connections | angle | bears on | spans along |
 3. Openings, fixed surfaces and reserved zones
+   Member attachment census: member id | pictures/crops | attachments seen
+   (prop, side, height, mount) | plan item ids | members with none
 4. Items
 | id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | confidence |
 5. Clusters and dressing density
