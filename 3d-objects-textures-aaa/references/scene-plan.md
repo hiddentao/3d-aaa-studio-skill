@@ -18,6 +18,37 @@ Sections:
 - [The plan template](#the-plan-template)
 - [From plan to mock-up](#from-plan-to-mock-up)
 
+### Hard rules: exact inventory, no approximations (owner ruling, 2026-12-17)
+
+These rules override any habit of summarizing or deferring:
+
+- **Exact inventory of every single item.** The plan is an extremely detailed
+  and thorough inventory of everything in the scene: every structural member,
+  joint fitting and fastener, prop and every piece inside a cluster or
+  container (each box on a shelf, each bottle, each card, each chain, each
+  bolt), every surface, mark and light. Nothing that the pictures show or
+  that the scene contains may be missing from the plan.
+- **No approximations.** Approximations are not allowed: no "about", "roughly",
+  "approx.", "~", "approximately", "several", "a few", "or so", "stand-in to
+  be refined", "deferred", "simplified", "optional", "generic", "misc." or
+  other vague substitute. Every row gives exact numbers (millimetres or
+  centimetres), exact counts, exact positions and exact parts. When a picture
+  hides a dimension, measure it from the crops and the camera projection, or
+  derive it from the visible neighbours and contacts, and record the exact
+  measured value with its method. A value that cannot yet be measured keeps
+  the row open as a blocker; it is never filled with a guess or an
+  approximation.
+- **One row per piece.** A count is never a row. Every piece gets its own id,
+  place, size, orientation, support, contacts, material and parts. The plan
+  file has no size limit: expand every cluster into child rows and keep going
+  until every piece is listed.
+- **Parallelise the reading.** Divide each picture into regions,
+  subsections and single items, and run independent crop readers in parallel
+  over them. Each reader writes exact rows for its region; the builder merges
+  the results, reconciles overlaps and re-reads every crop until a missing
+  sweep returns zero rows. Parallel readers never replace the final
+  whole-plan consistency check.
+
 ## What the plan is
 
 The plan is the bridge between the accepted concept pictures and the
