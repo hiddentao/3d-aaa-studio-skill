@@ -150,6 +150,20 @@ beam running along the hall, or a line of posts hidden behind props.
   predicted pixel or fraction of each landmark. Do not wait for the mock-up
   to discover that the lens is too wide or the room too broad: the plan
   owns the camera fit, and the mock-up uses the plan's cameras.
+- **Crop and read each section at zoom, recursively.** Decompose the scene
+  from the whole picture to large sections (roof, left wall, right wall,
+  stage, floor foreground), then subsections (a truss bay, a bench, a wall
+  rail), then sub-subsections and single items (a post head, one trunk, one
+  fixture). For every crop, read that crop on its own as a fresh question:
+  list every item in it with full detail of shape, parts, material, colour,
+  size, orientation, contacts and condition, then add or correct the plan
+  rows for that crop. Use this liberally in both the first draft and every
+  review round: crop each section and subsection again, read it alone, and
+  compare the list with the plan so nothing is read only from the
+  whole-frame glance or inherited from an earlier summary. The grid crops
+  from `inventory_grid.py` start this pass; add closer crops wherever a
+  crop holds a cluster, a joint or a small detail. Record the crop, its
+  region and what it adds or corrects.
 - **Use image tools as eyes, not as truth.** Crop and enlarge each region,
   raise contrast to trace dark beams, mark a grid or vanishing lines, and use
   edge or line detection, vanishing-point or camera fitting, segmentation or

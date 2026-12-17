@@ -101,7 +101,7 @@ for (const needed of [
   "planner-inventory.json", "reviewer-inventory.json", "inventory-diff.md",
   "Coverage matrix", "Inventory diff", "Camera projection",
   "Item box check", "Trace check", "Rounds and stopping", "at least ten rounds",
-  "what is missing from the plan"]) {
+  "what is missing from the plan", "Crop and read each section at zoom"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
