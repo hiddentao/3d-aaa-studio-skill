@@ -402,9 +402,12 @@ light review.
 
 ### Adversarial fidelity rounds before the author sees it
 
-A separate reviewer who built none of the mock-up runs at least five
+A separate reviewer, or a team of independent sub-agents split by view,
+region or check type, who built none of the mock-up runs at least five
 adversarial fidelity rounds on the rendered mock-up against the signed plan
-and the accepted pictures before the author sees a sheet. Rounds one to five
+and the accepted pictures before the author sees a sheet. Each reviewer
+writes its own findings file; the builder merges, answers and records every
+verdict. Rounds one to five
 are mandatory even if an early round reports no findings: the next round then
 changes angle (plan-to-render trace, projected item boxes, close-up crops of
 each cluster, material classes, draped and hardware paths, depth order).

@@ -377,6 +377,17 @@ the brick. The plan records pose and touching the same way for every object:
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 
+- **Use one reviewer or a team of independent reviewers.** Adversarial review
+  may be split across multiple sub-agents that each work independently: one
+  per picture, region, cluster or check type (structure, joint hardware,
+  props and child rows, paths, lighting, projection boxes, trace). Each
+  reviewer uses fresh crops and writes its own findings file and verdict;
+  no reviewer sees another reviewer's findings before writing its own. The
+  builder merges the findings, de-duplicates them, answers every one and
+  records each reviewer's verdict for the round. A round passes only when
+  every reviewer's open findings are closed and the merged missing-from-plan
+  count is zero. Large plans, many pictures and many regions call for this
+  split by default.
 - **Independent inventory gate before reading the rows.** First walk the
   grid crops alone and fill `reviewer-inventory.json` (same shape as the
   planner file) with every object, count, support or zone; do not open the

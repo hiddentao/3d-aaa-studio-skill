@@ -160,7 +160,8 @@ the author pass the group. Every one of these mock-ups is a low-fidelity
 render: the reference picture that feeds an item's run is a separate,
 high-fidelity drawing, never a mock-up frame. Before the author sees the
 mock-up, an independent reviewer who placed nothing runs at least five
-mandatory fidelity rounds on the rendered mock-up against the signed plan and
+mandatory fidelity rounds (one reviewer or a team split by view or region) on
+the rendered mock-up against the signed plan and
 the approved concept pictures: it traces every plan id and child row to one
 registry entry and builder handler (unknown or unbuilt ids fail the build),
 checks size, material class and path detail, crops each view against the
@@ -333,8 +334,9 @@ measured size, position, orientation, support, contacts, parts and material.
 Unmeasured values stay open blockers, never guesses. A count is never a row.
 The plan carries no change log, review log or version history; reviews and
 inventories are separate files beside it. A separate reviewer who wrote none
-of the plan reviews it for at least ten mandatory rounds, even when an early
-round reports no findings; every round opens with a missing-from-plan sweep
+of the plan reviews it, as one reviewer or a team of independent sub-agents
+split by region or check type, for at least ten mandatory rounds, even when
+an early round reports no findings; every round opens with a missing-from-plan sweep
 whose count must reach zero, checks projected item boxes and depth order, and
 traces plan ids to the registry and builder. After round ten the reviewer
 passes only a round with no open finding; at fifteen open rounds the author
