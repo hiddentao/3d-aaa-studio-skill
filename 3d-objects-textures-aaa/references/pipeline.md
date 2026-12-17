@@ -422,8 +422,9 @@ Each round checks the drift three ways:
 - **The picture.** The reviewer renders every judged view, crops each grid
   cell from the render and the matching concept, overlays the projected plan
   boxes and ids, and lists each missing item, displaced or hidden cluster,
-  wrong size, wrong colour class, missing heap/drape/pile, and missing joint
-  plate, strap, bolt pattern or framing member. Whole-frame glances do not
+  wrong size, wrong colour class, missing heap/drape/pile, and any missing
+  structural member or joint fitting, plate, strap, fastener or fastener
+  pattern. Whole-frame glances do not
   count as a round.
 - **The record.** Each round writes its findings with picture, region,
   plan id and fix into the review log; the builder fixes the plan or the

@@ -120,25 +120,31 @@ beam running along the hall, or a line of posts hidden behind props.
   is a missing placement that the mock-up cannot draw. Name the colour and
   material class in the plan, and let the stand-in take that class instead
   of a palette invented in the builder.
-- **Draped, hanging and trailing assemblies record a path.** A chain, rope,
-  drape or cord gives its full path as points and sizes: the heap or anchor
-  on its support, the edge or hook it crosses, the hanging run length and
-  direction, and the floor coil, pile or weight it ends in. State the heights
-  at each point. "Chains draped to the floor" is a theme, not a path, and
-  the stand-in must build every segment the plan names.
-- **Count every structural member and record its joint hardware.** Per truss
-  line and bay, count the tie beams, principal and common rafters (spacing
-  along the bay), king and queen posts, struts, collars, braces and knee
-  braces. Per slope, count the longitudinal members: ridge, each purlin row
-  with its slope station, wall and post-line plates, girder chords. At each
-  joint record the iron plates, straps, brackets, bolts and washers: which
-  face carries them, their length, width and bolt pattern (for example a
-  strap across a tie beam end with four bolt heads, or a strap on the king
-  post at the tie crossing). "Joint straps" as a bare count with no joint,
-  face or pattern is not a row. The mock-up builds plates as thin dark
-  boxes and bolt heads as small studs on those faces, and roof openings
-  record their arch, light split and glazing bars, so the framing and its
-  hardware read the same as the picture.
+- **Draped, hanging and trailing assemblies record a path.** Any flexible
+  piece that is attached, hung, draped or trailed (chain, rope, cable, hose,
+  cloth, bunting, rigging, vine, wire: whatever the scene uses) gives its
+  full path as points and sizes: the heap or anchor on its support, the
+  edge, hook or point it crosses, the hanging run length and direction, and
+  the coil, pile, anchor or weight it ends in. State the height at each
+  point. "Draped to the floor" is a theme, not a path, and the stand-in must
+  build every segment the plan names.
+- **Count every structural member and record its joint hardware.** The rule
+  covers any built structure in any kind of scene: frames and trusses, beam
+  or column grids, floor and bridge decks, roofs and ceilings, stairs,
+  railings, shelves, racks, scaffolds, pipe runs. For each structural line,
+  bay and level, count its members and their positions and sizes: primary
+  and secondary members, posts, struts, braces, ties, collars, plates,
+  rails, joists, ribs, purlins or their counterparts in that structure.
+  Record the spacing or station of repeated members. At each joint, list
+  every fitting that holds it: plates, straps, brackets, cleats, clamps,
+  bolts, rivets, pins, welds, lashings or the fasteners of that material.
+  For each, record the face or side that carries it, its length and width,
+  and its fastener pattern (for example four bolt heads in a vertical row).
+  A bare count such as "straps" with no joint, face or pattern is not a
+  row. The mock-up builds each fitting as a simple stand-in on that face
+  (thin dark plate, small studs or the fitting's shape) and gives openings
+  their true outline (arch, light split, bars, louvers), so structure and
+  fittings read as the picture shows them.
 - **Check screen proportions by projection.** Before fixing the frame, pick
   landmarks the pictures show clearly (post spacing, stage or curtain width,
   main door width, wall height, foreground cluster inner edges) and measure
@@ -151,11 +157,12 @@ beam running along the hall, or a line of posts hidden behind props.
   to discover that the lens is too wide or the room too broad: the plan
   owns the camera fit, and the mock-up uses the plan's cameras.
 - **Crop and read each section at zoom, recursively.** Decompose the scene
-  from the whole picture to large sections (roof, left wall, right wall,
-  stage, floor foreground), then subsections (a truss bay, a bench, a wall
-  rail), then sub-subsections and single items (a post head, one trunk, one
-  fixture). For every crop, read that crop on its own as a fresh question:
-  list every item in it with full detail of shape, parts, material, colour,
+  from the whole picture to large sections (overhead, each wall, focal
+  area, ground and foreground), then subsections (one bay, one shelf or
+  bench, one rail or canopy), then sub-subsections and single items (one
+  joint, one crate, one fixture). For every crop, read that crop on its own
+  as a fresh question: list every item in it with full detail of shape,
+  parts, material, colour,
   size, orientation, contacts and condition, then add or correct the plan
   rows for that crop. Use this liberally in both the first draft and every
   review round: crop each section and subsection again, read it alone, and
