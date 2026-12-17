@@ -317,14 +317,28 @@ holds the method, the plan template and the review loop; the rules are:
   the cone and aim; a reflection shows what a glossy surface faces. Write the
   per-state lighting plan with the sources, places, aims, colours and pools
   the pictures show, and no ambient source they do not show.
-- **Record what is uncertain.** Mark each inference seen, inferred or
-  unknown. Where views conflict, say which governs and why; list hidden
-  sides to be invented, items kept or cut with reasons, and numbered
-  questions for the author.
+- **Record what is uncertain without approximating.** Mark each inference
+  as seen or inferred, and keep any value that cannot be measured exactly as
+  an open blocker with the measurement needed; never substitute a guess or
+  an approximate number. Where views conflict, say which governs and why;
+  list hidden sides to be invented, items kept or cut with reasons, and
+  numbered questions for the author.
+- **Exact specification, no approximations, no missing items (hard,
+  unviolable rule).** The scene plan is an exact specification of everything
+  inside the scene. It cannot skip anything and cannot approximate anything
+  under any circumstances, even when it grows extremely large with extremely
+  large amounts of detail; the file has no size limit. Every piece has its
+  own exact row with measured numbers; an unmeasured value stays an open
+  blocker, never a guess. The plan carries no change log or review log;
+  reviews and inventories are separate files beside it.
 - **Review the plan adversarially over rounds.** A separate reviewer who
   wrote none of the plan attacks it against the pictures, section by section,
   for missing or invented structure, wrong joints, angles or supports, moved
   or missing items, wrong density, unsupported light and unproven claims.
+  Every round opens with the missing-from-plan sweep: what is in the
+  pictures and the scene that the plan does not list yet, listed by name,
+  count, place and tier with a missing count; any missing item fails the
+  round and the count must reach zero.
   The builder revises and logs each round. Rounds one to ten are mandatory
   even when an early round reports no findings; the next round then changes
   angle (close-up crops, projected item boxes, per-cluster census, depth
@@ -427,9 +441,10 @@ Each round checks the drift three ways:
   pattern. Whole-frame glances do not
   count as a round.
 - **The record.** Each round writes its findings with picture, region,
-  plan id and fix into the review log; the builder fixes the plan or the
-  mock-up, rebuilds, and the next round re-checks the fix and hunts a new
-  angle. The log names the round count and the closing verdict.
+  plan id and fix into a separate review file kept beside the plan (never
+  inside the plan, which carries no change log); the builder fixes the plan
+  or the mock-up, rebuilds, and the next round re-checks the fix and hunts a
+  new angle. The review file names the round count and the closing verdict.
 
 A mock-up finding that comes from a missing or wrong plan row returns to the
 plan and is re-reviewed under the plan's own rounds before the mock-up is

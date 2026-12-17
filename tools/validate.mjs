@@ -102,12 +102,13 @@ for (const needed of [
   "Coverage matrix", "Inventory diff", "Camera projection",
   "Item box check", "Trace check", "Rounds and stopping", "at least ten rounds",
   "what is missing from the plan", "Crop and read each section at zoom",
-  "exact inventory", "no approximations", "Parallelise the reading"]) {
+  "exact inventory", "no approximations", "Parallelise the reading",
+  "unviolable rule", "exact specification", "no change log", "No change log"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
 const pipelineRef = readFileSync(`${SKILL_DIR}/references/pipeline.md`, "utf8");
-for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace.", "The picture.", "The record."]) {
+for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace.", "The picture.", "The record.", "Exact specification", "no change log"]) {
   check(pipelineRef.includes(needed), `references/pipeline.md is missing the mock-up review item "${needed}"`);
 }
 

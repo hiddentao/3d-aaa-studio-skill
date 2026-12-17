@@ -75,6 +75,9 @@ production bake and a final target.
 [pipeline](references/pipeline.md#the-order-of-work) gives each stage's
 output, gate and numbers, and one table of thresholds with the source of each.
 
+**Exact scene plan (hard, unviolable rule):** exact rows for every piece; no
+skipping, no approximations, no size limit, no change log inside it.
+
 **Realism is light first.** No constant, unoccluded ambient term lights the
 room; a fill or bounce light needs a believable source and direction, and no
 specular when it is faint. Lights use one tested conversion from lumens and
@@ -125,20 +128,18 @@ ambientCG. Record each licence and route, never enter credentials, and ask
 the owner when in doubt.
 [pipeline](references/pipeline.md#stage-2-materials) has the bands and checks.
 
-**Measure by one contract.** Every frame number has one definition, and a
-golden set with its expected values ships in `tools/golden/`; any
-implementation must reproduce them within 1%. `tools/measure_frame.py`
-refuses mismatched framing or size and a capture older than the build, and
-records its version, capture mode and the build's hashes. Every gate has a
-negative control that must fail, and its threshold is fixed before
-measuring. [pipeline](references/pipeline.md#measure-by-one-contract) has the
-contract.
+**Measure by one contract.** Every frame number has one definition; a golden
+set with expected values ships in `tools/golden/`, and any implementation
+must reproduce it within 1%. `tools/measure_frame.py` refuses mismatched
+framing or size and captures older than the build, recording its version,
+mode and build hashes. Every gate has a failing negative control and a
+threshold fixed before measuring.
+[pipeline](references/pipeline.md#measure-by-one-contract) has the contract.
 
-**Every judged view carries an itemised inventory, and the comparison is a
-loop.** List each item with its asset id or the word missing and its apparent
-size; a model in the library or an item out of frame counts as missing. Draw,
-inventory, measure, fix the largest player-facing gap (framing, then light,
-then content, then materials, then post), and repeat until nothing moves.
+**Every judged view carries an itemised inventory; comparison is a loop.** List
+each item with its asset id or missing and its apparent size; a library model
+or out-of-frame item is missing. Fix the largest gap in order (framing, light,
+content, materials, post), then redraw until nothing moves.
 
 **Five changes do not help:** more polygons or larger textures everywhere;
 repainting targets before parity or redrawing the concept; tuning fill, light
@@ -188,9 +189,9 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 525 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2767 |
-| [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 590 |
+| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 546 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2782 |
+| [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 593 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The seven scripts this file runs are in `tools/` beside it. Below,

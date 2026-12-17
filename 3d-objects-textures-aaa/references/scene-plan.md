@@ -18,36 +18,55 @@ Sections:
 - [The plan template](#the-plan-template)
 - [From plan to mock-up](#from-plan-to-mock-up)
 
-### Hard rules: exact inventory, no approximations (owner ruling, 2026-12-17)
+### Hard rule: exact inventory, exact specification (owner ruling 2026-12-17)
 
-These rules override any habit of summarizing or deferring:
+**The scene plan must be an exact specification of what is inside the scene.
+It cannot skip anything. It cannot approximate anything. This is a hard,
+unviolable rule. It cannot be violated under any circumstances, even if the
+scene plan grows to be extremely large with extremely large amounts of
+detail. The plan file has no size limit.** Every other rule in this
+reference serves this rule; every other passage must be read so that it
+never allows summarizing, skipping, deferring or approximating. This rule
+wins every time.
 
-- **Exact inventory of every single item.** The plan is an extremely detailed
-  and thorough inventory of everything in the scene: every structural member,
-  joint fitting and fastener, prop and every piece inside a cluster or
-  container (each box on a shelf, each bottle, each card, each chain, each
-  bolt), every surface, mark and light. Nothing that the pictures show or
-  that the scene contains may be missing from the plan.
-- **No approximations.** Approximations are not allowed: no "about", "roughly",
-  "approx.", "~", "approximately", "several", "a few", "or so", "stand-in to
-  be refined", "deferred", "simplified", "optional", "generic", "misc." or
-  other vague substitute. Every row gives exact numbers (millimetres or
-  centimetres), exact counts, exact positions and exact parts. When a picture
-  hides a dimension, measure it from the crops and the camera projection, or
-  derive it from the visible neighbours and contacts, and record the exact
-  measured value with its method. A value that cannot yet be measured keeps
-  the row open as a blocker; it is never filled with a guess or an
-  approximation.
+- **Exact inventory of every single item.** The plan is an extremely
+  detailed and thorough inventory of everything in the scene: every
+  structural member, joint fitting and fastener, every prop and every piece
+  inside a group or container (each box on a shelf, each bottle, each card,
+  each chain, each bolt), every surface, mark and light. Nothing that the
+  pictures show or that the scene contains may be missing from the plan,
+  whether it is near, far, large, small, partly hidden or in shadow. Missing
+  items are not allowed under any circumstances. The plan is an exact
+  inventory of the scene.
+- **No approximations.** Approximations are not allowed under any
+  circumstances: no "about", "roughly", "approx.", "~", "approximately",
+  "several", "a few", "or so", "stand-in to be refined", "deferred",
+  "simplified", "optional", "generic", "misc.", "pending refinement" or any
+  other vague or softened substitute. Every row gives exact numbers in
+  millimetres or centimetres, exact counts, exact positions, exact angles,
+  exact parts and exact materials. When a picture hides a dimension, measure
+  it from the crops and the camera projection, or derive it exactly from the
+  visible neighbours and contacts, and record the exact value and the method
+  that produced it. A value that cannot yet be measured keeps the row open
+  as a blocker with the measurement still needed; it is never filled with a
+  guess, a range standing in for a value, or an approximation.
 - **One row per piece.** A count is never a row. Every piece gets its own id,
-  place, size, orientation, support, contacts, material and parts. The plan
-  file has no size limit: expand every cluster into child rows and keep going
-  until every piece is listed.
+  place, size, orientation, support, contacts, material and parts. A group,
+  cluster, container or stack is a parent row only when every piece inside
+  it also has its own child row. Expand the plan without limit until every
+  piece is listed.
 - **Parallelise the reading.** Divide each picture into regions,
   subsections and single items, and run independent crop readers in parallel
-  over them. Each reader writes exact rows for its region; the builder merges
-  the results, reconciles overlaps and re-reads every crop until a missing
-  sweep returns zero rows. Parallel readers never replace the final
+  over them. Each reader writes exact rows for its region; the builder then
+  merges the results, reconciles overlaps and re-reads every crop until a
+  missing sweep returns zero rows. Parallel readers never replace the final
   whole-plan consistency check.
+- **No change log inside the scene plan.** There is no change log in it.
+  The scene plan is the exact specification only. Do not put a change log,
+  version history, amendment history, review log or list of past edits
+  inside it. Review rounds, crop
+  inventories, findings and verdicts live in separate review and inventory
+  files beside the plan; the plan states the current exact design.
 
 ## What the plan is
 
@@ -457,7 +476,8 @@ it then tries to fail it against the accepted pictures:
   heap/drape/pile. Reading the plan without the render is not a review.
 - Write each finding as a blocker, major or minor line with the picture and
   region, the contradiction and the fix. The builder revises the plan,
-  answers each finding and records the round in the plan's review log.
+  answers each finding and records the round in the separate review record
+  beside the plan, never inside the plan.
 
 **Rounds and stopping.** The review runs at least ten rounds. Rounds one to
 ten are mandatory even when a round reports no findings: a clean early round
@@ -483,7 +503,8 @@ that skipped either tool.
 ```markdown
 # Scene plan: <name>
 Concept set: <files>    Frame: origin, +x, +y, +z, metres
-Review log: round, date, reviewer verdict, open findings
+Exactness: every row exact; no approximations; child row per piece; no
+  change log or review log in this file
 
 1. Frame, cameras and dimensions
 2. Structural skeleton and connections
