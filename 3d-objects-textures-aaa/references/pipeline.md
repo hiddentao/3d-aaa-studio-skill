@@ -402,6 +402,39 @@ answer in the sheet; never settle it by taste. The signed layout is frozen
 before any light is traced, and a later move reopens this signature, not the
 light review.
 
+### Adversarial fidelity rounds before the author sees it
+
+A separate reviewer who built none of the mock-up runs at least five
+adversarial fidelity rounds on the rendered mock-up against the signed plan
+and the accepted pictures before the author sees a sheet. Rounds one to five
+are mandatory even if an early round reports no findings: the next round then
+changes angle (plan-to-render trace, projected item boxes, close-up crops of
+each cluster, material classes, draped and hardware paths, depth order).
+After round five, stop when a round closes with no open findings.
+
+Each round checks the drift three ways:
+- **The trace.** Every plan id and child row has one registry entry and one
+  builder handler; a builder that skips an unknown id fails the build; every
+  handler builds the plan's size, material class and path detail; generic
+  filler appears only on the tier the plan names background or card, at the
+  plan's count and place. Any plan-to-registry or registry-to-builder gap is
+  a blocker.
+- **The picture.** The reviewer renders every judged view, crops each grid
+  cell from the render and the matching concept, overlays the projected plan
+  boxes and ids, and lists each missing item, displaced or hidden cluster,
+  wrong size, wrong colour class, missing heap/drape/pile, and missing joint
+  plate, strap, bolt pattern or framing member. Whole-frame glances do not
+  count as a round.
+- **The record.** Each round writes its findings with picture, region,
+  plan id and fix into the review log; the builder fixes the plan or the
+  mock-up, rebuilds, and the next round re-checks the fix and hunts a new
+  angle. The log names the round count and the closing verdict.
+
+A mock-up finding that comes from a missing or wrong plan row returns to the
+plan and is re-reviewed under the plan's own rounds before the mock-up is
+rebuilt. The author's placement and light signatures are not requested until
+the closing round passes.
+
 ### Declare and sign the first view
 
 The first view is chosen and signed, like the light, before any production

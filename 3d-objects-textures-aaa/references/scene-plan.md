@@ -126,6 +126,19 @@ beam running along the hall, or a line of posts hidden behind props.
   direction, and the floor coil, pile or weight it ends in. State the heights
   at each point. "Chains draped to the floor" is a theme, not a path, and
   the stand-in must build every segment the plan names.
+- **Count every structural member and record its joint hardware.** Per truss
+  line and bay, count the tie beams, principal and common rafters (spacing
+  along the bay), king and queen posts, struts, collars, braces and knee
+  braces. Per slope, count the longitudinal members: ridge, each purlin row
+  with its slope station, wall and post-line plates, girder chords. At each
+  joint record the iron plates, straps, brackets, bolts and washers: which
+  face carries them, their length, width and bolt pattern (for example a
+  strap across a tie beam end with four bolt heads, or a strap on the king
+  post at the tie crossing). "Joint straps" as a bare count with no joint,
+  face or pattern is not a row. The mock-up builds plates as thin dark
+  boxes and bolt heads as small studs on those faces, and roof openings
+  record their arch, light split and glazing bars, so the framing and its
+  hardware read the same as the picture.
 - **Check screen proportions by projection.** Before fixing the frame, pick
   landmarks the pictures show clearly (post spacing, stage or curtain width,
   main door width, wall height, foreground cluster inner edges) and measure

@@ -104,6 +104,11 @@ for (const needed of [
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
+const pipelineRef = readFileSync(`${SKILL_DIR}/references/pipeline.md`, "utf8");
+for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace.", "The picture.", "The record."]) {
+  check(pipelineRef.includes(needed), `references/pipeline.md is missing the mock-up review item "${needed}"`);
+}
+
 // --- cross-file links resolve ----------------------------------------------
 const files = [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")])];
 const anchors = new Map(files.map(([f, t]) =>
