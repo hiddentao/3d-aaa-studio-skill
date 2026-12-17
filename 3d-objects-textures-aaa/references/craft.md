@@ -111,9 +111,8 @@ Sections:
   cracks or texture grain. Have a separate reviewer attack the plan whole to
   parts for at least ten mandatory rounds, even when an early round reports
   no findings, because a clean early round means the attack was too narrow.
-  The plan is an exact specification of everything in the scene: no
-  approximations, no missing items, even if the file grows extremely large;
-  it carries no change log inside it, since review files sit beside it.
+  The plan is an exact specification of everything in the scene under the
+  hard rule in `references/scene-plan.md`; it carries no change log.
   After round ten, stop on a clean round; at fifteen open rounds ask the
   author to rule on what is still open. The reviewer checks projected item
   boxes and depth order against the pictures, expands every counted piece to

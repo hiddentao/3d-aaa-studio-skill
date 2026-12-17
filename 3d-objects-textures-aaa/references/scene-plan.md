@@ -18,7 +18,7 @@ Sections:
 - [The plan template](#the-plan-template)
 - [From plan to mock-up](#from-plan-to-mock-up)
 
-### Hard rule: exact inventory, exact specification (owner ruling 2026-12-17)
+### Hard rule: exact inventory and exact specification
 
 **The scene plan must be an exact specification of what is inside the scene.
 It cannot skip anything. It cannot approximate anything. This is a hard,
@@ -469,11 +469,6 @@ it then tries to fail it against the accepted pictures:
   class and path detail, and unknown ids fail the build instead of vanishing
   silently. Generic filler may stand in only for the tier the plan marks
   background or card, and it still matches the plan's count and place.
-- **Judge the render, not only the text.** The reviewer crops each grid cell
-  from the rendered mock-up and the concept at the same framing, overlays
-  the projected plan ids and boxes, and lists each mismatch: missing item,
-  wrong place, wrong size, hidden cluster, wrong colour class, missing
-  heap/drape/pile. Reading the plan without the render is not a review.
 - Write each finding as a blocker, major or minor line with the picture and
   region, the contradiction and the fix. The builder revises the plan,
   answers each finding and records the round in the separate review record

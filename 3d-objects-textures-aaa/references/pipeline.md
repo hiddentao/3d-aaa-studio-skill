@@ -323,33 +323,17 @@ holds the method, the plan template and the review loop; the rules are:
   an approximate number. Where views conflict, say which governs and why;
   list hidden sides to be invented, items kept or cut with reasons, and
   numbered questions for the author.
-- **Exact specification, no approximations, no missing items (hard,
-  unviolable rule).** The scene plan is an exact specification of everything
-  inside the scene. It cannot skip anything and cannot approximate anything
-  under any circumstances, even when it grows extremely large with extremely
-  large amounts of detail; the file has no size limit. Every piece has its
-  own exact row with measured numbers; an unmeasured value stays an open
-  blocker, never a guess. The plan carries no change log or review log;
-  reviews and inventories are separate files beside it.
-- **Review the plan adversarially over rounds.** A separate reviewer who
-  wrote none of the plan attacks it against the pictures, section by section,
-  for missing or invented structure, wrong joints, angles or supports, moved
-  or missing items, wrong density, unsupported light and unproven claims.
-  Every round opens with the missing-from-plan sweep: what is in the
-  pictures and the scene that the plan does not list yet, listed by name,
-  count, place and tier with a missing count; any missing item fails the
-  round and the count must reach zero.
-  The builder revises and logs each round. Rounds one to ten are mandatory
-  even when an early round reports no findings; the next round then changes
-  angle (close-up crops, projected item boxes, per-cluster census, depth
-  order, material classes, draped paths). After round ten the reviewer may
-  pass the plan when the only findings left are details too small to read
-  at the judged cameras. The hard cap is fifteen rounds; if findings remain,
-  stop and ask the author to rule on them. The reviewer projects every
-  visible item's box and depth order, expands each counted piece to its own
-  place row, and compares the rendered mock-up against the pictures. The
-  signed plan is the input to the mock-up, and every shell member, stand-in,
-  fixture and zone carries its plan id.
+- **Exact specification and exact inventory of the plan.** The scene plan is
+  an exact inventory and specification of everything in the scene under the
+  hard rule in
+  [scene-plan](scene-plan.md#hard-rule-exact-inventory-and-exact-specification),
+  and it carries no change log. The plan review follows
+  [scene-plan](scene-plan.md#adversarial-review-of-the-plan): at least ten
+  mandatory rounds, each opening with a missing-from-plan sweep whose count
+  must reach zero, each checking projected item boxes and depth order, and
+  each tracing plan ids to the registry and builder. The signed plan is the
+  input to the mock-up, and every shell member, stand-in, fixture and zone
+  carries its plan id.
 
 ## Stage 1: the mock-up review
 

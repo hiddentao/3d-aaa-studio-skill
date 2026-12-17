@@ -159,7 +159,13 @@ shelf) its own close mock-up from the camera that judges that area, and have
 the author pass the group. Every one of these mock-ups is a low-fidelity
 render: the reference picture that feeds an item's run is a separate,
 high-fidelity drawing, never a mock-up frame. Before the author sees the
-mock-up, an independent reviewer who placed nothing fails it against the
+mock-up, an independent reviewer who placed nothing runs at least five
+mandatory fidelity rounds on the rendered mock-up against the signed plan and
+the approved concept pictures: it traces every plan id and child row to one
+registry entry and builder handler (unknown or unbuilt ids fail the build),
+checks size, material class and path detail, crops each view against the
+concept with projected boxes, and records findings and verdicts in a separate
+review file. The same reviewer fails it against the
 approved concept pictures on structure, layout, item presence and density and
 each item's position relative to its neighbours, including posts that stand
 inboard of the walls where the concept draws side aisles, and every placed
@@ -316,30 +322,25 @@ each wall from a written story and one anchor; and small blind tests or
 whole-frame scores across framings. The studio practice under each stage is
 in `3d-objects-textures-aaa/references/craft.md`.
 
-**38. Decompose the concept into a reviewed scene plan before any mock-up.**
-Write a detailed plan of the space before building stand-ins or the registry:
-read each picture from the whole structure down to regions and parts, then
-back to the whole, and use image tools or extra concept views where a joint
-or side is hidden. Cover the camera and frame, scale anchors and dimensions;
-the structural skeleton member by member in both directions and at every
-level, with section sizes, spans, angles, materials and connections, including
-longitudinal members tying frames together, whether posts stand on a wall or
-inboard of it and where each brace lands; openings, fixed surfaces and
-reserved zones; every item with its count, support or mount, gravity, full
-pose (yaw, pitch, roll), every touching pair by body part
-(`object.part -> target.part`) with coordinates and angle, neighbours, parts,
-materials and display detail visible at the judged camera; every cluster's
-count and density; the per-state lighting and shadow plan with each source's
-place, aim, cone and evidence; use, wear and ambiguities labelled seen,
-inferred or unknown. Omit every crack and surface grain. A separate reviewer who wrote
-none of the plan attacks it against each picture, section by section, over
-as many rounds as the findings need; it may pass early when only details too
-small to read at the judged camera remain, and the soft cap is ten rounds,
-after which the author rules on what is still open. The signed plan is the
-input to the mock-up, and every shell member, stand-in, fixture and zone
-keeps its plan id. `scene-plan.md` in the skill's references holds the
-template and method.
-
+**38. The scene plan is an exact specification of everything in the scene.**
+This is a hard, unviolable rule. The plan cannot skip anything and cannot
+approximate anything, under any circumstances, even when it grows extremely
+large with extremely large amounts of detail; the file has no size limit.
+Read every picture crop by crop, in parallel across regions if useful, and
+give every structural member, joint fitting and fastener, prop, piece inside
+a group or container, surface, mark and light its own exact row: count,
+measured size, position, orientation, support, contacts, parts and material.
+Unmeasured values stay open blockers, never guesses. A count is never a row.
+The plan carries no change log, review log or version history; reviews and
+inventories are separate files beside it. A separate reviewer who wrote none
+of the plan reviews it for at least ten mandatory rounds, even when an early
+round reports no findings; every round opens with a missing-from-plan sweep
+whose count must reach zero, checks projected item boxes and depth order, and
+traces plan ids to the registry and builder. After round ten the reviewer
+passes only a round with no open finding; at fifteen open rounds the author
+rules. The signed plan is the input to the mock-up, and every shell member,
+stand-in, fixture and zone keeps its plan id. `scene-plan.md` in the skill's
+references holds the method, template and review protocol.
 ## Editing this skill itself
 
 This file is the rules, for your project. If you are changing the skill rather
@@ -358,3 +359,27 @@ detail belongs in that project's own documents, not in this skill.
 The one exception is a named third-party tool that the skill chooses to
 recommend, such as the web engine it prefers: that is a recommendation for
 every reader, not a description of one project.
+
+**Write enduring rules, not history.** Put no changelog, dated entry, owner
+attribution, round number or amendment note in the skill docs; version
+control holds history. State each rule in the present tense as it stands
+now.
+
+**One home per rule.** Each rule lives in one reference file: plan rules in
+`scene-plan.md`, stages and gates in `pipeline.md`, studio practice in
+`craft.md`. Other files point to that home with a link or a one-line gate,
+never a restated copy. Keep `AGENTS.md` a summary for agents without skills
+support, not a second copy of every procedure.
+
+**No unnecessary verbiage.** Say each rule once, in the shortest wording that
+keeps every condition, number, tool name and failure action. Cut decorating
+examples and repetition.
+
+**Make rules hard to skip.** Write each rule as an imperative with its exact
+threshold, named tool or file, and what fails when it is not done. Put
+multi-step work in numbered lists or checklists. When a rule becomes
+mandatory, add its gate phrase to `tools/validate.mjs`.
+
+**Keep the docs well formed.** Wrap prose at 80 columns, keep `SKILL.md`
+within 500 lines, keep the reference line counts in its table accurate, and
+run `node tools/validate.mjs` before every commit.
