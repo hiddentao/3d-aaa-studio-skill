@@ -374,6 +374,10 @@ the brick. The plan records pose and touching the same way for every object:
 
 ## Adversarial review of the plan
 
+The general multi-round, multi-sub-agent review protocol in
+[pipeline](pipeline.md#adversarial-review-across-rounds-and-sub-agents)
+applies here; this section adds the gates specific to the plan.
+
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 

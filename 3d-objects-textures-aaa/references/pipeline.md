@@ -16,6 +16,8 @@ Sections:
 
 - [The rule that this file exists for](#the-rule-that-this-file-exists-for)
 - [The order of work](#the-order-of-work)
+- [Adversarial review across rounds and
+  sub-agents](#adversarial-review-across-rounds-and-sub-agents)
 - [Stage 0: mood art and cameras](#stage-0-mood-art-and-cameras)
 - [The scene plan: decompose the concept
   before the mock-up](#the-scene-plan-decompose-the-concept-before-the-mock-up)
@@ -45,6 +47,35 @@ Sections:
 neutral backdrop and a three-quarter hero view flatter almost anything. The
 player sees the model in the target light, at the output camera distance,
 with the output's post-processing. Judge it there or not at all.
+
+## Adversarial review across rounds and sub-agents
+
+**Every review gate runs this way:** concept acceptance, reference views, the
+scene plan, mock-up placement, light and fidelity, materials, dressing, the
+bake, parity and final targets. A gate is never signed on one pass.
+
+- **Independent reviewers.** Reviewers are separate agents that wrote none of
+  the work under review. They may run as a team of sub-agents split by
+  picture, view, region, cluster, item group or check type. Each reads fresh
+  crops, renders or measurements, and writes its own findings file and
+  verdict without seeing another reviewer's findings or the builder's answer
+  first. A builder never reviews its own work.
+- **Mandatory rounds.** Every gate takes multiple rounds and runs until a
+  round closes with zero open findings in every reviewer's report. Minimum
+  mandatory rounds: plan review at least ten, mock-up fidelity at least five,
+  every other gate at least three. A clean early round means that attack was
+  too narrow; the next round changes angle (close-up crops, overlays,
+  measurements, per-item checks). The plan cap is fifteen rounds; at any
+  other gate's cap, stop and take open findings to the author for a ruling.
+- **Each round rechecks and opens a new attack.** Every round rechecks the
+  previous round's fixes, then asks what is in the target pictures or
+  references and still missing, wrong or unrecorded in the deliverable.
+- **One separate record.** Each reviewer writes blocker, major and minor
+  findings with evidence and fix into a separate review file beside the
+  deliverable; nothing goes inside the deliverable. The builder merges and
+  de-duplicates all findings, answers every one, fixes the work and starts
+  the next round. A gate passes only when every merged finding is closed. No
+  gate is signed on a round that skipped a required tool, crop or measure.
 
 ## The order of work
 

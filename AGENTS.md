@@ -343,6 +343,16 @@ passes only a round with no open finding; at fifteen open rounds the author
 rules. The signed plan is the input to the mock-up, and every shell member,
 stand-in, fixture and zone keeps its plan id. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
+**Across every review gate, use multiple rounds and a team of independent
+sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
+placement, light and fidelity, materials, dressing, the bake, parity and final
+targets all follow the protocol in
+`3d-objects-textures-aaa/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
+reviewers work independently, each writes its own findings and verdict,
+rounds run until every merged finding is closed (plan at least ten, mock-up
+fidelity at least five, other gates at least three), and the builder answers
+every finding in a separate review file beside the deliverable.
+
 ## Editing this skill itself
 
 This file is the rules, for your project. If you are changing the skill rather

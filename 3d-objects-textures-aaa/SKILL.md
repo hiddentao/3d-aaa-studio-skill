@@ -75,8 +75,10 @@ production bake and a final target.
 [pipeline](references/pipeline.md#the-order-of-work) gives each stage's
 output, gate and numbers, and one table of thresholds with the source of each.
 
-**Exact scene plan (hard, unviolable rule):** exact rows for every piece; no
-skipping, no approximations, no size limit, no change log inside it.
+**Exact scene plan (hard, unviolable rule):** exact rows, no skipping, no
+approximations, no size limit, no change log in it. **Every review gate:**
+multiple rounds, independent sub-agent team, see
+[pipeline](references/pipeline.md#adversarial-review-across-rounds-and-sub-agents).
 
 **Realism is light first.** No constant, unoccluded ambient term lights the
 room; a fill or bounce light needs a believable source and direction, and no
@@ -142,10 +144,10 @@ or out-of-frame item is missing. Fix the largest gap in order (framing, light,
 content, materials, post), then redraw until nothing moves.
 
 **Five changes do not help:** more polygons or larger textures everywhere;
-repainting targets before parity or redrawing the concept; tuning fill, light
-map strength, exposure or post sliders to hit a mean; chasing the concept's
-object count; small blind tests or whole-frame scores across framings.
-[pipeline](references/pipeline.md#what-does-not-help) gives the reasons.
+repainting targets before parity or the concept; tuning fill, light map
+strength, exposure or post sliders for a mean; chasing object count; small
+blind tests or whole-frame scores. See
+[pipeline](references/pipeline.md#what-does-not-help).
 
 **Place by the signed table, then check it.** Record each item's position,
 yaw, pitch, scale, support, contact and gaps, and check its size, facing,
@@ -158,13 +160,11 @@ transform.
 the zones and the table.
 
 **Test a stand-in's real bounds, not only its anchor.** Measure each placed
-mesh's world box from its geometry and transforms, and check it against the
-walls, the floor and every reserved zone; declare each wall item's mount face
-and allowed recess. An anchor test passes a wide item whose box crosses a
-line: one mock-up passed every anchor check while a bench crossed the cue
-reserve and a chair reached into it.
-[pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one)
-has the method.
+mesh's world box from its geometry and transforms; check it against the walls,
+the floor and every reserved zone; declare each wall item's mount face and
+allowed recess. An anchor test passes a wide item whose box crosses a line, so
+test the box.
+[pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one).
 
 **For a browser, ship compressed, counted parts inside a budget.** Keep a small
 metadata file with binary payloads beside it, never base64 inside JSON. Repack
@@ -189,8 +189,8 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 552 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2769 |
+| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 556 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 2800 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
