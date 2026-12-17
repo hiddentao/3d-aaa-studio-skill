@@ -91,6 +91,25 @@ beam running along the hall, or a line of posts hidden behind props.
   holds its rows and counts in the plan and the placement registry, so the
   decision to simplify it is recorded and reversible, not a silent
   omission.
+- **Cover every cell of every picture.** Salience bias leaves the small
+  and edge-of-frame props out. Run `tools/inventory_grid.py` on the accepted
+  pictures to tile each one into overlapping cells and print a checklist:
+  `python3 tools/inventory_grid.py --images pictures/*.png --out
+  inventory/ --cols 4 --rows 3 --overlap 0.15`. Read every crop and fill
+  `planner-inventory.json` with every visible object, its count, support or
+  zone and tier, or mark the cell empty with a short reason. Do not write
+  "dressing", "clutter" or "stuff" as an object: name each thing and count
+  it; a bundle of rolls is five rolls, a wall rail has so many chains and
+  rings. The coverage matrix (picture x cell) must be complete. This is a
+  mechanical scan, not a memory exercise: open every crop, including
+  corners, roof, floor edges and the space behind posts.
+- **Inventory JSON shared shape.** `inventory_grid.py` writes `grid.json`
+  with every picture and cell. Both inventories use the same shape:
+  `{"cells":[{"picture":"a.png","cell":"r1c1","objects":[{"name":"crate",
+  "count":2,"support":"floor","tier":"standard"}],"empty":false}]}`.
+  The planner inventory is the source of the placement census and item
+  rows; the reviewer inventory is written independently from the same grid
+  crops before the reviewer reads any plan row.
 - **Check screen proportions by projection.** Before fixing the frame, pick
   landmarks the pictures show clearly (post spacing, stage or curtain width,
   main door width, wall height, foreground cluster inner edges) and measure
@@ -258,6 +277,18 @@ the brick. The plan records pose and touching the same way for every object:
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 
+- **Independent inventory gate before reading the rows.** First walk the
+  grid crops alone and fill `reviewer-inventory.json` (same shape as the
+  planner file) with every object, count, support or zone; do not open the
+  plan rows or planner inventory until it is complete. Then run the diff
+  tool: `python3 tools/compare_inventory.py --grid inventory/grid.json
+  --planner planner-inventory.json --reviewer reviewer-inventory.json
+  --report inventory-diff.md`. Any finding (cell coverage gap, missing or
+  extra object, count mismatch, missing tier, empty cell without note)
+  fails the round; record the report path and the finding count in the
+  review. A review that only checks the plan's existing rows against the
+  pictures does not count as a completeness check. The reviewer must never
+  copy, edit or reuse the planner inventory to build its own.
 - **Recount before reading the rows.** First walk the pictures alone and
   write an independent census: every item, what support or zone it occupies
   (posts, beams, walls, shelves, table tops, stage, steps, floor), and
@@ -272,12 +303,17 @@ it then tries to fail it against the accepted pictures:
   lists one, the plan is short. Check that every row carries a tier,
   including distant clusters marked card or texture; an item dropped
   because it will be simplified later is a missing row.
-- **Project the plan through its cameras.** Compute projected landmark
-  positions and frame fractions from the plan's coordinates and cameras and
-  compare them with the concept pictures, including the foreground cluster
-  entries, the main beam span, the opening or curtain width and the floor
-  share. A mismatch means the lens, camera position or room proportions are
-  wrong at plan stage; fix them there before any mock-up is built.
+- **Project the plan through its cameras with the tool.** Write the camera
+  and landmark coordinates into a small JSON file and run
+  `tools/project_landmarks.py camera.json --report landmarks.md`. Compare
+  the generated pixel positions and frame fractions with the concept
+  pictures (foreground cluster entries, main beam span, opening or curtain
+  width, horizon, floor share); the residual must stay inside the stated
+  pixel tolerance, typically 25 px on a 1280-wide picture. Paste the tool's
+  table into the plan; never hand-enter projection numbers. If any scale,
+  lens or frame amendment is made, rerun the tool and update every derived
+  coordinate, angle, slope and plane formula in the plan text in the same
+  revision; a reference table that disagrees with the builder is a blocker.
 - Walk each picture from the whole to its regions and then its sections.
   Every visible object, structural member, connection, fixture and light
   source has a row; every row has a place in a picture or an author decision.
@@ -319,11 +355,12 @@ author may ask for more rounds.
 
 The early stop has limits: it covers only texture grain, stains and marks
 too small to name. A named prop on a post, beam or any other support, a
-missing cluster, a wrong item side or a camera whose projected proportions
-differ from the picture is never a sub-visible detail, however many rounds
-have passed. Before any pass, the reviewer repeats the independent census
-and projection check, and confirms the object count per support and zone
-matches the pictures, including props planned as cards or textures.
+missing cluster or wrong count, an object with no tier, or a camera whose
+projected proportions differ from the picture is never a sub-visible
+detail, however many rounds have passed. Before any pass, the reviewer
+re-runs the inventory diff and the projection tool, confirms zero diff
+findings, and records the diff report path and projection report with the
+review. No plan is signed on a round that skipped either tool.
 
 ## The plan template
 
@@ -339,6 +376,10 @@ Review log: round, date, reviewer verdict, open findings
    Placement census: support or zone | pictures/crops | objects seen (prop,
    side, height, count, mount or rest) | plan item ids | tier | places with
    none
+   Coverage matrix: picture | cell | object/count/tier or empty + reason
+   Inventory diff: planner-inventory.json vs reviewer-inventory.json,
+     report inventory-diff.md, findings 0
+   Camera projection: project_landmarks.py report table, residuals <= tol
 4. Items
 | id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | confidence |
 5. Clusters and dressing density

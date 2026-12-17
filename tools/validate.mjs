@@ -8,7 +8,7 @@ const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-object
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "scene-plan",
   "pipeline", "craft", "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
-  "measure_frame.py", "audit_scene.py"];
+  "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py"];
 
 // The skill was cut from one machine's working setup. These are the values
 // that must not travel with it: a home folder, the tools that ran it, and the
@@ -92,6 +92,15 @@ for (const tool of TOOLS) check(existsSync(`${SKILL_DIR}/tools/${tool}`), `missi
 const prose = [spine, ...refs.map((f) => readFileSync(`${SKILL_DIR}/references/${f}`, "utf8"))].join("\n");
 for (const [, tool] of prose.matchAll(/tools\/([a-z_]+\.py)/g)) {
   check(TOOLS.includes(tool), `the prose runs tools/${tool}, which does not exist`);
+}
+
+// --- the plan reference carries the completeness gate and its tools -------
+const scenePlanRef = readFileSync(`${SKILL_DIR}/references/scene-plan.md`, "utf8");
+for (const needed of [
+  "tools/inventory_grid.py", "tools/compare_inventory.py", "tools/project_landmarks.py",
+  "planner-inventory.json", "reviewer-inventory.json", "inventory-diff.md",
+  "Coverage matrix", "Inventory diff", "Camera projection"]) {
+  check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
 // --- cross-file links resolve ----------------------------------------------
