@@ -377,8 +377,8 @@ the brick. The plan records pose and touching the same way for every object:
 The builder writes the first full plan. A separate reviewer who wrote none of
 it then tries to fail it against the accepted pictures:
 
-- **Use one reviewer or a team of independent reviewers.** Adversarial review
-  may be split across multiple sub-agents that each work independently: one
+- **Use one reviewer or a team of independent sub-agents.** Adversarial review
+  may run as a team of independent sub-agents that each work independently: one
   per picture, region, cluster or check type (structure, joint hardware,
   props and child rows, paths, lighting, projection boxes, trace). Each
   reviewer uses fresh crops and writes its own findings file and verdict;
