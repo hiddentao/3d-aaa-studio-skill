@@ -59,13 +59,11 @@ is never signed on one pass.
   that wrote none of the work under review. How the team is split is decided
   at runtime from what is being reviewed and what it is compared against:
   there is no fixed team shape. Depending on the work it may split by
-  source, view, region, item group, stage output or check type. Reuse the
-  existing reviewers and builders, who carry context, and start new
-  reviewers or builders when a gap appears or a new angle is needed. Each
-  reviewer reads fresh source views, renders, files, measurements or test
-  runs, and writes its own findings file and verdict without seeing another
-  reviewer's findings or the builder's answer first. A builder never reviews
-  its own work.
+  source, view, region, item group, stage output or check type; the lead
+  running the gate chooses the split at runtime. Each reviewer reads fresh
+  source views, renders, files, measurements or test runs, and writes its
+  own findings file and verdict without seeing another reviewer's findings
+  or the builder's answer first. A builder never reviews its own work.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,
@@ -74,17 +72,17 @@ is never signed on one pass.
   measurements, per-item checks, edge cases). The plan cap is fifteen
   rounds; at any other gate's cap, stop and take open findings to the author
   for a ruling.
-- **Reuse reviewers and builders; add new ones when needed.** Keep the same
-  independent reviewers, inventory readers and builders across consecutive
-  rounds so they carry context: they recheck earlier fixes, recall crops and
-  evidence, and follow open threads. Each round they re-derive and
-  re-measure from the sources rather than trusting the builder's claim or an
-  earlier inventory. Start fresh independent readers or reviewers, split by
-  source, region, item group or check type, when a gap was missed before, a
-  reviewer passed something later found wrong, reviewers show anchoring on
-  the builder's framing, a new region or check type appears, or at gate
-  checkpoints. Fresh readers write their findings before seeing earlier
-  reviews. No earlier survey, inventory, measurement or review result is
+- **Reuse or add reviewers and builders at runtime.** The lead running the
+  gate decides at runtime, from the findings and the work under review,
+  whether to reuse existing reviewers and builders or start new ones. Reuse
+  them across consecutive rounds to carry context: they recheck earlier
+  fixes, recall crops and evidence, and follow open threads, re-deriving and
+  re-measuring from the sources each round rather than trusting the builder's
+  claim or an earlier inventory. Start new independent readers, reviewers or
+  builders when a gap was missed, a pass was later found wrong, reviewers
+  show anchoring on the builder's framing, a new region or check type
+  appears, or at gate checkpoints. New readers write their findings before
+  seeing earlier reviews. No earlier survey, inventory, measurement or review result is
   trusted as complete.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
   previous round's fixes, then asks what is in the target, references or
