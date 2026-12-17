@@ -68,6 +68,19 @@ wins every time.
   inventories, findings and verdicts live in separate review and inventory
   files beside the plan; the plan states the current exact design.
 
+### Master concept picture
+
+**When the set holds more than one concept picture, name one
+master concept picture at the start.** The master is the ultimate authority
+on what is in the scene: an item, count, place, colour, material, structure
+or light that the
+master shows governs every disagreement with another picture. Use the other
+pictures to supply what the master cannot show (hidden sides, other views,
+other lighting states, items behind the camera) and record each view conflict
+with the master's reading as the ruling. Never average conflicting pictures
+or let a secondary view override the master. State the master file name and
+why it was chosen at the head of the plan.
+
 ## What the plan is
 
 The plan is the bridge between the accepted concept pictures and the

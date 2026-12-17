@@ -323,6 +323,12 @@ the camera file, checked in beside the scene.
 
 ## The scene plan: decompose the concept before the mock-up
 
+**The master concept picture is the ultimate authority on what is in the
+scene.** When the accepted set holds more than one picture, the plan names
+one master picture first; its reading governs any conflict with another
+picture, and the others only add what the master cannot show. Never average
+conflicting pictures. The plan carries the master file name at its head.
+
 The mock-up never starts from a quick look at the pictures. First the concept
 set is taken apart into a written scene plan, and that plan is reviewed
 adversarially before any stand-in mesh exists. [scene-plan](scene-plan.md)

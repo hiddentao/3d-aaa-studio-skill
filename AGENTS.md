@@ -343,7 +343,11 @@ independent inventory or crop readers again; no earlier inventory is trusted
 as complete. After round ten the reviewer
 passes only a round with no open finding; at fifteen open rounds the author
 rules. The signed plan is the input to the mock-up, and every shell member,
-stand-in, fixture and zone keeps its plan id. `scene-plan.md` in the skill's
+stand-in, fixture and zone keeps its plan id. When the accepted set holds
+more than one picture, the plan names one master concept picture as the
+ultimate authority on what is in the scene: its reading governs every
+disagreement, and the other pictures only supply what the master cannot
+show. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
