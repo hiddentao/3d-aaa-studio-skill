@@ -360,7 +360,13 @@ for their context and new ones are added for gaps or new angles, each
 reviewer writes its own findings and verdict,
 rounds run until every merged finding is closed (plan at least ten, mock-up
 fidelity at least five, other gates at least three), and the builder answers
-every finding in a separate review file beside the deliverable.
+every finding in a separate review file beside the deliverable. A gate stops
+only when its last round has zero open findings in every reviewer report or
+the author signs each remaining finding in writing with its numbers. The lead
+cannot close a finding or call it a residual or a trade-off, a partly fixed
+row is open, and every stop or handover copies each reviewer's open totals
+and answers every row. Anything the target pictures show that is missing from
+the plan, registry or build is an open finding, never a residual.
 
 ## Editing this skill itself
 

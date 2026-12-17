@@ -72,6 +72,27 @@ is never signed on one pass.
   measurements, per-item checks, edge cases). The plan cap is fifteen
   rounds; at any other gate's cap, stop and take open findings to the author
   for a ruling.
+- **Reviewers close findings, not the lead.** Only the reviewer who raised a
+  finding closes it, after re-measuring the fix, or the author signs it off in
+  writing with its numbers. The lead cannot relabel an open finding as a
+  residual, a trade-off, a refinement, a carried note or a camera limit, and
+  cannot stop the gate while any reviewer's report still counts an open
+  blocker, major or minor. A finding marked partly fixed counts as open.
+  Reaching the mandatory round count does not end the gate either.
+- **Report every open row before any stop.** Before a stop, a handover or a
+  gate verdict, copy each reviewer's latest totals: blockers, majors and
+  minors open and partly fixed. Answer each open row with its fix or the
+  author's written ruling. If the lead shows a completion score, it must be
+  built from the open-row counts and must show them beside it. A message that
+  omits open rows, or that calls them residuals without the author's ruling,
+  is a premature stop and the gate is not signed.
+- **A missing item is never a residual.** Anything the target pictures show
+  that is absent from the plan, registry or build is an open missing-item
+  finding until its row, registry entry and part exist. Placement, scale,
+  visibility and view-conflict gaps are open findings too until fixed or
+  ruled on by the author. When two pictures or a fitted camera conflict,
+  write the decision request to the author with both measurements; do not
+  pick a side and label it a residual.
 - **Reuse or add reviewers and builders at runtime.** The lead running the
   gate decides at runtime, from the findings and the work under review,
   whether to reuse existing reviewers and builders or start new ones. Reuse
@@ -91,8 +112,10 @@ is never signed on one pass.
   findings with evidence and fix into a separate review file beside the
   deliverable; nothing goes inside the deliverable. The builder merges and
   de-duplicates all findings, answers every one, fixes the work and starts
-  the next round. A gate passes only when every merged finding is closed. No
-  gate is signed on a round that skipped a required tool, crop or measure.
+  the next round. A gate passes only when every merged finding is closed by
+  its reviewer or signed off by the author, and the final round reports zero
+  open findings. No gate is signed on a round that skipped a required tool,
+  crop or measure, or while the lead's summary hides an open reviewer row.
 
 ## The order of work
 
