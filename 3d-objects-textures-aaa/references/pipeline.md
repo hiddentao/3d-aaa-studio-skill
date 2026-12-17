@@ -77,12 +77,12 @@ is never signed on one pass.
   whether to reuse existing reviewers and builders or start new ones. Reuse
   them across consecutive rounds to carry context: they recheck earlier
   fixes, recall crops and evidence, and follow open threads, re-deriving and
-  re-measuring from the sources each round rather than trusting the builder's
-  claim or an earlier inventory. Start new independent readers, reviewers or
-  builders when a gap was missed, a pass was later found wrong, reviewers
-  show anchoring on the builder's framing, a new region or check type
-  appears, or at gate checkpoints. New readers write their findings before
-  seeing earlier reviews. No earlier survey, inventory, measurement or review result is
+  re-measuring from the sources each round rather than trusting the
+  builder's claim or an earlier inventory. Start new independent readers,
+  reviewers or builders when a gap was missed, a pass was later found wrong,
+  reviewers show anchoring on the builder's framing, a new region or check
+  type appears, or at gate checkpoints. New readers write their findings
+  before seeing earlier reviews. No earlier survey, inventory, measurement or review result is
   trusted as complete.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
   previous round's fixes, then asks what is in the target, references or
