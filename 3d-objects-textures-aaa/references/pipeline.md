@@ -82,8 +82,8 @@ is never signed on one pass.
   reviewers or builders when a gap was missed, a pass was later found wrong,
   reviewers show anchoring on the builder's framing, a new region or check
   type appears, or at gate checkpoints. New readers write their findings
-  before seeing earlier reviews. No earlier survey, inventory, measurement or review result is
-  trusted as complete.
+  before seeing earlier reviews. No earlier survey, inventory, measurement or
+  review result is trusted as complete.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
   previous round's fixes, then asks what is in the target, references or
   specification and still missing, wrong or unrecorded in the deliverable.
