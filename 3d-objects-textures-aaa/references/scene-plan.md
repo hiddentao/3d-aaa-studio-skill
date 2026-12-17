@@ -324,6 +324,17 @@ it then tries to fail it against the accepted pictures:
   every fixture. Only then compare it set by set
   against the plan rows and report both missing and extra items. Checking
   only the listed rows lets an omission pass every round.
+- **Ask what is missing from the plan at the start of every round.** Open
+  each round with the direct question: what is in the pictures and the
+  scene that the plan does not list yet? Sweep the pictures again for
+  members, joint hardware, props, clusters, contents, paths, surfaces,
+  display details and light sources with no plan row, and list every one by
+  name, count, place and tier. The round's verdict states the missing count.
+  A round with any missing item fails, and the review goes on until a round
+  finds nothing missing. The reviewer re-asks the question every round from
+  a new angle, because a clean list early only means that round did not
+  look in the right place; the builder's own earlier rows are never the
+  measure of what is missing.
 - **Attack completeness by census.** For each support and zone count the
   visible objects in the crops and compare with the census table; a post,
   beam bay, shelf, table, step or floor zone that carries visible props in
