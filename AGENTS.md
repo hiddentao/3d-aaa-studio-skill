@@ -348,9 +348,11 @@ references holds the method, template and review protocol.
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
 placement, light and fidelity, materials, dressing, the bake, parity and final
-targets all follow the protocol in
+targets and any other check follow the protocol in
 `3d-objects-textures-aaa/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
-reviewers work independently, each writes its own findings and verdict,
+reviewers work independently (split by source, region, item group or check
+type), each round may start fresh readers again because no earlier result is
+trusted as complete, each reviewer writes its own findings and verdict,
 rounds run until every merged finding is closed (plan at least ten, mock-up
 fidelity at least five, other gates at least three), and the builder answers
 every finding in a separate review file beside the deliverable.

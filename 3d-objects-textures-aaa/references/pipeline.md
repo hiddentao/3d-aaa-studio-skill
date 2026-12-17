@@ -52,27 +52,33 @@ with the output's post-processing. Judge it there or not at all.
 
 **Every review gate runs this way:** concept acceptance, reference views, the
 scene plan, mock-up placement, light and fidelity, materials, dressing, the
-bake, parity and final targets. A gate is never signed on one pass.
+bake, parity, final targets, and any other check on any deliverable. A gate
+is never signed on one pass.
 
 - **Independent reviewers.** Reviewers are separate agents that wrote none of
   the work under review. They may run as a team of sub-agents split by
-  picture, view, region, cluster, item group or check type. Each reads fresh
-  crops, renders or measurements, and writes its own findings file and
-  verdict without seeing another reviewer's findings or the builder's answer
-  first. A builder never reviews its own work.
+  source, view, region, item group, stage output or check type. Each reads
+  fresh source views, renders, files, measurements or test runs, and writes
+  its own findings file and verdict without seeing another reviewer's
+  findings or the builder's answer first. A builder never reviews its own
+  work.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,
   every other gate at least three. A clean early round means that attack was
-  too narrow; the next round changes angle (close-up crops, overlays,
-  measurements, per-item checks). The plan cap is fifteen rounds; at any
-  other gate's cap, stop and take open findings to the author for a ruling.
+  too narrow; the next round changes angle (closer views, overlays,
+  measurements, per-item checks, edge cases). The plan cap is fifteen
+  rounds; at any other gate's cap, stop and take open findings to the author
+  for a ruling.
+- **Fresh readers every round.** A round may start new independent readers,
+  surveyors, reviewers or measurement agents again for the work under
+  review, split across sources, regions, item groups or check types. No
+  earlier survey, inventory, measurement or review result is trusted as
+  complete. Use this whenever the work is large or a gap has been missed
+  before.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
-  previous round's fixes, then asks what is in the target pictures or
-  references and still missing, wrong or unrecorded in the deliverable.
-  Each round may start fresh independent inventory, crop or measurement
-  readers again, split by region or check type; no earlier inventory or
-  review result is trusted as complete.
+  previous round's fixes, then asks what is in the target, references or
+  specification and still missing, wrong or unrecorded in the deliverable.
 - **One separate record.** Each reviewer writes blocker, major and minor
   findings with evidence and fix into a separate review file beside the
   deliverable; nothing goes inside the deliverable. The builder merges and
