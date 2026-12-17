@@ -70,12 +70,18 @@ is never signed on one pass.
   measurements, per-item checks, edge cases). The plan cap is fifteen
   rounds; at any other gate's cap, stop and take open findings to the author
   for a ruling.
-- **Fresh readers every round.** A round may start new independent readers,
-  surveyors, reviewers or measurement agents again for the work under
-  review, split across sources, regions, item groups or check types. No
-  earlier survey, inventory, measurement or review result is trusted as
-  complete. Use this whenever the work is large or a gap has been missed
-  before.
+- **Reuse readers across rounds; bring in fresh ones when needed.** Keep the
+  same independent reviewers and inventory readers across consecutive rounds
+  so they carry context: they recheck earlier fixes, recall crops and
+  evidence, and follow open threads. Each round they re-derive and
+  re-measure from the sources rather than trusting the builder's claim or an
+  earlier inventory. Start fresh independent readers or reviewers, split by
+  source, region, item group or check type, when a gap was missed before, a
+  reviewer passed something later found wrong, reviewers show anchoring on
+  the builder's framing, a new region or check type appears, or at gate
+  checkpoints. Fresh readers write their findings before seeing earlier
+  reviews. No earlier survey, inventory, measurement or review result is
+  trusted as complete.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
   previous round's fixes, then asks what is in the target, references or
   specification and still missing, wrong or unrecorded in the deliverable.
