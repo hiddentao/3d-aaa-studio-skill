@@ -109,9 +109,13 @@ Sections:
   as crops, line detection, vanishing points, camera fitting or depth as
   aids and ask for extra views where the set hides a joint. Do not record
   cracks or texture grain. Have a separate reviewer attack the plan whole to
-  parts over as many rounds as it needs, up to a soft cap of ten, then ask
-  the author to rule on what is still open. Build no stand-in until the plan
-  is signed.
+  parts for at least ten mandatory rounds, even when an early round reports
+  no findings, because a clean early round means the attack was too narrow.
+  After round ten, stop on a clean round; at fifteen open rounds ask the
+  author to rule on what is still open. The reviewer checks projected item
+  boxes and depth order against the pictures, expands every counted piece to
+  its own place row, and judges the render, not only the plan text. Build no
+  stand-in until the plan is signed.
 - **Check every mock-up render against its light and shell claims.** Close
   the shell at each junction (roof deck to wall top, eaves fascia) and scan
   the side and hero renders for a bright slit where sky shows through. Put

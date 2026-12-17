@@ -110,6 +110,22 @@ beam running along the hall, or a line of posts hidden behind props.
   The planner inventory is the source of the placement census and item
   rows; the reviewer inventory is written independently from the same grid
   crops before the reviewer reads any plan row.
+- **Every counted piece has a place row.** A count in one row is not a
+  placement. Each instance a row counts (each stacked trunk, each box in a
+  row, each chain on a rail, each item on a shelf, bench, table, cabinet
+  shelf or inside a chest) gets a child row with its own id, position,
+  support and size, or the plan states its index in a named stack or row.
+  The plan expansion, the layout registry and the mock-up builder must hold
+  the same item ids and counts; a cluster "contents" row with no child rows
+  is a missing placement that the mock-up cannot draw. Name the colour and
+  material class in the plan, and let the stand-in take that class instead
+  of a palette invented in the builder.
+- **Draped, hanging and trailing assemblies record a path.** A chain, rope,
+  drape or cord gives its full path as points and sizes: the heap or anchor
+  on its support, the edge or hook it crosses, the hanging run length and
+  direction, and the floor coil, pile or weight it ends in. State the heights
+  at each point. "Chains draped to the floor" is a theme, not a path, and
+  the stand-in must build every segment the plan names.
 - **Check screen proportions by projection.** Before fixing the frame, pick
   landmarks the pictures show clearly (post spacing, stage or curtain width,
   main door width, wall height, foreground cluster inner edges) and measure
@@ -314,6 +330,16 @@ it then tries to fail it against the accepted pictures:
   lens or frame amendment is made, rerun the tool and update every derived
   coordinate, angle, slope and plane formula in the plan text in the same
   revision; a reference table that disagrees with the builder is a blocker.
+- **Check every visible item box, not only frame landmarks.** A landmark
+  table of six edges (posts, curtain, two foreground corners) can pass while
+  a whole cluster sits against the wrong wall or hides behind another item.
+  For each judged camera, list every foreground and midground item the
+  picture shows with its concept pixel box (left, right, top, bottom) and
+  the projected box from the registry position and size; compare both, and
+  compare the depth order of overlapping items. A residual past the
+  tolerance (25 px on a 1280-wide picture) or a wrong overlap order is a
+  blocker. A cluster that is off-frame, hidden or twice its concept size in
+  a judged view fails the round.
 - Walk each picture from the whole to its regions and then its sections.
   Every visible object, structural member, connection, fixture and light
   source has a row; every row has a place in a picture or an author decision.
@@ -342,25 +368,39 @@ it then tries to fail it against the accepted pictures:
 - Attack the evidence: a shadow that contradicts a stated light, a light
   that cannot produce the shown pool, a material or display detail the
   picture lacks, an item in the plan with no picture source.
+- **Check the plan-to-picture trace.** Compare the plan rows with the
+  registry and the builder's item table: every plan id has a registry entry
+  and a builder handler, every handler builds the plan's size, material
+  class and path detail, and unknown ids fail the build instead of vanishing
+  silently. Generic filler may stand in only for the tier the plan marks
+  background or card, and it still matches the plan's count and place.
+- **Judge the render, not only the text.** The reviewer crops each grid cell
+  from the rendered mock-up and the concept at the same framing, overlays
+  the projected plan ids and boxes, and lists each mismatch: missing item,
+  wrong place, wrong size, hidden cluster, wrong colour class, missing
+  heap/drape/pile. Reading the plan without the render is not a review.
 - Write each finding as a blocker, major or minor line with the picture and
   region, the contradiction and the fix. The builder revises the plan,
   answers each finding and records the round in the plan's review log.
 
-Repeat the review and revision rounds until the reviewer passes the plan or
-finds only details that are too small to read at the judged cameras, such as
-a tiny mark in a corner of a wall map. Then the reviewer may stop early. The
-soft cap is ten rounds: if open findings remain after ten rounds, stop and
-take the plan and findings to the author for a ruling instead of looping. The
-author may ask for more rounds.
+**Rounds and stopping.** The review runs at least ten rounds. Rounds one to
+ten are mandatory even when a round reports no findings: a clean early round
+means that round used too narrow an attack, so the next round changes angle
+(close-up crops, projected item boxes, per-cluster census, depth order,
+material classes, draped paths). After round ten, stop when a round closes
+with no open findings. The hard cap is fifteen rounds: if findings remain,
+take the plan and findings to the author for a ruling instead of looping.
+The author may ask for more rounds.
 
 The early stop has limits: it covers only texture grain, stains and marks
-too small to name. A named prop on a post, beam or any other support, a
-missing cluster or wrong count, an object with no tier, or a camera whose
-projected proportions differ from the picture is never a sub-visible
-detail, however many rounds have passed. Before any pass, the reviewer
-re-runs the inventory diff and the projection tool, confirms zero diff
-findings, and records the diff report path and projection report with the
-review. No plan is signed on a round that skipped either tool.
+too small to name, and only after round ten. A named prop on a post, beam or
+any other support, a missing cluster or wrong count, an object with no tier,
+a misplaced foreground item or a camera whose projected proportions differ
+from the picture is never a sub-visible detail, however many rounds have
+passed. Before any pass, the reviewer re-runs the inventory diff and the
+projection tool, confirms zero diff findings, and records the diff report
+path and projection report with the review. No plan is signed on a round
+that skipped either tool.
 
 ## The plan template
 
@@ -380,6 +420,10 @@ Review log: round, date, reviewer verdict, open findings
    Inventory diff: planner-inventory.json vs reviewer-inventory.json,
      report inventory-diff.md, findings 0
    Camera projection: project_landmarks.py report table, residuals <= tol
+   Item box check: view | plan id | concept box px | projected box px |
+     residual px | depth order pass
+   Trace check: plan ids = registry ids = builder ids (N/N/N); cluster
+     child rows expanded; material classes match; draped paths built
 4. Items
 | id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | confidence |
 5. Clusters and dressing density

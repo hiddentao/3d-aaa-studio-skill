@@ -99,7 +99,8 @@ const scenePlanRef = readFileSync(`${SKILL_DIR}/references/scene-plan.md`, "utf8
 for (const needed of [
   "tools/inventory_grid.py", "tools/compare_inventory.py", "tools/project_landmarks.py",
   "planner-inventory.json", "reviewer-inventory.json", "inventory-diff.md",
-  "Coverage matrix", "Inventory diff", "Camera projection"]) {
+  "Coverage matrix", "Inventory diff", "Camera projection",
+  "Item box check", "Trace check", "Rounds and stopping", "at least ten rounds"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 

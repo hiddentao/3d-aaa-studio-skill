@@ -325,12 +325,17 @@ holds the method, the plan template and the review loop; the rules are:
   wrote none of the plan attacks it against the pictures, section by section,
   for missing or invented structure, wrong joints, angles or supports, moved
   or missing items, wrong density, unsupported light and unproven claims.
-  The builder revises and logs each round. The reviewer may pass the plan
-  early when the only findings left are details too small to read at the
-  judged cameras. The soft cap is ten rounds; if findings remain after ten,
-  stop and ask the author to rule on them. The signed plan is the input to
-  the mock-up, and every shell member, stand-in, fixture and zone carries its
-  plan id.
+  The builder revises and logs each round. Rounds one to ten are mandatory
+  even when an early round reports no findings; the next round then changes
+  angle (close-up crops, projected item boxes, per-cluster census, depth
+  order, material classes, draped paths). After round ten the reviewer may
+  pass the plan when the only findings left are details too small to read
+  at the judged cameras. The hard cap is fifteen rounds; if findings remain,
+  stop and ask the author to rule on them. The reviewer projects every
+  visible item's box and depth order, expands each counted piece to its own
+  place row, and compares the rendered mock-up against the pictures. The
+  signed plan is the input to the mock-up, and every shell member, stand-in,
+  fixture and zone carries its plan id.
 
 ## Stage 1: the mock-up review
 
