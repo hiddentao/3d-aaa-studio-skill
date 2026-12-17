@@ -70,6 +70,9 @@ bake, parity and final targets. A gate is never signed on one pass.
 - **Each round rechecks and opens a new attack.** Every round rechecks the
   previous round's fixes, then asks what is in the target pictures or
   references and still missing, wrong or unrecorded in the deliverable.
+  Each round may start fresh independent inventory, crop or measurement
+  readers again, split by region or check type; no earlier inventory or
+  review result is trusted as complete.
 - **One separate record.** Each reviewer writes blocker, major and minor
   findings with evidence and fix into a separate review file beside the
   deliverable; nothing goes inside the deliverable. The builder merges and

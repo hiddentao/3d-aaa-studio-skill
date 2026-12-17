@@ -420,7 +420,9 @@ it then tries to fail it against the accepted pictures:
   finds nothing missing. The reviewer re-asks the question every round from
   a new angle, because a clean list early only means that round did not
   look in the right place; the builder's own earlier rows are never the
-  measure of what is missing.
+  measure of what is missing. Each round may start fresh inventory and crop
+  readers again, split across regions or check types; no earlier inventory
+  is trusted as complete.
 - **Attack completeness by census.** For each support and zone count the
   visible objects in the crops and compare with the census table; a post,
   beam bay, shelf, table, step or floor zone that carries visible props in

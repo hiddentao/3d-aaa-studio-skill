@@ -338,7 +338,9 @@ of the plan reviews it, as one reviewer or a team of independent sub-agents
 split by region or check type, for at least ten mandatory rounds, even when
 an early round reports no findings; every round opens with a missing-from-plan sweep
 whose count must reach zero, checks projected item boxes and depth order, and
-traces plan ids to the registry and builder. After round ten the reviewer
+traces plan ids to the registry and builder. Any round may start fresh
+independent inventory or crop readers again; no earlier inventory is trusted
+as complete. After round ten the reviewer
 passes only a round with no open finding; at fifteen open rounds the author
 rules. The signed plan is the input to the mock-up, and every shell member,
 stand-in, fixture and zone keeps its plan id. `scene-plan.md` in the skill's
