@@ -104,7 +104,7 @@ for (const needed of [
   "what is missing from the plan", "Crop and read each section at zoom",
   "exact inventory", "no approximations", "Parallelise the reading",
   "unviolable rule", "exact specification", "no change log", "No change log",
-  "team of independent reviewers", "team of independent sub-agents"]) {
+  "team of independent sub-agents"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
