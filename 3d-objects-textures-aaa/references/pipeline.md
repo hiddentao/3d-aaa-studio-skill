@@ -62,6 +62,15 @@ is never signed on one pass.
   its own findings file and verdict without seeing another reviewer's
   findings or the builder's answer first. A builder never reviews its own
   work.
+- **Team roster and roles.** Keep a small roster file beside the deliverable
+  (never inside it) naming each reviewer, its scope (picture, region, view,
+  item group or check type) and its verdict per round. The same roster is
+  reused round to round; fresh readers are added under the rule below.
+  Reviewers never edit the deliverable and the builder never edits a
+  reviewer's findings. Each round the builder merges and answers every
+  finding and the roster records each member's verdict; a gate passes only
+  when every roster reviewer has closed its findings and signs the gate,
+  with the merged missing count at zero for completeness gates.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,

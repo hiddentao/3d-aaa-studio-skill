@@ -351,8 +351,10 @@ placement, light and fidelity, materials, dressing, the bake, parity and final
 targets and any other check follow the protocol in
 `3d-objects-textures-aaa/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
 reviewers work independently (split by source, region, item group or check
-type), each round may start fresh readers again because no earlier result is
-trusted as complete, each reviewer writes its own findings and verdict,
+type), a roster file beside the deliverable names each reviewer, its scope
+and its verdict per round, the same roster is reused across rounds and fresh
+readers are added only at checkpoints or where a gap was missed, each
+reviewer writes its own findings and verdict,
 rounds run until every merged finding is closed (plan at least ten, mock-up
 fidelity at least five, other gates at least three), and the builder answers
 every finding in a separate review file beside the deliverable.
