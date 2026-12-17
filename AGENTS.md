@@ -350,10 +350,9 @@ sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
 placement, light and fidelity, materials, dressing, the bake, parity and final
 targets and any other check follow the protocol in
 `3d-objects-textures-aaa/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
-reviewers work independently (split by source, region, item group or check
-type), a roster file beside the deliverable names each reviewer, its scope
-and its verdict per round, the same roster is reused across rounds and fresh
-readers are added only at checkpoints or where a gap was missed, each
+reviewers work independently, the team split is chosen at runtime from what
+is being reviewed and compared, existing reviewers and builders are reused
+for their context and new ones are added for gaps or new angles, each
 reviewer writes its own findings and verdict,
 rounds run until every merged finding is closed (plan at least ten, mock-up
 fidelity at least five, other gates at least three), and the builder answers

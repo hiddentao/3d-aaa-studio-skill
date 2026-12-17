@@ -55,13 +55,17 @@ scene plan, mock-up placement, light and fidelity, materials, dressing, the
 bake, parity, final targets, and any other check on any deliverable. A gate
 is never signed on one pass.
 
-- **Independent reviewers.** Reviewers are separate agents that wrote none of
-  the work under review. They may run as a team of sub-agents split by
-  source, view, region, item group, stage output or check type. Each reads
-  fresh source views, renders, files, measurements or test runs, and writes
-  its own findings file and verdict without seeing another reviewer's
-  findings or the builder's answer first. A builder never reviews its own
-  work.
+- **Independent reviewers, split at runtime.** Reviewers are separate agents
+  that wrote none of the work under review. How the team is split is decided
+  at runtime from what is being reviewed and what it is compared against:
+  there is no fixed team shape. Depending on the work it may split by
+  source, view, region, item group, stage output or check type. Reuse the
+  existing reviewers and builders, who carry context, and start new
+  reviewers or builders when a gap appears or a new angle is needed. Each
+  reviewer reads fresh source views, renders, files, measurements or test
+  runs, and writes its own findings file and verdict without seeing another
+  reviewer's findings or the builder's answer first. A builder never reviews
+  its own work.
 - **Team roster and roles.** Keep a small roster file beside the deliverable
   (never inside it) naming each reviewer, its scope (picture, region, view,
   item group or check type) and its verdict per round. The same roster is
@@ -79,9 +83,9 @@ is never signed on one pass.
   measurements, per-item checks, edge cases). The plan cap is fifteen
   rounds; at any other gate's cap, stop and take open findings to the author
   for a ruling.
-- **Reuse readers across rounds; bring in fresh ones when needed.** Keep the
-  same independent reviewers and inventory readers across consecutive rounds
-  so they carry context: they recheck earlier fixes, recall crops and
+- **Reuse reviewers and builders; add new ones when needed.** Keep the same
+  independent reviewers, inventory readers and builders across consecutive
+  rounds so they carry context: they recheck earlier fixes, recall crops and
   evidence, and follow open threads. Each round they re-derive and
   re-measure from the sources rather than trusting the builder's claim or an
   earlier inventory. Start fresh independent readers or reviewers, split by
