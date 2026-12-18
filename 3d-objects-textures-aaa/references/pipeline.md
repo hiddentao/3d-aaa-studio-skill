@@ -93,6 +93,38 @@ is never signed on one pass.
   ruled on by the author. When two pictures or a fitted camera conflict,
   write the decision request to the author with both measurements; do not
   pick a side and label it a residual.
+- **A pictured pose is part of the item.** The target pictures show each
+  item's shape, lean, tilt, grouping, contact and silhouette, not only its
+  kind and place. A roll that leans against its neighbours in the picture is
+  a leaning roll item. A fan, stack or cluster that braces against a post or
+  another item is part of both items' rows. A plan row that says "upright",
+  "straight", "flat", "aligned" or "neat" where the picture shows a lean,
+  tilt, uneven spread or irregular grouping is a missing-item finding, and
+  so is the build that draws it that way.
+- **No canonical simplification without the author's written ruling.** Do
+  not replace a pictured pose, count, outline or part with a simpler
+  canonical form because the pictured form is hard to place, touches a
+  neighbour, conflicts with another view or failed a clearance check. Fix
+  the placement so the pictured form fits (move the item, its neighbour or
+  its support), or write the conflict to the author with both measurements.
+  "Plausible", "tidy", "enough", "stands in for" and "reads as" never drop
+  a pictured detail. A detail the picture shows is kept at its pictured
+  size, angle and count until the author rules it out in writing.
+- **Audit from the pictures again, every wave.** A review round that checks
+  only the plan, registry and build against each other can close a
+  well-traced wrong shape. Every audit wave starts again from the target
+  pictures: for each picture, list each visible item's pose, count, parts,
+  grouping and silhouette first, then compare with the plan row, registry
+  pose and built mesh. Carry nothing forward as "unchanged" or "holds"
+  without reopening the picture crop at the item's place. Run several such
+  picture-first waves until a wave finds no pose, grouping, count or part
+  gap, not only a geometry or trace gap.
+- **Shape gaps rank with missing items.** A pose, grouping, outline or
+  part-count gap that changes how an item reads in the picture is a blocker
+  or major by its picture weight, never a minor text or fit note. Reviewers
+  measure the pictured angle, spread or grouping from the concept crop and
+  report the built difference in the same units, so the builder can correct
+  the pose rather than explain it.
 - **Reuse or add reviewers and builders at runtime.** The lead running the
   gate decides at runtime, from the findings and the work under review,
   whether to reuse existing reviewers and builders or start new ones. Reuse
