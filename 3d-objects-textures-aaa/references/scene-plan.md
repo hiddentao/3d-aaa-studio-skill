@@ -201,8 +201,8 @@ beam running along the hall, or a line of posts hidden behind props.
   `parts`, `connects`, `box`, `visibility` and `confidence`; carry them into
   the plan rows. The planner inventory is the source of the placement census
   and item rows; the reviewer inventory is written independently from the
-  same grid crops, on a different model, before the reviewer reads any plan
-  row.
+  same grid crops, as a separate agent (session model or another model),
+  before the reviewer reads any plan row.
 - **Measure the picture.** With the inventory complete, measure the master
   instead of judging distances by eye. Give one real length that the author
   decided, such as the camera height or a door:

@@ -314,8 +314,9 @@ after the first frame is a budget entry.
 **36. Build with one agent, judge with another.** Every stage gets an
 adversarial reviewer that did not build it and is told to attack the work. A
 builder never passes its own work, and the author signs each gated step.
-The reviewer runs on a different AI model from the builder; when only one
-model is available, tell the author.
+The reviewer may run on the model in this session or on a different AI model
+from the builder; a separate reviewer agent that did not build the work is
+what this rule requires.
 
 **37. Know the five changes that do not help.** More polygons or larger
 textures everywhere; repainting targets before parity or redrawing the
@@ -359,8 +360,8 @@ references holds the method, template and review protocol.
 **39. Read pictures with the newest Astra model through Codex.** Astra reads
 the pictures for the plan. In the mock-up review it checks each render
 against the concept picture first, without seeing the plan, and then against
-the scene plan. The plan review reads the pictures on a different model, and
-a different model reviews a mock-up that Astra built, so that rule 36 holds.
+the scene plan. A separate reviewer agent, on the session model or another
+model, reads the plan and reviews the mock-up.
 Run Astra through `tools/read_pictures.py`. It checks that `codex` is
 installed and signed in and lists an Astra model, and takes the newest one;
 do not hard-code a version or rely on the default model. If a check or a run

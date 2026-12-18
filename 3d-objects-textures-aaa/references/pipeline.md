@@ -64,17 +64,17 @@ is never signed on one pass.
   source views, renders, files, measurements or test runs, and writes its
   own findings file and verdict without seeing another reviewer's findings
   or the builder's answer first. A builder never reviews its own work.
-- **A reviewer runs on a different model from the builder.** A reviewer
-  uses a different AI model from the planner or builder whose work it
-  checks. A separate agent on the same model does not meet this rule. When
-  only one model is available, tell the author before the round starts.
+- **A reviewer may run on the model in this session.** The author allows a
+  reviewer to use the model in this session, the same model as the planner
+  or builder, or a different AI model from the builder. A separate reviewer
+  agent that did not build the work, with fresh inputs, is what it requires.
 - **Read pictures with the newest Astra model through Codex.** Astra reads
   the pictures for the plan (the planner's inventory and the structure
   reading) and for the mock-up review, where it checks each render against
-  the concept first and then against the plan. The plan review reads the same
-  crops on a different model, because a reviewer on the planner's model
-  repeats its blind spots. When Astra built the mock-up, a different model
-  reviews it. Run Astra through `tools/read_pictures.py`. It checks in order
+  the concept first and then against the plan. A separate reviewer agent on
+  the session model or another model reads the same crops for the plan;
+  when Astra built the mock-up, a separate reviewer agent that did not build
+  it reviews it. Run Astra through `tools/read_pictures.py`. It checks in order
   that `codex` is installed, that it is signed in and that it lists an Astra
   model that reads pictures, then takes the newest one listed:
 
