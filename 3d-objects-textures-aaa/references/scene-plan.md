@@ -46,10 +46,16 @@ wins every time.
   millimetres or centimetres, exact counts, exact positions, exact angles,
   exact parts and exact materials. When a picture hides a dimension, measure
   it from the crops and the camera projection, or derive it exactly from the
-  visible neighbours and contacts, and record the exact value and the method
-  that produced it. A value that cannot yet be measured keeps the row open
-  as a blocker with the measurement still needed; it is never filled with a
-  guess, a range standing in for a value, or an approximation.
+  visible neighbours and contacts. Every value carries one of three labels:
+  `measured` (read from a named crop, projection or probe), `derived`
+  (computed by the stated formula from named measured values and contacts)
+  or `author's decision` (set by the author's written ruling). All three
+  give the exact value and the method or ruling behind it. A part no
+  picture shows is an `author's decision` value raised as a numbered
+  question for the author; until the author rules it stays a question, not
+  an open measurement blocker repeated each round. A value filled with a
+  guess, a range standing in for a value, an approximation or no label
+  fails.
 - **One row per piece.** A count is never a row. Every piece gets its own id,
   place, size, orientation, support, contacts, material and parts. A group,
   cluster, container or stack is a parent row only when every piece inside
@@ -79,7 +85,11 @@ pictures to supply what the master cannot show (hidden sides, other views,
 other lighting states, items behind the camera) and record each view conflict
 with the master's reading as the ruling. Never average conflicting pictures
 or let a secondary view override the master. State the master file name and
-why it was chosen at the head of the plan.
+why it was chosen at the head of the plan. Record each conflict in the
+plan's conflict table with the master's reading as the default, and ask
+the author for a ruling when the conflict first appears, before the item is
+built. Do not build an item that only a secondary picture shows while its
+ruling waits.
 
 ## What the plan is
 
@@ -238,10 +248,11 @@ beam running along the hall, or a line of posts hidden behind props.
   raise contrast to trace dark beams, mark a grid or vanishing lines, and use
   edge or line detection, vanishing-point or camera fitting, segmentation or
   monocular depth where a tool is available. The tools point at candidates
-  and measure angles; the plan still states the evidence and confidence.
-  When a picture hides a joint or a member, or the set lacks a side, ask for
-  an extra concept view or a measured detail drawing from the corrected
-  source and record it with the set. Generated views remain concept art.
+  and measure angles; the plan still states the evidence and the value
+  labels. When a picture hides a joint or a member, or the set lacks a
+  side, ask for an extra concept view or a measured detail drawing from
+  the corrected source and record it with the set. Generated views remain
+  concept art.
 - **Read shadows and occlusion.** What overlaps what sets depth order. A
   contact shadow proves an item stands on or touches its support. A cast
   shadow gives the direction, height and softness of the light that throws
@@ -253,7 +264,8 @@ beam running along the hall, or a line of posts hidden behind props.
 ## The plan's parts
 
 Write every part below. Each section ends with the evidence from the
-pictures and the confidence: `seen`, `inferred` or `unknown`.
+pictures and the value labels: `measured`, `derived` or `author's decision`,
+with the crop, formula or ruling behind each value.
 
 1. **Frame, cameras and dimensions.** Room or site size, origin, axes, floor
    level, judged cameras with lens, eye height and heading, scale anchors and
@@ -306,8 +318,9 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    volumes, lid, legs, glass, handle), their materials, colours and finish,
    the contents that show through or inside, the visible display detail such
    as a label, dial, painted motif, card face or crest, the wear at the
-   judged distance, and the estimated dimensions. Give the pose and contacts
-   to the numbers in [pose and contact](#pose-contact-and-orientation).
+   judged distance, and the exact dimensions with their value labels. Give
+   the pose and contacts to the numbers in
+   [pose and contact](#pose-contact-and-orientation).
 5. **Clusters and dressing density.** Group the items as the pictures group
    them, give each group its count of each piece, its front-to-back order,
    what it hides and what hides it, and the calm space the concept leaves
@@ -340,9 +353,12 @@ pictures and the confidence: `seen`, `inferred` or `unknown`.
    camera: paths worn in the floor, soot above a lamp, dust on ledges, a
    chair pulled out, cards scattered. Tie each mark to where use happens.
 9. **Ambiguities and decisions.** List every item shown partly or only in
-   one view, every hidden side that will be invented, every view conflict,
-   every item kept or cut and why, and every departure with the number that
-   forced it. Put each question that needs the author in a numbered list.
+   one view, every hidden side whose value needs the author's decision,
+   every view conflict with its master reading and whether the author has
+   ruled, every item kept or cut and why, and every departure with the
+   number that forced it. Put each question that needs the author in a
+   numbered list; a hidden-side value stays an `author's decision`
+   question until ruled, not an open measurement blocker.
 10. **Provenance.** Keep one table that links every plan item and structural
    part to the picture and region that shows it, and later to its mock-up id
    and its model. An item that no picture shows needs the author's recorded
@@ -392,7 +408,10 @@ The general multi-round, multi-sub-agent review protocol in
 applies here; this section adds the gates specific to the plan.
 
 The builder writes the first full plan. A separate reviewer who wrote none of
-it then tries to fail it against the accepted pictures:
+it then tries to fail it against the accepted pictures. Every round opens
+with close-up crops read item by item before the reviewer opens the plan
+rows, registry or build, and counts only when the plan changed since the
+last round or the crops or angle are new.
 
 - **Use one reviewer or a team of independent sub-agents.** Adversarial review
   may run as a team of independent sub-agents that each work independently: one
@@ -500,9 +519,10 @@ it then tries to fail it against the accepted pictures:
   silently. Generic filler may stand in only for the tier the plan marks
   background or card, and it still matches the plan's count and place.
 - Write each finding as a blocker, major or minor line with the picture and
-  region, the contradiction and the fix. The builder revises the plan,
-  answers each finding and records the round in the separate review record
-  beside the plan, never inside the plan.
+  crop box, the measured target, the plan value, the built value, the
+  tolerance, the contradiction, the fix and the pass test that closes it.
+  The builder revises the plan, answers each finding and records the round
+  in the separate review record beside the plan, never inside the plan.
 
 **Rounds and stopping.** The review runs at least ten rounds. Rounds one to
 ten are mandatory even when a round reports no findings: a clean early round
@@ -530,6 +550,8 @@ that skipped either tool.
 Concept set: <files>    Frame: origin, +x, +y, +z, metres
 Exactness: every row exact; no approximations; child row per piece; no
   change log or review log in this file
+Value labels: every value is measured, derived or author's decision, with
+  the crop, formula or ruling behind it
 
 1. Frame, cameras and dimensions
 2. Structural skeleton and connections
@@ -546,8 +568,10 @@ Exactness: every row exact; no approximations; child row per piece; no
      residual px | depth order pass
    Trace check: plan ids = registry ids = builder ids (N/N/N); cluster
      child rows expanded; material classes match; draped paths built
+   Readiness checks: structured scene record trace, view inventory matrix,
+     part and silhouette probes, light probes pass before review rounds
 4. Items
-| id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | confidence |
+| id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | value labels |
 5. Clusters and dressing density
 6. Pose and contact schedule
 7. Lighting and shadow plan (per state)
@@ -567,5 +591,11 @@ mock-up is rebuilt. The mock-up review then checks the render against the
 plan and the pictures; it does not repeat the plan's work. The builder uses
 the same datum as the plan's contact schedule: a hung item's anchor point is
 its top contact, and every part of the body, including a dome or cap above
-the nominal body top, hangs inside the stated drop. A number changed in the
-plan is changed in the registry and builder in the same revision.
+the nominal body top, hangs inside the stated drop. One structured scene
+record feeds the plan tables, the placement registry and the builder input
+([pipeline](pipeline.md#run-the-readiness-checks-before-a-fidelity-round));
+a number changed in one place is regenerated into all three in the same
+revision. The trace check recomputes every size, contact, clearance and
+support from the built geometry and fails any difference past 1 mm or 0.5
+degrees; a stale figure beside a changed mesh is a finding against the
+builder.

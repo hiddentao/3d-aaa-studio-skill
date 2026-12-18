@@ -314,6 +314,8 @@ after the first frame is a budget entry.
 **36. Build with one agent, judge with another.** Every stage gets an
 adversarial reviewer that did not build it and is told to attack the work. A
 builder never passes its own work, and the author signs each gated step.
+The reviewer runs on a different AI model from the builder; when only one
+model is available, tell the author.
 
 **37. Know the five changes that do not help.** More polygons or larger
 textures everywhere; repainting targets before parity or redrawing the
@@ -331,7 +333,11 @@ Read every picture crop by crop, in parallel across regions if useful, and
 give every structural member, joint fitting and fastener, prop, piece inside
 a group or container, surface, mark and light its own exact row: count,
 measured size, position, orientation, support, contacts, parts and material.
-Unmeasured values stay open blockers, never guesses. A count is never a row.
+Every value carries one of three labels, `measured`, `derived` or
+`author's decision`, with the exact number and the crop, formula or ruling
+behind it; a hidden part whose value no picture shows goes to the author as
+a question, never a guess or a blocker repeated every round. A count is
+never a row.
 The plan carries no change log, review log or version history; reviews and
 inventories are separate files beside it. A separate reviewer who wrote none
 of the plan reviews it, as one reviewer or a team of independent sub-agents
@@ -349,6 +355,29 @@ ultimate authority on what is in the scene: its reading governs every
 disagreement, and the other pictures only supply what the master cannot
 show. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
+
+**39. Read pictures with the newest Astra model through Codex.** Every
+picture-based check (inventory, structure reading, plan review and mock-up
+review) uses the newest Astra model available through Codex. Check in order
+that `codex` is installed, `codex login status` shows a signed-in account
+and `codex debug models` lists an Astra model. Use the newest Astra model
+listed; do not hard-code a version or rely on the default model. If Codex
+is missing, signed out, lists no Astra model or a run fails, stop, tell the
+author which check failed and ask how to proceed. Never switch to another
+model silently.
+
+**40. Pass the readiness checks before a fidelity round.** One structured
+scene record generates the plan tables, registry and builder input; the
+trace check recomputes every size, contact, clearance and support and fails
+any difference past 1 mm or 0.5 degrees. Before a fidelity round, the view
+inventory matrix, part and silhouette probes and light probes must pass; a
+failed check returns the build to the builders without using a review
+round. Every review round starts from close-up crops read item by item
+before the reviewer opens the plan, registry or build, and counts only when
+the work changed or the crops or angle are new. A finding names its
+measurement, tolerance and pass test; a partly fixed finding stays open
+until the test passes.
+
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
 placement, light and fidelity, materials, dressing, the bake, parity and final

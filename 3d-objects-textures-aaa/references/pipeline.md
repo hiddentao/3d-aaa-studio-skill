@@ -64,6 +64,20 @@ is never signed on one pass.
   source views, renders, files, measurements or test runs, and writes its
   own findings file and verdict without seeing another reviewer's findings
   or the builder's answer first. A builder never reviews its own work.
+- **A reviewer runs on a different model from the builder.** A reviewer
+  uses a different AI model from the planner or builder whose work it
+  checks. A separate agent on the same model does not meet this rule. When
+  only one model is available, tell the author before the round starts.
+- **Read pictures with the newest Astra model through Codex.** Every
+  picture-based check (inventory, structure reading, plan review and
+  mock-up review) uses the newest Astra model available through Codex.
+  Before the run, check in order that `codex` is installed,
+  `codex login status` shows a signed-in account, and `codex debug models`
+  lists an Astra model. Use the newest Astra model listed; do not
+  hard-code a version or rely on the default model. If Codex is missing,
+  signed out, lists no Astra model or a run fails, stop, tell the author
+  which check failed and ask how to proceed. Never switch to another model
+  silently.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,
@@ -119,6 +133,12 @@ is never signed on one pass.
   and the built mesh. Repeat for every item in every target picture. No
   plan size limit excuses skipping this zoom pass: detail wins over compact
   rows.
+- **Every round starts from close-up crops.** Open round one and every
+  later round with close-up crops of the target pictures at the items under
+  review, listed item by item before the reviewer opens the plan, registry
+  or build. A round counts only when the work changed since the last round
+  or when the round uses new crops or a new angle of attack. Re-measuring
+  unchanged work the same way does not count.
 - **No canonical simplification without the author's written ruling.** Do
   not replace a pictured pose, support, count, outline or part with a
   simpler canonical form because the pictured form is hard to place,
@@ -145,6 +165,11 @@ is never signed on one pass.
   spread, outline and details from the concept crop and report the built
   difference in the same units, so the builder can correct the item rather
   than explain it.
+- **A finding carries its measurement and pass test.** Each finding names
+  the picture and crop box, the target measurement in metres or pixels,
+  the plan value, the built value, the tolerance, the fix and the test that
+  closes it. The builder answers the whole finding in one built change; a
+  partly fixed finding stays open until that test passes.
 - **Reuse or add reviewers and builders at runtime.** The lead running the
   gate decides at runtime, from the findings and the work under review,
   whether to reuse existing reviewers and builders or start new ones. Reuse
@@ -157,9 +182,15 @@ is never signed on one pass.
   type appears, or at gate checkpoints. New readers write their findings
   before seeing earlier reviews. No earlier survey, inventory, measurement or
   review result is trusted as complete.
-- **Each round rechecks and opens a new attack.** Every round rechecks the
-  previous round's fixes, then asks what is in the target, references or
-  specification and still missing, wrong or unrecorded in the deliverable.
+- **Each round rechecks and opens one new attack.** Every round starts with
+  the open findings and the changes since the last build, checks those
+  fixes, then chooses one new attack from the gate's risk list and asks
+  what is in the target, references or specification and still missing,
+  wrong or unrecorded in the deliverable.
+- **Batch fixes into one rebuild per round.** Collect a round's verified
+  fixes into as few rebuilds as possible and do not start a full round for
+  a single small patch. Start the next round only after the batch is built
+  and the readiness checks pass.
 - **One separate record.** Each reviewer writes blocker, major and minor
   findings with evidence and fix into a separate review file beside the
   deliverable; nothing goes inside the deliverable. The builder merges and
@@ -446,12 +477,17 @@ holds the method, the plan template and the review loop; the rules are:
   the cone and aim; a reflection shows what a glossy surface faces. Write the
   per-state lighting plan with the sources, places, aims, colours and pools
   the pictures show, and no ambient source they do not show.
-- **Record what is uncertain without approximating.** Mark each inference
-  as seen or inferred, and keep any value that cannot be measured exactly as
-  an open blocker with the measurement needed; never substitute a guess or
-  an approximate number. Where views conflict, say which governs and why;
-  list hidden sides to be invented, items kept or cut with reasons, and
-  numbered questions for the author.
+- **Label every value and record its source.** Every value in the plan
+  carries one of three labels: `measured` (read from a named picture crop,
+  projection or probe), `derived` (computed by a stated formula from named
+  measured values and contacts) or `author's decision` (set by the author's
+  written ruling). All three give an exact number and the method or ruling
+  behind it. A part no picture shows is an `author's decision` item, raised
+  as a numbered question for the author; until the author rules it stays a
+  question, not an open measurement blocker repeated each round. Where
+  views conflict, say which view governs and why; list hidden sides with
+  their label, items kept or cut with reasons, and numbered questions for
+  the author. Never substitute a guess or an approximate number.
 - **Exact specification and exact inventory of the plan.** The scene plan is
   an exact inventory and specification of everything in the scene under the
   hard rule in
@@ -529,6 +565,38 @@ answer in the sheet; never settle it by taste. The signed layout is frozen
 before any light is traced, and a later move reopens this signature, not the
 light review.
 
+### Run the readiness checks before a fidelity round
+
+A build enters a fidelity round only after these checks pass. Each
+reviewer receives the frozen build and the check tables.
+
+1. **Structured scene record and trace check.** A structured scene record
+   is the source for the plan tables, the placement registry and the
+   builder input; generate them from it instead of typing numbers in
+   three places. Recompute every size, contact, clearance and support from
+   the built geometry; any difference past the tolerance (at most 1 mm and
+   0.5 degrees) fails the build. A builder runs this before delivering.
+2. **View inventory matrix.** For each accepted picture, list every visible
+   object with its plan id or a recorded reason for absence. An object
+   seen in one picture only still has its row. An unlisted pictured object
+   fails the check.
+3. **Part and silhouette probes.** Count the parts the plan names (bars,
+   folds, slats, links, panels, caps, trim) in the built mesh and compare
+   with the plan and the picture. Compare each item's projected outline
+   box and orientation with the picture. A missing or reduced part fails
+   the check.
+4. **Light probes.** For each judged camera and lighting state, define
+   fixed regions once: the whole frame, the large surfaces and each light
+   pool. Measure mean and median luminance, the count of pixels above the
+   stated bright thresholds, the peak value and the mean RGB against the
+   same regions of the target pictures. Adjust exposure, colour
+   temperature, fixture power and aim, then motivated bounce, in that
+   order until every region sits inside its tolerance. Run the probes
+   before the first fidelity round and after any lighting change.
+
+A build that fails any check returns to the builders without using a
+fidelity round.
+
 ### Adversarial fidelity rounds before the author sees it
 
 A separate reviewer, or a team of independent sub-agents split by view,
@@ -548,7 +616,9 @@ Each round checks the drift three ways:
   handler builds the plan's size, material class and path detail; generic
   filler appears only on the tier the plan names background or card, at the
   plan's count and place. Any plan-to-registry or registry-to-builder gap is
-  a blocker.
+  a blocker. The plan tables, registry and builder input are generated from
+  one structured record, and the readiness trace check is rerun after every
+  change.
 - **The picture.** The reviewer renders every judged view, crops each grid
   cell from the render and the matching concept, overlays the projected plan
   boxes and ids, and lists each missing item, displaced or hidden cluster,
