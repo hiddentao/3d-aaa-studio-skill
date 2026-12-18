@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow uv
       - run: ./tools/selftest.sh --no-blender
       # The Blender scripts need Blender to run; CI checks that they parse.
       - run: python3 -m py_compile 3d-objects-textures-aaa/tools/*.py tools/selftest.py

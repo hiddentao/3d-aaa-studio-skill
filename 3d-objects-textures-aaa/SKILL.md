@@ -76,7 +76,8 @@ production bake and a final target.
 output, gate and numbers, and one table of thresholds with the source of each.
 
 **Exact scene plan (hard, unviolable rule):** exact rows, no skipping, no
-approximations, no size limit, no change log in it. **Every review gate:**
+approximations, no size limit, no change log in it. Read, measure and compare
+the pictures with the tools those references run. **Every review gate:**
 multiple rounds until zero open findings, independent sub-agent team, see
 [pipeline](references/pipeline.md#adversarial-review-across-rounds-and-sub-agents).
 **Realism is light first.** No constant, unoccluded ambient term lights the
@@ -183,13 +184,13 @@ One model from setup to a finished GLB; open references only as needed.
 | Reference | Open it when you are | Lines |
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
-| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 195 |
+| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 229 |
 | [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 368 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 612 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3003 |
+| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 705 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3041 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

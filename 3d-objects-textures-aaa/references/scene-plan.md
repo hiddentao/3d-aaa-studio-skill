@@ -15,6 +15,7 @@ Sections:
 - [The plan's parts](#the-plans-parts)
 - [Pose, contact and orientation](#pose-contact-and-orientation)
 - [Adversarial review of the plan](#adversarial-review-of-the-plan)
+- [The scene record](#the-scene-record)
 - [The plan template](#the-plan-template)
 - [From plan to mock-up](#from-plan-to-mock-up)
 
@@ -47,15 +48,18 @@ wins every time.
   exact parts and exact materials. When a picture hides a dimension, measure
   it from the crops and the camera projection, or derive it exactly from the
   visible neighbours and contacts. Every value carries one of three labels:
-  `measured` (read from a named crop, projection or probe), `derived`
-  (computed by the stated formula from named measured values and contacts)
-  or `author's decision` (set by the author's written ruling). All three
-  give the exact value and the method or ruling behind it. A part no
-  picture shows is an `author's decision` value raised as a numbered
-  question for the author; until the author rules it stays a question, not
-  an open measurement blocker repeated each round. A value filled with a
-  guess, a range standing in for a value, an approximation or no label
-  fails.
+  `measured` (read from a named crop, projection or probe), `derived` (a
+  formula over other values, which the tool computes) or `author's decision`
+  (set by the author's written ruling). In the
+  [scene record](#the-scene-record) each typed number names its evidence, and
+  the check fails a number without one. Derive whatever follows from something
+  else: a stacked item's height from the top of the item below, a hung item's
+  anchor from its beam, a clearance from the two faces. Then a moved item
+  moves everything that depends on it. A part no picture shows is an
+  `author's decision` value raised as a numbered question for the author; until
+  the author rules it stays a question, not an open measurement blocker repeated
+  each round. A value filled with a guess, a range standing in for a value, an
+  approximation or no label fails.
 - **One row per piece.** A count is never a row. Every piece gets its own id,
   place, size, orientation, support, contacts, material and parts. A group,
   cluster, container or stack is a parent row only when every piece inside
@@ -128,7 +132,10 @@ beam running along the hall, or a line of posts hidden behind props.
   or an estimate from the vanishing points, the heading, and where the
   horizon and the camera stand. Identify the foreground, midground and
   background and the floor area each object stands on. Note where a painted
-  perspective cheats, so the plan does not copy the cheat into 3D.
+  perspective cheats, so the plan does not copy the cheat into 3D. Measure
+  where the horizon crosses the frame and never assume a level camera: a
+  horizon below the middle means that the camera looks up, and a build seen
+  through a level camera then sits at the wrong height everywhere.
 - **Set the frame.** Fix the origin, the axes and the unit in metres on the
   floor plan, and say which side of a picture maps to which side of the 3D
   scene. Use the same frame in the plan, the placement registry and the
@@ -169,22 +176,55 @@ beam running along the hall, or a line of posts hidden behind props.
   pictures to tile each one into overlapping cells and print a checklist:
   `python3 tools/inventory_grid.py --images pictures/*.png --out
   inventory/ --cols 4 --rows 3 --overlap 0.15`. It enlarges each crop, so a
-  small item fills enough pixels to read. Read every crop and fill
-  `planner-inventory.json` with every visible object, its count, support or
-  zone and tier, or mark the cell empty with a short reason. Do not write
-  "dressing", "clutter" or "stuff" as an object: name each thing and count
-  it; a bundle of rolls is five rolls, a wall rail has so many chains and
-  rings. The coverage matrix (picture x cell) must be complete. This is a
-  mechanical scan, not a memory exercise: open every crop, including
-  corners, roof, floor edges and the space behind posts.
+  small item fills enough pixels to read. Then let Astra read every crop:
+  `python3 tools/read_pictures.py inventory --grid inventory/grid.json
+  --out inventory/planner-inventory.json`. It lists every object and every
+  structural member with its count, support, parts, pose and box in the
+  whole picture, and lists what it could not identify. It writes the file
+  only when every crop has an answer.
+- **Finish the inventory by eye.** Open every crop beside its list. Join
+  the fragments of a thing that two cells cut, and keep the entry of the
+  cell that shows it whole. Remove a part that was listed as a second
+  object. Settle each entry under `unclear` with a closer crop or another
+  picture, or take it to the author. Choose one name for each kind of thing,
+  since two cells may call one coat a coat and a cloak. Then set the tier of
+  each object. Do not write "dressing", "clutter" or "stuff" as an object:
+  name each thing and count it; a bundle of rolls is five rolls, a wall rail
+  has so many chains and rings. The coverage matrix (picture x cell) must be
+  complete: an empty cell says why it is empty.
 - **Inventory JSON shared shape.** `inventory_grid.py` writes `grid.json`
   with every picture and cell. Both inventories use the same shape:
   `{"cells":[{"picture":"a.png","cell":"r1c1","objects":[{"name":"crate",
   "count":2,"support":"floor","tier":"standard"}],"empty":false}]}`.
   Give a thing on two supports two entries with the same name.
-  The planner inventory is the source of the placement census and item
-  rows; the reviewer inventory is written independently from the same grid
-  crops before the reviewer reads any plan row.
+  `read_pictures.py` adds `kind` (object or structure), `detail`, `pose`,
+  `parts`, `connects`, `box`, `visibility` and `confidence`; carry them into
+  the plan rows. The planner inventory is the source of the placement census
+  and item rows; the reviewer inventory is written independently from the
+  same grid crops, on a different model, before the reviewer reads any plan
+  row.
+- **Measure the picture.** With the inventory complete, measure the master
+  instead of judging distances by eye. Give one real length that the author
+  decided, such as the camera height or a door:
+
+  `uv run --script tools/measure_picture.py pictures/main.png --out measure/
+  --camera-height 1.7 --inventory inventory/planner-inventory.json`
+
+  It solves the camera's tilt, roll, heading and lens from the straight edges,
+  outlines every inventoried item, and gives each one a place, a size and a
+  distance in metres. It runs on this machine with openly licensed models, so
+  the picture is not uploaded. Open `check.png` first: the yellow horizon must
+  pass through the point where the floorboards or wall lines meet, and each
+  outline must follow its item. Correct a wrong box in the inventory and run
+  it again. In rooms rendered from a known camera the tilt was right to 0.1
+  degrees, an item whose floor contact shows was placed within about 3% of its
+  distance, and the others mostly within 10%, with a few far worse. So the
+  camera and the outlines are measurements, and a place or size from them is a
+  starting number: replace it with a derived value wherever a contact, an
+  alignment or a standard size fixes it, and check that the projected outline
+  still fits. Record the entry number of each item as `measured`, beside its
+  box in the row's source, so the mock-up is later compared with the same
+  outline.
 - **Every counted piece has a place row.** A count in one row is not a
   placement. Each instance a row counts (each stacked trunk, each box in a
   row, each chain on a rail, each item on a shelf, bench, table, cabinet
@@ -247,14 +287,14 @@ beam running along the hall, or a line of posts hidden behind props.
   crop holds a cluster, a joint or a small detail. Record the crop, its
   region and what it adds or corrects.
 - **Use image tools as eyes, not as truth.** Crop and enlarge each region,
-  raise contrast to trace dark beams, mark a grid or vanishing lines, and use
-  edge or line detection, vanishing-point or camera fitting, segmentation or
-  monocular depth where a tool is available. The tools point at candidates
-  and measure angles; the plan still states the evidence and the value
-  labels. When a picture hides a joint or a member, or the set lacks a
-  side, ask for an extra concept view or a measured detail drawing from
-  the corrected source and record it with the set. Generated views remain
-  concept art.
+  raise contrast to trace dark beams, and mark a grid or vanishing lines.
+  `measure_picture.py` fits the camera, the depth and the outlines. The tools
+  point at candidates and measure; the plan still states the evidence and the
+  value labels. When props hide the structure, make a
+  [bare frame](concept.md#draw-the-bare-frame) from the master. When the set
+  lacks a side, ask for an extra concept view or a measured detail drawing
+  from the corrected source and record it with the set. Generated views
+  remain concept art.
 - **Read shadows and occlusion.** What overlaps what sets depth order. A
   contact shadow proves an item stands on or touches its support. A cast
   shadow gives the direction, height and softness of the light that throws
@@ -430,22 +470,21 @@ last round or the crops or angle are new.
   every reviewer's open findings are closed and the merged missing-from-plan
   count is zero. Large plans, many pictures and many regions call for this
   split by default.
-- **Independent inventory gate before reading the rows.** First walk the
-  grid crops alone and fill `reviewer-inventory.json` (same shape as the
-  planner file) with every object, count, support or zone; do not open the
-  plan rows or planner inventory until it is complete. Then run the diff
-  tool: `python3 tools/compare_inventory.py --grid inventory/grid.json
-  --planner planner-inventory.json --reviewer reviewer-inventory.json
-  --report inventory-diff.md`. Any finding (cell coverage gap, missing or
-  extra object, count or support mismatch, missing tier or support, empty
-  cell without note) fails the round. When the two readers used different
-  words for one thing, write them in a names file after both inventories are
-  complete and pass it with `--aliases`; the report lists every alias and
-  every short name it matched, so read that list too. Record the report
-  path and the finding count in the
-  review. A review that only checks the plan's existing rows against the
-  pictures does not count as a completeness check. The reviewer must never
-  copy, edit or reuse the planner inventory to build its own.
+- **Independent inventory gate before reading the rows.** First walk the grid
+  crops alone and fill `reviewer-inventory.json` (same shape as the planner
+  file) with every object, count, support or zone; do not open the plan rows or
+  planner inventory until it is complete. Then run the diff tool: `python3
+  tools/compare_inventory.py --grid inventory/grid.json --planner
+  inventory/planner-inventory.json --reviewer inventory/reviewer-inventory.json
+  --report inventory-diff.md`. Any finding (cell coverage gap, missing or extra
+  object, count or support mismatch, missing tier or support, empty cell
+  without note) fails the round. When the two readers used different words for
+  one thing, write them in a names file after both inventories are complete and
+  pass it with `--aliases`; the report lists every alias and every short name
+  it matched, so read that list too. Record the report path and the finding
+  count in the review. A review that only checks the plan's existing rows
+  against the pictures does not count as a completeness check. The reviewer
+  must never copy, edit or reuse the planner inventory to build its own.
 - **Recount before reading the rows.** First walk the pictures alone and
   write an independent census: every item, what support or zone it occupies
   (posts, beams, walls, shelves, table tops, stage, steps, floor), and
@@ -553,6 +592,37 @@ projection tool, confirms zero diff findings, and records the diff report
 path and projection report with the review. No plan is signed on a round
 that skipped either tool.
 
+## The scene record
+
+A number typed in three places goes stale in two of them. Keep every number
+of the scene in one structured scene record, `scene-record.json`, and edit
+nothing else by hand. `tools/scene_record.py` checks it and generates the
+plan's tables, the placement registry that `audit_scene.py` reads, the
+builder's input and the camera files. The tool's own help text holds the
+format, with a complete example.
+
+```bash
+python3 tools/scene_record.py check scene-record.json \
+  --inventory inventory/planner-inventory.json --grid inventory/grid.json
+python3 tools/scene_record.py build scene-record.json --plan scene-plan.md
+python3 tools/scene_record.py build scene-record.json --plan scene-plan.md --check
+```
+
+- `check` names each fault by row and field: a missing or repeated id, a
+  reference or picture that does not exist, a number without a label, an
+  approximate word, part counts that do not add up to their total, a loop. With
+  the inventory it also lists every inventoried thing that no row covers.
+- `build` writes the copies. It fills the plan's marked blocks and leaves the
+  text around them alone. Never edit a generated copy.
+- `build --check` changes nothing and fails when a copy differs from the
+  record. Run it before every review round and before every delivery.
+- A question that waits for the author is listed apart from the faults.
+  `check --ready` fails while one is open. Work goes on meanwhile, and the
+  builder's input marks the rows that wait.
+- Text in the record holds no bare numbers. A description quotes a live value
+  as `{crate.top.z}`. Plan text outside the marked blocks is not checked, so
+  keep positions, sizes and clearances out of it.
+
 ## The plan template
 
 ```markdown
@@ -560,12 +630,16 @@ that skipped either tool.
 Concept set: <files>    Frame: origin, +x, +y, +z, metres
 Exactness: every row exact; no approximations; child row per piece; no
   change log or review log in this file
-Value labels: every value is measured, derived or author's decision, with
-  the crop, formula or ruling behind it
+Value labels: every value is measured, derived or author's decision; each
+  table lists the crop, formula or ruling behind its numbers
+Source: scene-record.json; scene_record.py generates every marked block
 
 1. Frame, cameras and dimensions
+<!-- scene-record:frame -->
+<!-- /scene-record:frame -->
 2. Structural skeleton and connections
-| id | member | section | material | span | ends/connections | angle | bears on | spans along |
+<!-- scene-record:structure -->
+<!-- /scene-record:structure -->
 3. Openings, fixed surfaces and reserved zones
    Placement census: support or zone | pictures/crops | objects seen (prop,
    side, height, count, mount or rest) | plan item ids | tier | places with
@@ -573,23 +647,41 @@ Value labels: every value is measured, derived or author's decision, with
    Coverage matrix: picture | cell | object/count/tier or empty + reason
    Inventory diff: planner-inventory.json vs reviewer-inventory.json,
      report inventory-diff.md, findings 0
-   Camera projection: project_landmarks.py report table, residuals <= tol
+   Camera projection: measure_picture.py camera and its lens error;
+     project_landmarks.py report table, residuals <= tol
    Item box check: view | plan id | concept box px | projected box px |
      residual px | depth order pass
-   Trace check: plan ids = registry ids = builder ids (N/N/N); cluster
-     child rows expanded; material classes match; draped paths built
+   Trace check: scene_record.py build --check passes; plan ids = registry
+     ids = builder ids (N/N/N); cluster child rows expanded; material classes
+     match; draped paths built
    Readiness checks: structured scene record trace, view inventory matrix,
      part and silhouette probes, light probes pass before review rounds
 4. Items
-| id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | value labels |
+<!-- scene-record:items -->
+<!-- /scene-record:items -->
 5. Clusters and dressing density
 6. Pose and contact schedule
-| id | end or part | point | how | target | depth, or free + reason |
+<!-- scene-record:contacts -->
+<!-- /scene-record:contacts -->
 7. Lighting and shadow plan (per state)
-| id | source | kind | place/aim | cone/power | colour | shadows | pools and evidence |
+<!-- scene-record:lights -->
+<!-- /scene-record:lights -->
 8. Materials, use and wear
+<!-- scene-record:materials -->
+<!-- /scene-record:materials -->
 9. Ambiguities, author questions and decisions
+<!-- scene-record:questions -->
+<!-- /scene-record:questions -->
 10. Provenance: plan id -> picture region -> registry id -> model
+<!-- scene-record:provenance -->
+<!-- /scene-record:provenance -->
+```
+
+`scene_record.py build` fills each pair of markers with its table. The items
+table, for example, has these columns:
+
+```text
+| id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | value labels |
 ```
 
 ## From plan to mock-up
@@ -603,10 +695,11 @@ plan and the pictures; it does not repeat the plan's work. The builder uses
 the same datum as the plan's contact schedule: a hung item's anchor point is
 its top contact, and every part of the body, including a dome or cap above
 the nominal body top, hangs inside the stated drop. One structured scene
-record feeds the plan tables, the placement registry and the builder input
-([pipeline](pipeline.md#run-the-readiness-checks-before-a-fidelity-round));
-a number changed in one place is regenerated into all three in the same
-revision. The trace check recomputes every size, contact, clearance and
-support from the built geometry and fails any difference past 1 mm or 0.5
-degrees; a stale figure beside a changed mesh is a finding against the
-builder.
+record generates the plan tables, the placement registry and the builder input
+([the scene record](#the-scene-record)). Change a number there, run
+`scene_record.py build`, and rebuild the mock-up from `builder.json` in the
+same revision. The trace check
+([pipeline](pipeline.md#run-the-readiness-checks-before-a-fidelity-round))
+then measures every size, contact, clearance and support on the built geometry
+and fails any difference past 1 mm or 0.5 degrees; a stale figure beside a
+changed mesh is a finding against the builder.

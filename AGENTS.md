@@ -357,22 +357,25 @@ show. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
 
 **39. Read pictures with the newest Astra model through Codex.** Astra reads
-the pictures for the plan and for the mock-up review; the plan review reads
-them on a different model, so that rule 36 holds. Check in order
-that `codex` is installed, `codex login status` shows a signed-in account
-and `codex debug models` lists an Astra model. Use the newest Astra model
-listed; do not hard-code a version or rely on the default model. If Codex
-is missing, signed out, lists no Astra model or a run fails, stop, tell the
-author which check failed and ask how to proceed. Never switch to another
-model silently.
+the pictures for the plan. In the mock-up review it checks each render
+against the concept picture first, without seeing the plan, and then against
+the scene plan. The plan review reads the pictures on a different model, and
+a different model reviews a mock-up that Astra built, so that rule 36 holds.
+Run Astra through `tools/read_pictures.py`. It checks that `codex` is
+installed and signed in and lists an Astra model, and takes the newest one;
+do not hard-code a version or rely on the default model. If a check or a run
+fails, stop, tell the author which one failed and ask how to proceed. Never
+switch to another model silently.
 
 **40. Pass the readiness checks before a fidelity round.** One structured
-scene record generates the plan tables, registry and builder input; the
-trace check recomputes every size, contact, clearance and support and fails
-any difference past 1 mm or 0.5 degrees. Before a fidelity round, the view
-inventory matrix, part and silhouette probes and light probes must pass; a
-failed check returns the build to the builders without using a review
-round. Every review round starts from close-up crops read item by item
+scene record generates the plan tables, registry and builder input through
+`tools/scene_record.py`, and nobody edits those copies by hand;
+`build --check` must pass, and the trace check measures every size, contact,
+clearance and support on the built meshes and fails any difference past 1 mm
+or 0.5 degrees. Before a fidelity round, the view inventory matrix, part and
+silhouette probes and light probes must pass; `tools/compare_scene.py`
+measures place, size and distance against the concept picture. A failed check
+returns the build to the builders without using a review round. Every review round starts from close-up crops read item by item
 before the reviewer opens the plan, registry or build, and counts only when
 the work changed or the crops or angle are new. A finding names its
 measurement, tolerance and pass test; a partly fixed finding stays open

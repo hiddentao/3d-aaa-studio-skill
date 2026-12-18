@@ -8,7 +8,8 @@ const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-object
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "scene-plan",
   "pipeline", "craft", "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
-  "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py"];
+  "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py",
+  "read_pictures.py", "scene_record.py", "measure_picture.py", "compare_scene.py", "check_edit.py"];
 
 // The skill was cut from one machine's working setup. These are the values
 // that must not travel with it: a home folder, the tools that ran it, and the
@@ -107,18 +108,25 @@ for (const needed of [
   "team of independent sub-agents", "master concept picture",
   "measured", "derived", "author's decision", "value labels",
   "structured scene record", "Readiness checks", "--aliases",
-  "how each contact holds"]) {
+  "how each contact holds", "tools/read_pictures.py inventory", "tools/measure_picture.py",
+  "tools/scene_record.py", "build --check", "scene-record:items"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
 const pipelineRef = readFileSync(`${SKILL_DIR}/references/pipeline.md`, "utf8");
 for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace.", "The picture.", "The record.", "Exact specification", "no change log",
-  "different AI model", "newest Astra model", "codex debug models",
+  "different AI model", "newest Astra model", "tools/read_pictures.py --check",
+  "tools/read_pictures.py compare", "against the scene plan", "tools/compare_scene.py",
   "Every round starts from close-up crops", "measurement and pass test",
   "Batch fixes into one rebuild per round", "Run the readiness checks",
   "structured scene record", "View inventory matrix",
   "Part and silhouette probes", "Light probes", "require_connections"]) {
   check(pipelineRef.includes(needed), `references/pipeline.md is missing the mock-up review item "${needed}"`);
+}
+
+const conceptRef = readFileSync(`${SKILL_DIR}/references/concept.md`, "utf8");
+for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overrides the master"]) {
+  check(conceptRef.includes(needed), `references/concept.md is missing the bare frame item "${needed}"`);
 }
 
 // --- cross-file links resolve ----------------------------------------------

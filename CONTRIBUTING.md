@@ -64,11 +64,13 @@ CI runs it on every pull request, and byte-compiles the Python scripts.
 
 ```bash
 ./tools/selftest.sh                 # BLENDER=/path/to/blender if it is not on the path
-./tools/selftest.sh --no-blender    # only the three plain Python scripts, as CI runs them
+./tools/selftest.sh --no-blender    # only the scripts that need no Blender, as CI runs them
 ```
 
-It first runs the self-tests of the two inventory scripts and the camera script,
-which need Python 3 with Pillow. Then it builds an awkward model (four textured
+It first runs the self-tests of the five plain Python scripts, which need Python
+3 with Pillow, and of the two picture scripts, which need `uv`. No self-test
+runs an AI model: `read_pictures.py` is tested with a stand-in for `codex`, and
+`measure_picture.py` with drawn rooms whose camera is known. Then it builds an awkward model (four textured
 parts under a parent that is moved, turned and scaled), runs `finish_model.py`
 and `preview_model.py` on it, and fails unless every finished file holds one
 object with no rotation or scale, stands 2 m tall on the ground, is centred,
@@ -77,11 +79,11 @@ before it. Then it renders reference views of the finished model, prepares them
 with `prepare_views.py`, compares the model with them with `compare_views.py`,
 checks that swapped left and right views score low, and bakes the model onto a
 tenth of its triangles with `bake_maps.py`. Last, it runs the self-tests of
-`audit_scene.py` and `measure_frame.py`. The second measures the golden pictures
-in `tools/golden/` against their stored values and proves that each refusal
+`measure_frame.py`, `audit_scene.py` and `compare_scene.py`. The first measures
+the golden pictures in `tools/golden/` against their stored values and proves that each refusal
 fires. The golden set defines the metric contract: a change to a formula is a
 new version of the script, with a new golden set made by `--make-golden`. It
-takes 20 to 70 seconds and spends no Tripo3D credits.
+takes 30 to 90 seconds and spends no Tripo3D credits.
 
 The Blender scripts run on Blender's own Python, with its bundled `numpy` and
 nothing else, so a user needs no other package for them.

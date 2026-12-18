@@ -37,8 +37,8 @@ scene.json:
   ]
 }
 
-A model under eight triangles, or thinner than 1% of its longest side, is a
-card unless it names its reason. "node" takes one named object, with its
+A model under eight triangles, or a sheet thinner than 1% of its length and 2%
+of its width, is a card unless it names its reason. "node" takes one named object, with its
 children, out of a file that holds several, so a whole exported scene is
 audited part by part. Two models whose boxes share more than 0.1% of the
 smaller volume, and whose meshes cross or sit one inside the other, fail unless
@@ -55,7 +55,7 @@ under "derived"; a model that no support claims fails. "allow_air" names an
 item exempted from the support check when it gives no declaration of its own,
 the older way a scene declared a suspended fixture or a shelf prop. "at" is
 the model's placement in world metres; without it the model is audited at the
-origin. With "require_concept": true, each model must also name its "concept"
+origin. A "file" path counts from the current folder or from the scene file. With "require_concept": true, each model must also name its "concept"
 source (the picture and the region that show the item in place) or appear in
 "invented" with the author's recorded reason. --dir checks the models only for
 cards, since it places every one at the origin. Prints the findings as JSON
@@ -102,6 +102,10 @@ from mathutils.bvhtree import BVHTree
 CONTACT_TOLERANCE = 0.03
 # A hard item sunk into a surface by more than this is a fault.
 SINK_TOLERANCE = 0.01
+# A sheet thinner than this share of its length has no volume of its own.
+CARD_SHARE = 0.01
+# A triangle side this long needs more precision than the search tree has.
+LONG_SIDE = 1.0
 # Two boxes may share this share of the smaller volume before the audit calls
 # it an overlap; beyond it, the pair needs a declared reason.
 OVERLAP_SHARE = 0.001
@@ -143,6 +147,9 @@ class Mesh:
         self.middle = Vector((self.points.min(axis=0) + self.points.max(axis=0)) / 2)
         # A step past a surface that single-precision coordinates still resolve.
         self.step = max(1e-6, float(np.abs(self.points).max()) * 2e-6)
+        corners = self.points[self.triangles]
+        sides = np.linalg.norm(np.roll(corners, -1, axis=1) - corners, axis=2)
+        self.long = corners[sides.max(axis=1) > LONG_SIDE]
         self._tree = None
 
     @property
@@ -152,7 +159,22 @@ class Mesh:
         return self._tree
 
     def nearest(self, point):
-        return self.tree.find_nearest(point)[0]
+        """The closest surface point.
+
+        The search tree works in single precision, which is millimetres out on
+        a triangle many metres long, so the long ones nearby are measured again.
+        """
+        spot, _, _, distance = self.tree.find_nearest(point)
+        if not len(self.long):
+            return spot
+        point = np.asarray(point, dtype=float)
+        reach = distance + 0.01 * LONG_SIDE
+        outside = np.maximum(self.long.min(axis=1) - point, point - self.long.max(axis=1))
+        near = self.long[(outside <= reach).all(axis=1)]
+        if not len(near):
+            return spot
+        exact = closest_on(near, point)
+        return Vector(exact) if np.linalg.norm(exact - point) < distance else spot
 
     def crossings(self, origin, direction):
         """Every surface a ray meets, as distance and whether the ray leaves."""
@@ -206,6 +228,27 @@ class Mesh:
                            (reach <= reach.min() + slack, reach >= reach.max() - slack)]
 
 
+def closest_on(corners, point):
+    """The point on any of these triangles that lies closest to a point."""
+    side = np.roll(corners, -1, axis=1) - corners
+    away = point - corners
+    length = np.maximum((side ** 2).sum(axis=2), 1e-30)
+    along = np.clip((away * side).sum(axis=2) / length, 0, 1)
+    on_sides = (corners + along[..., None] * side).reshape(-1, 3)
+    normal = np.cross(side[:, 0], side[:, 1])
+    size = (normal ** 2).sum(axis=1)
+    over = (size > 0) & ((np.cross(side, away) * normal[:, None]).sum(axis=2) >= 0).all(axis=1)
+    height = (away[over, 0] * normal[over]).sum(axis=1) / size[over]
+    spots = np.concatenate([on_sides, point - height[:, None] * normal[over]])
+    return spots[((spots - point) ** 2).sum(axis=1).argmin()]
+
+
+def is_card(extent):
+    """True when a box this size is a sheet: thin for its length and its width."""
+    thin, wide, long = sorted(extent)
+    return long > 0 and thin < CARD_SHARE * long and thin < 2 * CARD_SHARE * wide
+
+
 def read_objects(path):
     """Every mesh in a file, with the names it can be picked by."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -239,6 +282,22 @@ def place(objects, node, at):
             triangles.append(faces + count)
             count += len(own)
     return Mesh(np.concatenate(points), np.concatenate(triangles)) if points else None
+
+
+def load_models(models, home=''):
+    """Each listed model with its name and its placed mesh, or None for no mesh.
+
+    A path is read from the current folder, then from the scene file's folder.
+    """
+    files = {}
+    for model in models:
+        path = model['file']
+        if not os.path.exists(path):
+            path = os.path.join(home, path)
+        if path not in files:
+            files[path] = read_objects(path)
+        yield (model, model.get('name', os.path.basename(path)),
+               place(files[path], model.get('node'), model.get('at', [0.0, 0.0, 0.0])))
 
 
 def volume(lo, hi):
@@ -337,9 +396,10 @@ def deepest_overlap(left, right):
     for outer, inner in ((left, right), (right, left)):
         for point in inner.samples(lo, hi):
             point = Vector(point)
-            depth = (outer.nearest(point) - point).length
-            if depth > deepest and outer.holds(point):
-                deepest = depth
+            # The quick distance is never below the exact one, so a point it
+            # puts no deeper than the last needs no more work.
+            if outer.tree.find_nearest(point)[3] > deepest and outer.holds(point):
+                deepest = max(deepest, (outer.nearest(point) - point).length)
     return deepest
 
 
@@ -744,6 +804,17 @@ def selftest_connections(model):
         assert not block.holds(Vector((far + 1.2, far + 0.4, 0.5))), f'false solid at {far} m'
     assert time.perf_counter() - start < 1, 'a ray stalls on a surface far from the origin'
 
+    # Long parts that only touch do not overlap, and a long beam is not a card.
+    for length in (6, 28, 200):
+        wall = box_mesh([5.46, -length / 2, 0], [5.85, length / 2, 2.46])
+        plate = box_mesh([5.41, -length / 2, 2.46], [5.61, length / 2, 2.72])
+        overlap = deepest_overlap(wall, plate)
+        assert overlap < 1e-4, f'{length} m parts that touch overlap by {overlap}'
+        assert abs((wall.nearest((5.5, 1.5, 2.5)) - Vector((5.5, 1.5, 2.46))).length) < 1e-5
+    assert not is_card([0.2, 28, 0.26]) and not is_card([0.02, 12, 0.4]), 'a beam is a card'
+    assert not is_card([0.015, 1, 1]), 'a board is a card'
+    assert is_card([0.005, 1, 0.7]) and is_card([0, 1, 1]), 'a sheet is not a card'
+
     # The overlap is the depth inside the slope, not the distance to points
     # that only share its box.
     lo, hi = slope['mesh'].lo, slope['mesh'].hi
@@ -878,14 +949,9 @@ def main():
 
     findings = []
     entries = []
-    files = {}
-    for model in models:
-        path = model['file']
-        name = model.get('name', os.path.basename(path))
+    home = os.path.dirname(args.scene or '')
+    for model, name, mesh in load_models(models, home):
         reason = model.get('allowed_card') or allow_cards.get(name)
-        if path not in files:
-            files[path] = read_objects(path)
-        mesh = place(files[path], model.get('node'), model.get('at', [0.0, 0.0, 0.0]))
         if mesh is None:
             node = model.get('node')
             findings.append({'model': name, 'fault': f'no mesh in node "{node}"' if node else 'no mesh'})
@@ -896,11 +962,10 @@ def main():
             findings.append({'model': name, 'fault': f'{triangles} triangles is a card',
                              'reason': reason})
         extent = [hi[i] - lo[i] for i in range(3)]
-        longest = max(extent)
-        thinnest = min(extent)
-        if not allowed and longest > 0 and thinnest / longest < 0.01:
+        if not allowed and is_card(extent):
             findings.append({'model': name,
-                             'fault': f'a flat card {round(thinnest * 1000)} mm thick for {round(longest * 1000)} mm',
+                             'fault': f'a flat card {round(min(extent) * 1000)} mm thick for '
+                                      f'{round(max(extent) * 1000)} mm',
                              'reason': reason})
         support = model.get('support')
         if support is not None and not isinstance(support, str):

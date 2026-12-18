@@ -7,14 +7,16 @@ proportion claim is computed, never hand-entered.
 
 camera.json:
 {"width":1280,"height":720,"sensor_width":36,
- "camera":{"pos":[0,13.45,1.65],"target":[0,-9,2.5],"lens":28},
+ "camera":{"pos":[0,13.45,1.65],"target":[0,-9,2.5],"lens":28,"roll":0},
  "x_scale":0.78,
  "tolerance_px":25,
  "landmarks":[
    {"name":"left post top","xyz":[4.8,2.8,5.2],"concept_px":[255,150]},
    {"name":"stage curtain left","xyz":[3.56,-13.68,1.9],"concept_px":[510,null]}]}
 
-x is multiplied by x_scale before projection. Each landmark needs at least
+z is up. "roll" turns the camera clockwise, in degrees, as seen from behind it;
+leave it out for a level camera. measure_picture.py writes this file with the
+camera it solved; add the landmarks. x is multiplied by x_scale before projection. Each landmark needs at least
 one concept pixel coordinate (x or y); null skips that axis. Prints measured
 and expected pixels and residuals, exits 1 when any residual exceeds
 tolerance_px. Write the report into the plan's projection table.
@@ -42,17 +44,25 @@ def norm(a):
     return [x / length for x in a]
 
 
+def view(camera):
+    """The directions the camera calls right, up and forward, in the world."""
+    fwd = norm(sub([float(v) for v in camera['target']], [float(v) for v in camera['pos']]))
+    level = norm(cross(fwd, [0.0, 0.0, 1.0]))
+    over = cross(level, fwd)
+    roll = math.radians(float(camera.get('roll', 0.0)))
+    c, s = math.cos(roll), math.sin(roll)
+    return ([c * level[i] - s * over[i] for i in range(3)],
+            [c * over[i] + s * level[i] for i in range(3)], fwd)
+
+
 def project(spec):
     w, h = spec['width'], spec['height']
     sw = spec.get('sensor_width', 36.0)
     cam = spec['camera']
     pos = [float(v) for v in cam['pos']]
-    target = [float(v) for v in cam['target']]
     lens = float(cam['lens'])
     sx = float(spec.get('x_scale', 1.0))
-    fwd = norm(sub(target, pos))
-    right = norm(cross(fwd, [0.0, 0.0, 1.0]))
-    up = cross(right, fwd)
+    right, up, fwd = view(cam)
     f = w * lens / sw
     rows = []
     tol = float(spec.get('tolerance_px', 25.0))
@@ -101,7 +111,17 @@ def selftest():
     assert abs(row['px'] - 300.0) < 0.2, row
     spec['landmarks'][1]['concept_px'][0] += 100
     assert not project(spec)['passed']
-    print('project_landmarks selftest OK: centre and side post project to expected pixels; offset fails')
+    # A clockwise quarter turn of the camera sends its right side to the bottom,
+    # so a post on the right of the picture moves to the top and a bird above
+    # the middle moves to the left.
+    spec['camera']['roll'] = 90
+    right_post = {'name': 'right post', 'xyz': [-2, 0, 0], 'concept_px': [500, None]}
+    bird = {'name': 'bird', 'xyz': [0, 0, 2], 'concept_px': [300, None]}
+    post, above = project({**spec, 'landmarks': [right_post, bird]})['landmarks']
+    assert abs(post['px'] - 500) < 0.2 and abs(post['py'] - 50) < 0.2, post
+    assert abs(above['px'] - 300) < 0.2 and abs(above['py'] - 250) < 0.2, above
+    print('project_landmarks selftest OK: posts project to expected pixels, level and rolled; '
+          'offset fails')
 
 
 def main():

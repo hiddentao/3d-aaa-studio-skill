@@ -128,6 +128,40 @@ between them.
   physically inconsistent; the mock-up and the camera fit remain the geometry
   check.
 
+### Draw the bare frame
+
+Props hide the structure that holds a place up: the foot of a post, the end
+of a beam, the line where a wall meets the floor. When the master picture
+hides such parts, edit it once to take out every loose item, so the planner
+can see the whole frame.
+
+- **Edit the master. Do not draw the place again.** Give an image-editing
+  model the master and ask for the same camera, crop and light, with every
+  loose item removed, named from the inventory. Tell it to keep every post,
+  beam, brace, board, wall, opening and fixed fitting where it is, and to show
+  plain floor and wall behind what it removes.
+- **Check that the visible structure stayed in place.** An image model also
+  redraws what it was told to keep:
+
+  `uv run --script tools/check_edit.py pictures/main.png bare-frame.png
+  --inventory inventory/planner-inventory.json --out bare-frame-check.png`
+
+  It looks for each piece of visible structure in the edit and fails the ones
+  that moved or changed. When one fails, edit the master again. Never plan
+  from a picture that failed.
+- **The bare frame never overrides the master.** What it shows behind a
+  removed item is a guess. Use it to see how hidden members may run, then
+  confirm each one from another view, from the load path or with the author. A
+  value that only the bare frame shows goes to the author as a question, with
+  the bare frame as the proposal.
+- **Keep it out of the measurements.** Do not inventory it, measure it or
+  compare a render with it. Store it with the set, marked as an edit, with its
+  prompt and model.
+
+The same check serves an edit that should change only the light, such as an
+evening version of a day picture. Run it without `--inventory`, and every part
+of the picture must stay in place.
+
 ### Say where a detail sits in the picture
 
 Image models confuse an object's own left and right. In a test on

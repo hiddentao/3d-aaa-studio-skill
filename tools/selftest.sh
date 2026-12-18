@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
-# Runs the self-tests of the three plain Python scripts, then the skill's seven
-# Blender scripts on a deliberately awkward model, and checks what they produce.
-# Needs Python 3 with Pillow; set PYTHON to use another interpreter. The second
-# part needs Blender 5.x; set BLENDER to its binary if the `blender` command is
-# not on the path, or pass --no-blender to stop before it. Spends no Tripo3D
-# credits.
+# Runs the self-tests of the plain Python scripts and of the two picture scripts,
+# then the skill's Blender scripts on a deliberately awkward model, and checks
+# what they produce. Needs Python 3 with Pillow; set PYTHON to use another
+# interpreter. The picture scripts need uv, which fetches their packages. The
+# last part needs Blender 5.x; set BLENDER to its binary if the `blender` command
+# is not on the path, or pass --no-blender to stop before it. Runs no AI model
+# and spends no Tripo3D credits.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 tools="$here/../3d-objects-textures-aaa/tools"
 
-for script in inventory_grid compare_inventory project_landmarks; do
+for script in inventory_grid compare_inventory project_landmarks read_pictures scene_record; do
   "${PYTHON:-python3}" "$tools/$script.py" --selftest
+done
+# The self-tests of the picture scripts run no model, so they leave out the
+# large packages that a real run of measure_picture.py fetches.
+for script in measure_picture check_edit; do
+  uv run --quiet --no-project --python 3.12 --with numpy,opencv-python-headless,pillow,scipy \
+    python "$tools/$script.py" --selftest | grep '^SELFTEST'
 done
 [ "${1:-}" != --no-blender ] || exit 0
 
@@ -64,4 +71,7 @@ run "$tools/measure_frame.py" -- --selftest | grep '^SELFTEST measure_frame'
 # The placed-mesh audit's own rules: overlaps, support declarations, the
 # derived support a scene file omits, and connections.
 run "$tools/audit_scene.py" -- --selftest | grep '^SELFTEST audit_scene'
-echo "OK: the inventory, camera, finishing, preview, view, comparison, bake, audit and measuring scripts pass"
+# The scene comparison finds each change made to a small room, and nothing in an
+# unchanged one.
+run "$tools/compare_scene.py" -- --selftest | grep '^SELFTEST compare_scene'
+echo "OK: every script of the skill passes"

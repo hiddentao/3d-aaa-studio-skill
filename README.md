@@ -164,11 +164,13 @@ both jobs. Open a reference only when needed.
 | [craft](3d-objects-textures-aaa/references/craft.md) | need the studio practice under a scene stage |
 | [errors](3d-objects-textures-aaa/references/errors.md) | read a failed command's exit code or a script error |
 
-`3d-objects-textures-aaa/tools/` holds seven Blender scripts:
+`3d-objects-textures-aaa/tools/` holds eight Blender scripts:
 `finish_model.py`, `preview_model.py`, `prepare_views.py`, `compare_views.py`,
-`bake_maps.py`, `measure_frame.py` and `audit_scene.py`. Three more run on
-plain Python: `inventory_grid.py`, `compare_inventory.py` and
-`project_landmarks.py`.
+`bake_maps.py`, `measure_frame.py`, `audit_scene.py` and `compare_scene.py`.
+Five run on plain Python: `inventory_grid.py`, `compare_inventory.py`,
+`project_landmarks.py`, `scene_record.py` and `read_pictures.py`, which also
+needs the Codex CLI. Two run through `uv`, which fetches their packages:
+`measure_picture.py` and `check_edit.py`.
 
 ## Contributing
 
@@ -182,7 +184,8 @@ node tools/validate.mjs
 
 The self-test builds an awkward model, checks every output, prepares and
 compares views, bakes it onto a lighter mesh, and checks the measuring script
-against its golden set. It takes 20 to 70 seconds and spends no credits.
+against its golden set. It also runs the self-test of every other script. It
+takes 30 to 90 seconds, runs no AI model and spends no credits.
 
 ## License
 

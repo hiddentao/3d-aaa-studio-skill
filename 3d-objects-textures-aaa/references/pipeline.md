@@ -70,28 +70,27 @@ is never signed on one pass.
   only one model is available, tell the author before the round starts.
 - **Read pictures with the newest Astra model through Codex.** Astra reads
   the pictures for the plan (the planner's inventory and the structure
-  reading) and for the mock-up review. The plan review reads the same crops
-  on a different model, because a reviewer on the planner's model repeats
-  its blind spots. When Astra built the mock-up, a different model reviews
-  it. Before the run, check in order that `codex` is installed,
-  `codex login status` shows a signed-in account, and `codex debug models`
-  lists an Astra model. Use the newest Astra model listed; do not
-  hard-code a version or rely on the default model. If Codex is missing,
-  signed out, lists no Astra model or a run fails, stop, tell the author
-  which check failed and ask how to proceed. Never switch to another model
-  silently. Send one crop per run from an empty folder, with full paths to
-  the files, so the model reads the picture and cannot copy the plan:
+  reading) and for the mock-up review, where it checks each render against
+  the concept first and then against the plan. The plan review reads the same
+  crops on a different model, because a reviewer on the planner's model
+  repeats its blind spots. When Astra built the mock-up, a different model
+  reviews it. Run Astra through `tools/read_pictures.py`. It checks in order
+  that `codex` is installed, that it is signed in and that it lists an Astra
+  model that reads pictures, then takes the newest one listed:
 
-  ```bash
-  codex exec -m <newest Astra model> -c model_reasoning_effort=high \
-    --sandbox read-only --skip-git-repo-check --ephemeral -C empty-folder \
-    -i crop.png --output-schema inventory.schema.json -o crop.json - < ask.txt
-  ```
+  `python3 tools/read_pictures.py --check`
 
-  Ask for every object and every structural member with its count, support,
-  visible parts and box, and for a separate list of what it cannot
-  identify. Give crops that overlap: an item cut by the edge of a crop comes
-  back as a fragment.
+  When a check or a run fails, the tool stops and names the cause. Tell the
+  author which check failed and ask how to proceed. Never switch to another
+  model silently: pass `--model` only with a model the author chose. Every
+  output names the model that read the pictures.
+
+  Each crop is a separate run from an empty folder, so the model sees the
+  picture and cannot copy the plan. Expect half a minute to six minutes a crop;
+  `--jobs` sets how many run together. Finished answers are kept, so the
+  same command after a failure reads only what is missing. Give crops that
+  overlap: an item cut by the edge of a crop comes back as a fragment. A
+  model can be wrong, so open the crop before you act on what it says.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,
@@ -584,21 +583,37 @@ light review.
 A build enters a fidelity round only after these checks pass. Each
 reviewer receives the frozen build and the check tables.
 
-1. **Structured scene record and trace check.** A structured scene record
-   is the source for the plan tables, the placement registry and the
-   builder input; generate them from it instead of typing numbers in
-   three places. Recompute every size, contact, clearance and support from
-   the built geometry; any difference past the tolerance (at most 1 mm and
-   0.5 degrees) fails the build. A builder runs this before delivering.
+1. **Structured scene record and trace check.** The structured scene record is
+   the source for the plan tables, the placement registry and the builder
+   input ([format](scene-plan.md#the-scene-record)). Three commands close the
+   trace. `scene_record.py check --ready` finds no fault and no open author
+   question. `scene_record.py build --check` finds no copy that differs from
+   the record. `audit_scene.py registry.json` measures every contact and
+   support on the built meshes. Compare each built size and turn with
+   `builder.json` as well; any difference past the tolerance (at most 1 mm
+   and 0.5 degrees) fails the build. A builder runs this before delivering.
 2. **View inventory matrix.** For each accepted picture, list every visible
    object with its plan id or a recorded reason for absence. An object
    seen in one picture only still has its row. An unlisted pictured object
-   fails the check.
+   fails the check. `scene_record.py check` with the inventory and its grid
+   lists every inventoried thing that no row covers.
 3. **Part and silhouette probes.** Count the parts the plan names (bars,
    folds, slats, links, panels, caps, trim) in the built mesh and compare
-   with the plan and the picture. Compare each item's projected outline
-   box and orientation with the picture. A missing or reduced part fails
-   the check.
+   with the plan and the picture. Compare each item's outline, place and
+   distance with the picture through the measured camera, and each item's
+   orientation by eye:
+
+   `blender -b --factory-startup --python tools/compare_scene.py --
+   registry.json --measured measure/ --picture pictures/main.png
+   --out compare/`
+
+   It finds each part that does not show, each outline that is out of place,
+   with the move and the size change that correct it, each measured item that
+   no model names, and each area that is nearer or further than in the
+   picture. Open `overlay.png` and look at the outline a finding names before
+   you change the build: the outlines and distances are estimates from one
+   picture, so some findings are false. A missing or reduced part fails the
+   check.
 4. **Light probes.** For each judged camera and lighting state, define
    fixed regions once: the whole frame, the large surfaces and each light
    pool. Measure mean and median luminance, the count of pixels above the
@@ -630,16 +645,39 @@ Each round checks the drift three ways:
   handler builds the plan's size, material class and path detail; generic
   filler appears only on the tier the plan names background or card, at the
   plan's count and place. Any plan-to-registry or registry-to-builder gap is
-  a blocker. The plan tables, registry and builder input are generated from
-  one structured record, and the readiness trace check is rerun after every
-  change.
-- **The picture.** The reviewer renders every judged view, crops each grid
-  cell from the render and the matching concept, overlays the projected plan
-  boxes and ids, and lists each missing item, displaced or hidden cluster,
-  wrong size, wrong colour class, missing heap/drape/pile, and any missing
-  structural member or joint fitting, plate, strap, fastener or fastener
-  pattern. Whole-frame glances do not
-  count as a round.
+  a blocker. `scene_record.py` generates the plan tables, registry and builder
+  input from the structured scene record, and `build --check` is rerun after
+  every change. The files prove that a row was built; only the picture proves
+  that it was built right, so each row is also checked in the render below.
+- **The picture.** The reviewer renders every judged view from the concept's
+  camera. Astra then checks each render against the concept picture and
+  against the scene plan, with a new output file for each round:
+
+  `python3 tools/read_pictures.py compare --grid inventory/grid.json
+  --concept pictures/main.png --render renders/main.png
+  --rows builder.json --out reviews/round-1-main.json`
+
+  For every cell it asks two questions in separate runs. The first shows the
+  concept and the render and asks for every difference; it never shows the
+  plan, so a mistake in the plan cannot hide a mistake in the render. The
+  second adds the plan rows and asks which rows the render does not meet and
+  which pictured things have no row. Give it all rows, with the walls, floor
+  and structure: a thing left out of the file comes back as missing from the
+  plan. A row that records its box in the picture goes only to the cells it
+  touches, which keeps the runs short. When Astra built the mock-up or cannot
+  run, the [model rule](#adversarial-review-across-rounds-and-sub-agents)
+  says who reads instead. Then overlay the projected plan boxes and ids, and
+  check every structural joint for its fitting, plate, strap, fastener and
+  fastener pattern. Whole-frame glances do not count as a round.
+- **The findings.** Open the two crops of every finding before it goes to
+  the builder, and mark it true or false with the reason. Join the copies
+  that overlapping cells and the two questions give. Sort the true ones by
+  cause: the render does not meet the plan, so fix the mock-up; or the plan
+  does not match the concept, so fix the plan first. When many things in one
+  view moved the same way, check the camera and the room before you move any
+  item. A run with no findings is not a pass on its own: confirm that it read
+  every cell and that `rows_in_no_crop` is empty or explained, because a row
+  that no view shows has not been checked.
 - **The record.** Each round writes its findings with picture, region,
   plan id and fix into a separate review file kept beside the plan (never
   inside the plan, which carries no change log); the builder fixes the plan
@@ -2554,20 +2592,20 @@ the step cannot be forgotten.
 
 Before a reviewer judges a frame, `tools/audit_scene.py` reads the placed
 models as geometry and reports each card standing in for a solid object (under
-eight triangles, or thinner than 1% of its longest side), each pair of props
-whose meshes cross where their boxes share more than 0.1% of the smaller, and
-every item that nothing holds. Each model names its support: `floor`, `wall`,
-`suspended`, or the model it rests on. The audit checks that declaration
-against the boxes and fails a `floor` item above or below the floor, a stacked
-item whose named support does not meet it, and a `wall` or `suspended` item
-that rests on the floor or on another item. A model with no declaration gets
-one derived from the geometry, and the report says so; the author still
-confirms it in the scene notes. The audit judges every box at its placed
-position, so each model gives its `at` in world metres: a model audited at the
-origin can never show a floating or overlapping placement, the fault the owner
-sees in a frame. Paper, wear decals and distant backdrops are named with their
-reason, and a built-to-touch pair is declared in `touch` with its reason. A
-surviving stand-in, a floating prop or an undeclared overlap fails here,
+eight triangles, or a sheet thinner than 1% of its length and 2% of its width),
+each pair of props whose meshes cross where their boxes share more than 0.1% of
+the smaller, and every item that nothing holds. Each model names its support:
+`floor`, `wall`, `suspended`, or the model it rests on. The audit checks that
+declaration against the boxes and fails a `floor` item above or below the
+floor, a stacked item whose named support does not meet it, and a `wall` or
+`suspended` item that rests on the floor or on another item. A model with no
+declaration gets one derived from the geometry, and the report says so; the
+author still confirms it in the scene notes. The audit judges every box at its
+placed position, so each model gives its `at` in world metres: a model audited
+at the origin can never show a floating or overlapping placement, the fault the
+owner sees in a frame. Paper, wear decals and distant backdrops are named with
+their reason, and a built-to-touch pair is declared in `touch` with its reason.
+A surviving stand-in, a floating prop or an undeclared overlap fails here,
 before anyone spends time judging a frame that cannot be finished.
 
 With `"require_connections": true` in the scene file, the audit checks how
