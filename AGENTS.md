@@ -366,12 +366,14 @@ the author signs each remaining finding in writing with its numbers. The lead
 cannot close a finding or call it a residual or a trade-off, a partly fixed
 row is open, and every stop or handover copies each reviewer's open totals
 and answers every row. Anything the target pictures show that is missing from
-the plan, registry or build is an open finding, never a residual. A pictured pose, lean,
-grouping, count or outline is part of the item: replacing it with a simpler
-upright, straight or tidy form is an open finding, never a residual or a
-trade-off, until fixed or ruled out by the author in writing. Every audit wave
-reopens the target pictures and lists each item's pictured shape before
-comparing with the plan, registry and build.
+the plan, registry or build is an open finding, never a residual. Every small detail of every item belongs in
+the plan. A pictured pose, lean, support, grouping, count, outline or detail
+is part of the item: replacing it with a simpler upright, straight or tidy
+form is an open finding, never a residual or a trade-off, until fixed or
+ruled out by the author in writing. Read each item at close crop before
+writing or accepting its row, and reopen the target pictures in every audit
+wave, listing each item's pictured details and shape before comparing with
+the plan, registry and build.
 
 ## Editing this skill itself
 
