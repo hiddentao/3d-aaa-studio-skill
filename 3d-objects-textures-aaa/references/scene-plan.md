@@ -168,7 +168,8 @@ beam running along the hall, or a line of posts hidden behind props.
   and edge-of-frame props out. Run `tools/inventory_grid.py` on the accepted
   pictures to tile each one into overlapping cells and print a checklist:
   `python3 tools/inventory_grid.py --images pictures/*.png --out
-  inventory/ --cols 4 --rows 3 --overlap 0.15`. Read every crop and fill
+  inventory/ --cols 4 --rows 3 --overlap 0.15`. It enlarges each crop, so a
+  small item fills enough pixels to read. Read every crop and fill
   `planner-inventory.json` with every visible object, its count, support or
   zone and tier, or mark the cell empty with a short reason. Do not write
   "dressing", "clutter" or "stuff" as an object: name each thing and count
@@ -180,6 +181,7 @@ beam running along the hall, or a line of posts hidden behind props.
   with every picture and cell. Both inventories use the same shape:
   `{"cells":[{"picture":"a.png","cell":"r1c1","objects":[{"name":"crate",
   "count":2,"support":"floor","tier":"standard"}],"empty":false}]}`.
+  Give a thing on two supports two entries with the same name.
   The planner inventory is the source of the placement census and item
   rows; the reviewer inventory is written independently from the same grid
   crops before the reviewer reads any plan row.
@@ -336,7 +338,11 @@ with the crop, formula or ruling behind each value.
    runs along the supporting wall or member where the picture shows it so,
    and both upper ends meet the wall. Derive the angle from the base and
    contact positions, and check that nothing crosses another surface by
-   more than the declared tolerance.
+   more than the declared tolerance. State how each contact holds (rests on,
+   hangs from, leans against, fixed to, inserted into with its depth), and
+   give the reason for any end that touches nothing: the
+   [placed-mesh audit](pipeline.md#audit-the-placed-meshes-before-approval)
+   measures these pairs on the built scene.
 7. **Lighting and shadow plan.** List every source per lighting state: sun
    through a named opening, sky fill, practical spots, points, area lights
    and emissive surfaces. For each give its kind, position or direction,
@@ -431,8 +437,12 @@ last round or the crops or angle are new.
   tool: `python3 tools/compare_inventory.py --grid inventory/grid.json
   --planner planner-inventory.json --reviewer reviewer-inventory.json
   --report inventory-diff.md`. Any finding (cell coverage gap, missing or
-  extra object, count mismatch, missing tier, empty cell without note)
-  fails the round; record the report path and the finding count in the
+  extra object, count or support mismatch, missing tier or support, empty
+  cell without note) fails the round. When the two readers used different
+  words for one thing, write them in a names file after both inventories are
+  complete and pass it with `--aliases`; the report lists every alias and
+  every short name it matched, so read that list too. Record the report
+  path and the finding count in the
   review. A review that only checks the plan's existing rows against the
   pictures does not count as a completeness check. The reviewer must never
   copy, edit or reuse the planner inventory to build its own.
@@ -574,6 +584,7 @@ Value labels: every value is measured, derived or author's decision, with
 | id | item | count | tier | source | position | yaw/pitch/roll | support/mount | contacts (part -> part) | parts | materials | display detail | size | value labels |
 5. Clusters and dressing density
 6. Pose and contact schedule
+| id | end or part | point | how | target | depth, or free + reason |
 7. Lighting and shadow plan (per state)
 | id | source | kind | place/aim | cone/power | colour | shadows | pools and evidence |
 8. Materials, use and wear

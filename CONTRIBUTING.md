@@ -2,9 +2,10 @@
 
 Issues and pull requests are welcome.
 
-The skill is prose and seven scripts that an agent runs as written, so a wrong
+The skill is prose and ten scripts that an agent runs as written, so a wrong
 command or a stale flag fails on someone else's machine. Three checks stand
-between a change and a merge, and CI runs two of them.
+between a change and a merge. CI runs the validator and the part of the
+self-test that needs no Blender.
 
 ## Write it through the humanizer skill
 
@@ -59,30 +60,33 @@ It checks:
 
 CI runs it on every pull request, and byte-compiles the Python scripts.
 
-## Run the Blender self-test
+## Run the self-test
 
 ```bash
 ./tools/selftest.sh                 # BLENDER=/path/to/blender if it is not on the path
+./tools/selftest.sh --no-blender    # only the three plain Python scripts, as CI runs them
 ```
 
-It builds an awkward model (four textured parts under a parent that is moved,
-turned and scaled), runs `finish_model.py` and `preview_model.py` on it, and
-fails unless every finished file holds one object with no rotation or scale,
-stands 2 m tall on the ground, is centred, keeps its textures at 512 texels or
-less, and has fewer triangles than the level before it. Then it renders
-reference views of the finished model, prepares them with `prepare_views.py`,
-compares the model with them with `compare_views.py`, checks that swapped left
-and right views score low, and bakes the model onto a tenth of its triangles
-with `bake_maps.py`. Last, it runs `measure_frame.py --selftest`, which measures
-the golden pictures in `tools/golden/` against their stored values and proves
-that each refusal fires. The golden set defines the metric contract: a change to
-a formula is a new version of the script, with a new golden set made by
-`--make-golden`. It takes 20 to 70 seconds and spends no Tripo3D credits.
+It first runs the self-tests of the two inventory scripts and the camera script,
+which need Python 3 with Pillow. Then it builds an awkward model (four textured
+parts under a parent that is moved, turned and scaled), runs `finish_model.py`
+and `preview_model.py` on it, and fails unless every finished file holds one
+object with no rotation or scale, stands 2 m tall on the ground, is centred,
+keeps its textures at 512 texels or less, and has fewer triangles than the level
+before it. Then it renders reference views of the finished model, prepares them
+with `prepare_views.py`, compares the model with them with `compare_views.py`,
+checks that swapped left and right views score low, and bakes the model onto a
+tenth of its triangles with `bake_maps.py`. Last, it runs the self-tests of
+`audit_scene.py` and `measure_frame.py`. The second measures the golden pictures
+in `tools/golden/` against their stored values and proves that each refusal
+fires. The golden set defines the metric contract: a change to a formula is a
+new version of the script, with a new golden set made by `--make-golden`. It
+takes 20 to 70 seconds and spends no Tripo3D credits.
 
-The scripts run on Blender's own Python, with its bundled `numpy` and nothing
-else, so a user needs no other package.
+The Blender scripts run on Blender's own Python, with its bundled `numpy` and
+nothing else, so a user needs no other package for them.
 
-CI cannot run it, because it needs Blender. Run it after any change to
+CI cannot run the Blender part. Run the whole self-test after any change to
 `3d-objects-textures-aaa/tools/`, and say in the pull request which Blender
 version you used. A code snippet you add to a reference must also have run
 against a real model on that version.

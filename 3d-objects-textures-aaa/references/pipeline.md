@@ -68,16 +68,30 @@ is never signed on one pass.
   uses a different AI model from the planner or builder whose work it
   checks. A separate agent on the same model does not meet this rule. When
   only one model is available, tell the author before the round starts.
-- **Read pictures with the newest Astra model through Codex.** Every
-  picture-based check (inventory, structure reading, plan review and
-  mock-up review) uses the newest Astra model available through Codex.
-  Before the run, check in order that `codex` is installed,
+- **Read pictures with the newest Astra model through Codex.** Astra reads
+  the pictures for the plan (the planner's inventory and the structure
+  reading) and for the mock-up review. The plan review reads the same crops
+  on a different model, because a reviewer on the planner's model repeats
+  its blind spots. When Astra built the mock-up, a different model reviews
+  it. Before the run, check in order that `codex` is installed,
   `codex login status` shows a signed-in account, and `codex debug models`
   lists an Astra model. Use the newest Astra model listed; do not
   hard-code a version or rely on the default model. If Codex is missing,
   signed out, lists no Astra model or a run fails, stop, tell the author
   which check failed and ask how to proceed. Never switch to another model
-  silently.
+  silently. Send one crop per run from an empty folder, with full paths to
+  the files, so the model reads the picture and cannot copy the plan:
+
+  ```bash
+  codex exec -m <newest Astra model> -c model_reasoning_effort=high \
+    --sandbox read-only --skip-git-repo-check --ephemeral -C empty-folder \
+    -i crop.png --output-schema inventory.schema.json -o crop.json - < ask.txt
+  ```
+
+  Ask for every object and every structural member with its count, support,
+  visible parts and box, and for a separate list of what it cannot
+  identify. Give crops that overlap: an item cut by the edge of a crop comes
+  back as a fragment.
 - **Mandatory rounds.** Every gate takes multiple rounds and runs until a
   round closes with zero open findings in every reviewer's report. Minimum
   mandatory rounds: plan review at least ten, mock-up fidelity at least five,
@@ -2541,8 +2555,8 @@ the step cannot be forgotten.
 Before a reviewer judges a frame, `tools/audit_scene.py` reads the placed
 models as geometry and reports each card standing in for a solid object (under
 eight triangles, or thinner than 1% of its longest side), each pair of props
-whose boxes interpenetrate by more than 0.1% of the smaller, and every item
-that nothing holds. Each model names its support: `floor`, `wall`,
+whose meshes cross where their boxes share more than 0.1% of the smaller, and
+every item that nothing holds. Each model names its support: `floor`, `wall`,
 `suspended`, or the model it rests on. The audit checks that declaration
 against the boxes and fails a `floor` item above or below the floor, a stacked
 item whose named support does not meet it, and a `wall` or `suspended` item
@@ -2556,13 +2570,34 @@ reason, and a built-to-touch pair is declared in `touch` with its reason. A
 surviving stand-in, a floating prop or an undeclared overlap fails here,
 before anyone spends time judging a frame that cannot be finished.
 
+With `"require_connections": true` in the scene file, the audit checks how
+every part is held, whatever the part is: a beam, pipe, cable, shelf, chair
+leg, branch or held object. Copy each pair from the plan's
+[pose and contact schedule](scene-plan.md#pose-contact-and-orientation) into
+the part's `connections`: the point, the target, and one of `rests on`,
+`hangs from`, `leans against`, `fixed to` or `inserted into`. An end that
+touches nothing gives `free` with its reason. The audit measures each
+connection on the real mesh and fails:
+
+- a target that is not in the scene, or a point that is not on the part;
+- a gap, an overlap or an insertion depth more than 1 mm out; a scene of
+  uneven generated meshes states a wider `connection_tolerance`;
+- a long part with an end that is neither connected nor free;
+- a part that declares no connection;
+- a part or a group that no chain of connections joins to the floor or a
+  declared anchor, however well its own pieces fit together.
+
+It can only judge what the plan declares. A bracket that nobody listed is
+found by reading the picture, not by this check. Connections to an anchor
+with no model in the scene are listed as `unmeasured`; check those by eye.
+
 With `"require_concept": true` in the scene file, the same audit also fails
 any model whose entry has no `concept` source naming the picture and region
 that show it, unless the model is in `invented` with the author's recorded
 reason. This keeps every placed item traceable to the approved concept and
 every departure an authored decision.
 
-A box audit is not enough for surfaces. Boxes cannot see two faces in the same
+This audit is not enough for surfaces. It cannot see two faces in the same
 plane, duplicate faces at a joint or a self-overlap inside one model. Run the
 triangle-level coplanar and overlap scan from "No coincident surfaces or
 z-fighting" in world space after node and placement transforms, and validate

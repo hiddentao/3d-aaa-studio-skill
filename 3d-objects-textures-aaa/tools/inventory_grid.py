@@ -2,17 +2,22 @@
 an inventory checklist, so no region of a picture goes unexamined.
 
     python3 tools/inventory_grid.py --images concepts/*.png --out inventory/ \
-        --cols 4 --rows 3 --overlap 0.15
+        --cols 4 --rows 3 --overlap 0.15 --long-side 1536
     python3 tools/inventory_grid.py --selftest
 
 Requires Pillow. Writes:
-  <out>/grid.json               picture size and every cell's box and crop path
-  <out>/<stem>/r<row>c<col>.png the crop for each cell, enlarged to fit
+  <out>/grid.json               picture size and every cell's box, crop path
+                                and enlargement
+  <out>/<stem>/r<row>c<col>.png the crop for each cell, enlarged until its
+                                longer side reaches --long-side; a crop that
+                                is already larger keeps its size
   <out>/inventory-template.md   one checklist row per cell for planner and
                                 reviewer, with columns for object, count,
                                 support or zone, tier and notes
 Every cell needs an entry: list each visible object with its count, even
-small or distant ones, or mark the cell empty with a note. The same grid is
+small or distant ones, or mark the cell empty with a note. Divide a pixel
+position in a crop by the cell's scale and add the box corner to get its place
+in the picture. The same grid is
 copied for the planner article inventory and the reviewer's independent
 inventory; tools/compare_inventory.py diffs them before a plan can pass.
 """
@@ -44,8 +49,23 @@ def grid_cells(width, height, cols, rows, overlap):
     return cells
 
 
-def build(image_paths, out_dir, cols, rows, overlap):
+def enlarge(crop, long_side):
+    """Returns the crop scaled up to the wanted longer side, and its scale."""
     from PIL import Image
+    scale = long_side / max(crop.size)
+    if scale <= 1:
+        return crop, 1.0
+    size = tuple(round(side * scale) for side in crop.size)
+    return crop.resize(size, Image.LANCZOS), round(scale, 4)
+
+
+def build(image_paths, out_dir, cols, rows, overlap, long_side):
+    from PIL import Image
+    stems = [os.path.splitext(os.path.basename(path))[0] for path in image_paths]
+    repeated = sorted({stem for stem in stems if stems.count(stem) > 1})
+    if repeated:
+        raise SystemExit(f'two pictures share a name, so their crops would '
+                         f'overwrite each other: {", ".join(repeated)}')
     os.makedirs(out_dir, exist_ok=True)
     grid = {'columns': cols, 'rows': rows, 'overlap': overlap, 'pictures': []}
     md = ['# Inventory grid checklist', '',
@@ -53,15 +73,14 @@ def build(image_paths, out_dir, cols, rows, overlap):
           'even small or distant props. A cell with nothing visible must say',
           'empty with a short reason. Do not write "clutter" or "dressing" as',
           'an object: name each thing and its count.', '']
-    for path in image_paths:
-        stem = os.path.splitext(os.path.basename(path))[0]
+    for path, stem in zip(image_paths, stems):
         im = Image.open(path).convert('RGB')
         w, h = im.size
         pdir = os.path.join(out_dir, stem)
         os.makedirs(pdir, exist_ok=True)
         cells = grid_cells(w, h, cols, rows, overlap)
         for cell in cells:
-            crop = im.crop(tuple(cell['box']))
+            crop, cell['scale'] = enlarge(im.crop(tuple(cell['box'])), long_side)
             rel = os.path.join(stem, cell['cell'] + '.png')
             cell['crop'] = rel
             crop.save(os.path.join(out_dir, rel))
@@ -89,17 +108,28 @@ def selftest():
             im.putpixel((x, 10), (255, 255, 255))
         im.save(src)
         out = os.path.join(tmp, 'out')
-        grid = build([src], out, 4, 3, 0.15)
+        grid = build([src], out, 4, 3, 0.15, 640)
         assert len(grid['pictures']) == 1
         assert len(grid['pictures'][0]['cells']) == 12
         for cell in grid['pictures'][0]['cells']:
             assert os.path.exists(os.path.join(out, cell['crop'])), cell['crop']
             x0, y0, x1, y1 = cell['box']
             assert 0 <= x0 < x1 <= 400 and 0 <= y0 < y1 <= 300
+            with Image.open(os.path.join(out, cell['crop'])) as crop:
+                assert max(crop.size) == 640, f'crop not enlarged: {crop.size}'
+                assert abs(crop.size[0] / cell['scale'] - (x1 - x0)) < 1, 'wrong scale'
         cells = grid['pictures'][0]['cells']
         assert cells[0]['box'][2] > cells[1]['box'][0], 'adjacent cells must overlap'
         assert os.path.exists(os.path.join(out, 'inventory-template.md'))
-        print('inventory_grid selftest OK: 12 overlapping cells with crops and checklist')
+        large = build([src], os.path.join(tmp, 'large'), 1, 1, 0, 100)
+        assert large['pictures'][0]['cells'][0]['scale'] == 1.0, 'a large crop was reduced'
+        try:
+            build([src, os.path.join(tmp, 'other', 'pic.png')], out, 1, 1, 0, 100)
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError('two pictures with one name passed')
+        print('inventory_grid selftest OK: 12 overlapping cells with enlarged crops and checklist')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -111,6 +141,8 @@ def main():
     ap.add_argument('--cols', type=int, default=4)
     ap.add_argument('--rows', type=int, default=3)
     ap.add_argument('--overlap', type=float, default=0.15)
+    ap.add_argument('--long-side', type=int, default=1536,
+                    help='enlarge each crop until its longer side has this many pixels')
     ap.add_argument('--selftest', action='store_true')
     args = ap.parse_args()
     if args.selftest:
@@ -118,7 +150,8 @@ def main():
         return
     if not args.images or not args.out:
         ap.error('give --images and --out, or --selftest')
-    grid = build(args.images, args.out, args.cols, args.rows, args.overlap)
+    grid = build(args.images, args.out, args.cols, args.rows, args.overlap,
+                 args.long_side)
     print(f"grid: {len(grid['pictures'])} pictures, "
           f"{sum(len(p['cells']) for p in grid['pictures'])} cells -> {args.out}")
 

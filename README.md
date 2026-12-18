@@ -166,7 +166,9 @@ both jobs. Open a reference only when needed.
 
 `3d-objects-textures-aaa/tools/` holds seven Blender scripts:
 `finish_model.py`, `preview_model.py`, `prepare_views.py`, `compare_views.py`,
-`bake_maps.py`, `measure_frame.py` and `audit_scene.py`.
+`bake_maps.py`, `measure_frame.py` and `audit_scene.py`. Three more run on
+plain Python: `inventory_grid.py`, `compare_inventory.py` and
+`project_landmarks.py`.
 
 ## Contributing
 

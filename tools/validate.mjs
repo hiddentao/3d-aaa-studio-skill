@@ -106,7 +106,8 @@ for (const needed of [
   "unviolable rule", "exact specification", "no change log", "No change log",
   "team of independent sub-agents", "master concept picture",
   "measured", "derived", "author's decision", "value labels",
-  "structured scene record", "Readiness checks"]) {
+  "structured scene record", "Readiness checks", "--aliases",
+  "how each contact holds"]) {
   check(scenePlanRef.includes(needed), `references/scene-plan.md is missing the completeness gate item "${needed}"`);
 }
 
@@ -116,7 +117,7 @@ for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace
   "Every round starts from close-up crops", "measurement and pass test",
   "Batch fixes into one rebuild per round", "Run the readiness checks",
   "structured scene record", "View inventory matrix",
-  "Part and silhouette probes", "Light probes"]) {
+  "Part and silhouette probes", "Light probes", "require_connections"]) {
   check(pipelineRef.includes(needed), `references/pipeline.md is missing the mock-up review item "${needed}"`);
 }
 

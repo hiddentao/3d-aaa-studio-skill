@@ -356,9 +356,9 @@ disagreement, and the other pictures only supply what the master cannot
 show. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
 
-**39. Read pictures with the newest Astra model through Codex.** Every
-picture-based check (inventory, structure reading, plan review and mock-up
-review) uses the newest Astra model available through Codex. Check in order
+**39. Read pictures with the newest Astra model through Codex.** Astra reads
+the pictures for the plan and for the mock-up review; the plan review reads
+them on a different model, so that rule 36 holds. Check in order
 that `codex` is installed, `codex login status` shows a signed-in account
 and `codex debug models` lists an Astra model. Use the newest Astra model
 listed; do not hard-code a version or rely on the default model. If Codex

@@ -15,5 +15,10 @@ jobs:
           node-version: 22
       # Every command in the skill runs as written, so its claims are checked.
       - run: node tools/validate.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: ./tools/selftest.sh --no-blender
       # The Blender scripts need Blender to run; CI checks that they parse.
       - run: python3 -m py_compile 3d-objects-textures-aaa/tools/*.py tools/selftest.py
