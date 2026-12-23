@@ -1,7 +1,7 @@
 # From concept art to an AAA photoreal scene: how studios do it, and an audit of our pipeline
 
 Date: 1 December 2026. Scope: the skill repository
-`hiddentao/3d-objects-textures-aaa-skill` at commit `45200a3` (the primary
+`hiddentao/3d-aaa-studio-skill` at commit `45200a3` (the primary
 target), and the venue branch of an example game's repository, with its
 assets repository, as they stood on 1 December 2026 (the evidence). The audit
 changed nothing in either repository while it ran. The skill changes it

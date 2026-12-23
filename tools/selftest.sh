@@ -9,7 +9,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-tools="$here/../3d-objects-textures-aaa/tools"
+tools="$here/../3d-aaa-studio/tools"
 
 for script in inventory_grid compare_inventory project_landmarks read_pictures scene_record; do
   "${PYTHON:-python3}" "$tools/$script.py" --selftest

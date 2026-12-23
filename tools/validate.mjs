@@ -4,7 +4,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-objects-textures-aaa");
+const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-aaa-studio");
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "scene-plan",
   "pipeline", "craft", "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
@@ -203,14 +203,16 @@ check(ruleNumbers.length > 0, "AGENTS.md: no numbered rules found");
 ruleNumbers.forEach((n, i) => check(n === i + 1,
   `AGENTS.md: rule ${i + 1} is numbered ${n}; the rules must run 1 to ${ruleNumbers.length}`));
 
-// --- no file names the skill's old folder ----------------------------------
-// The skill directory was renamed once; a path to the old name sends a reader,
-// or a script, to a folder that does not exist. The name is assembled here so
+// --- no file names one of the skill's old folders ---------------------------
+// The skill directory was renamed twice; a path to an old name sends a reader,
+// or a script, to a folder that does not exist. The names are assembled here so
 // this file does not match itself.
-const STALE_FOLDER = ["tripo3d", "blender"].join("-");
+const STALE_FOLDERS = [["tripo3d", "blender"], ["3d-objects", "textures-aaa"]].map((p) => p.join("-"));
 for (const path of filesUnder(root).filter((f) => !BINARY.test(f))) {
-  check(!readFileSync(path, "utf8").includes(STALE_FOLDER),
-    `${path.slice(root.length + 1)}: names the old folder ${STALE_FOLDER}/`);
+  const text = readFileSync(path, "utf8");
+  for (const stale of STALE_FOLDERS) {
+    check(!text.includes(stale), `${path.slice(root.length + 1)}: names the old folder ${stale}/`);
+  }
 }
 
 // --- every threshold in the pipeline says where its number comes from ------

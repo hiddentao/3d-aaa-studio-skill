@@ -1,9 +1,9 @@
 ---
-name: 3d-objects-textures-aaa
+name: 3d-aaa-studio
 description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size low-fidelity mock-up lit by planned fixtures and signed by the author, then materials, models, a frozen bake, parity and final targets. Realism is light first, and use alongside it: no constant ambient term, motivated sources, a fixed exposure, one regime per prop; clutter and wear at the level the story supports. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge or Blender MCP.
 license: MIT
 metadata:
-  repository: https://github.com/hiddentao/3d-objects-textures-aaa-skill
+  repository: https://github.com/hiddentao/3d-aaa-studio-skill
 ---
 
 # Tripo3D models, finished in Blender

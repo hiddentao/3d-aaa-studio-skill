@@ -49,8 +49,8 @@ It checks:
 - that the skill directory holds exactly one `SKILL.md`, and that the
   marketplace manifest matches the repository;
 - that the rules in `AGENTS.md` are numbered 1 to N with no gap or repeat;
-- that no file names the skill's old folder, `tripo3d` followed by
-  `-blender`;
+- that no file names one of the skill's old folders: `tripo3d` followed by
+  `-blender`, or `3d-objects` followed by `-textures-aaa`;
 - that every row of the pipeline's gates table has a basis and a Source cell
   of `primary`, `practitioner` or `synthesis`;
 - that no claim the skill removed after checking its sources comes back; the
@@ -89,7 +89,7 @@ The Blender scripts run on Blender's own Python, with its bundled `numpy` and
 nothing else, so a user needs no other package for them.
 
 CI cannot run the Blender part. Run the whole self-test after any change to
-`3d-objects-textures-aaa/tools/`, and say in the pull request which Blender
+`3d-aaa-studio/tools/`, and say in the pull request which Blender
 version you used. A code snippet you add to a reference must also have run
 against a real model on that version.
 

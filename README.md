@@ -69,8 +69,8 @@ The first-frame line is 20 MiB downloaded, 80 MiB resident, 24 pipelines,
 
 Realism is light first: no constant ambient term, a believable source for every
 fill, one fixed exposure, one regime per prop.
-[pipeline](3d-objects-textures-aaa/references/pipeline.md) has the stages and
-gates; [craft](3d-objects-textures-aaa/references/craft.md) has the studio
+[pipeline](3d-aaa-studio/references/pipeline.md) has the stages and
+gates; [craft](3d-aaa-studio/references/craft.md) has the studio
 practice.
 
 ## Install
@@ -89,13 +89,13 @@ macOS. The full path ran on 2026-11-27 on Linux with Blender 5.3.0,
 
 The skill follows the
 [Agent Skills specification](https://agentskills.io/specification). Copy the
-`3d-objects-textures-aaa` directory into the folder your tool reads. Do not
+`3d-aaa-studio` directory into the folder your tool reads. Do not
 rename it.
 
 ```bash
-git clone https://github.com/hiddentao/3d-objects-textures-aaa-skill.git
+git clone https://github.com/hiddentao/3d-aaa-studio-skill.git
 mkdir -p ~/.claude/skills
-cp -r 3d-objects-textures-aaa-skill/3d-objects-textures-aaa ~/.claude/skills/
+cp -r 3d-aaa-studio-skill/3d-aaa-studio ~/.claude/skills/
 ```
 
 | Tool | Project level | User level |
@@ -109,14 +109,14 @@ cp -r 3d-objects-textures-aaa-skill/3d-objects-textures-aaa ~/.claude/skills/
 ### Claude Code plugin
 
 ```bash
-claude plugin marketplace add hiddentao/3d-objects-textures-aaa-skill
-claude plugin install 3d-objects-textures-aaa@3d-objects-textures-aaa-skill
+claude plugin marketplace add hiddentao/3d-aaa-studio-skill
+claude plugin install 3d-aaa-studio@3d-aaa-studio-skill
 ```
 
 ### claude.ai and the Claude desktop app
 
 From the repository root, zip the skill folder for the chat apps:
-`zip -r 3d-objects-textures-aaa.zip 3d-objects-textures-aaa/`. They have no
+`zip -r 3d-aaa-studio.zip 3d-aaa-studio/`. They have no
 Blender, so the skill can plan but cannot finish. For an agent without skills
 support, copy [`AGENTS.md`](AGENTS.md) and the skill directory beside it.
 
@@ -149,22 +149,22 @@ hit a mean, chasing the object count, and blind tests across framings.
 
 ## Reference map
 
-[`SKILL.md`](3d-objects-textures-aaa/SKILL.md) is the agent's route through
+[`SKILL.md`](3d-aaa-studio/SKILL.md) is the agent's route through
 both jobs. Open a reference only when needed.
 
 | Reference | Open it when you |
 | --- | --- |
-| [setup](3d-objects-textures-aaa/references/setup.md) | install, sign in, add the MCP server, work on Linux, or consider another Tripo route |
-| [concept](3d-objects-textures-aaa/references/concept.md) | write the spec, choose a quality tier, or make and accept concept art |
-| [scenes](3d-objects-textures-aaa/references/scenes.md) | break a scene concept into items and draw each one |
-| [pictures](3d-objects-textures-aaa/references/pictures.md) | make, prepare, measure and review reference views |
-| [generation](3d-objects-textures-aaa/references/generation.md) | choose a model or parameters, use several pictures, chain Tripo's steps, or count credits |
-| [blender](3d-objects-textures-aaa/references/blender.md) | fix a model, compare it with the views, bake a game mesh, export for a web engine, or use live Blender |
-| [pipeline](3d-objects-textures-aaa/references/pipeline.md) | build a scene in seven stages, spend triangles and textures by role, set the first-frame budget, or look up a gate and its source |
-| [craft](3d-objects-textures-aaa/references/craft.md) | need the studio practice under a scene stage |
-| [errors](3d-objects-textures-aaa/references/errors.md) | read a failed command's exit code or a script error |
+| [setup](3d-aaa-studio/references/setup.md) | install, sign in, add the MCP server, work on Linux, or consider another Tripo route |
+| [concept](3d-aaa-studio/references/concept.md) | write the spec, choose a quality tier, or make and accept concept art |
+| [scenes](3d-aaa-studio/references/scenes.md) | break a scene concept into items and draw each one |
+| [pictures](3d-aaa-studio/references/pictures.md) | make, prepare, measure and review reference views |
+| [generation](3d-aaa-studio/references/generation.md) | choose a model or parameters, use several pictures, chain Tripo's steps, or count credits |
+| [blender](3d-aaa-studio/references/blender.md) | fix a model, compare it with the views, bake a game mesh, export for a web engine, or use live Blender |
+| [pipeline](3d-aaa-studio/references/pipeline.md) | build a scene in seven stages, spend triangles and textures by role, set the first-frame budget, or look up a gate and its source |
+| [craft](3d-aaa-studio/references/craft.md) | need the studio practice under a scene stage |
+| [errors](3d-aaa-studio/references/errors.md) | read a failed command's exit code or a script error |
 
-`3d-objects-textures-aaa/tools/` holds eight Blender scripts:
+`3d-aaa-studio/tools/` holds eight Blender scripts:
 `finish_model.py`, `preview_model.py`, `prepare_views.py`, `compare_views.py`,
 `bake_maps.py`, `measure_frame.py`, `audit_scene.py` and `compare_scene.py`.
 Five run on plain Python: `inventory_grid.py`, `compare_inventory.py`,
@@ -192,5 +192,5 @@ takes 30 to 90 seconds, runs no AI model and spends no credits.
 [MIT](LICENSE).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Validate](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml)
+[![Validate](https://github.com/hiddentao/3d-aaa-studio-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/3d-aaa-studio-skill/actions/workflows/validate.yml)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-7c3aed)](https://agentskills.io/specification)
