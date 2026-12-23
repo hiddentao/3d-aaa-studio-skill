@@ -1,5 +1,5 @@
 {
-  "name": "3d-objects-textures-aaa-skill",
+  "name": "3d-aaa-studio-skill",
   "owner": {
     "name": "hiddentao",
     "url": "https://github.com/hiddentao"
@@ -7,7 +7,7 @@
   "description": "Generate base 3D models with Tripo3D and finish them in Blender",
   "plugins": [
     {
-      "name": "3d-objects-textures-aaa",
+      "name": "3d-aaa-studio",
       "source": "./",
       "description": "Make 3D models from a written spec to an engine-ready GLB: concept art, scene breakdown into items, matched reference views from every side, reviewed before any credits are spent, one Tripo3D run, and every refinement in Blender, including AAA baking onto a game mesh, levels of detail, GLB export and the hand-off to null3d for web targets.",
       "version": "1.2.0",
@@ -15,8 +15,8 @@
         "name": "hiddentao",
         "url": "https://github.com/hiddentao"
       },
-      "homepage": "https://github.com/hiddentao/3d-objects-textures-aaa-skill",
-      "repository": "https://github.com/hiddentao/3d-objects-textures-aaa-skill",
+      "homepage": "https://github.com/hiddentao/3d-aaa-studio-skill",
+      "repository": "https://github.com/hiddentao/3d-aaa-studio-skill",
       "license": "MIT",
       "category": "development",
       "keywords": [
@@ -34,7 +34,7 @@
         "null3d"
       ],
       "skills": [
-        "./3d-objects-textures-aaa"
+        "./3d-aaa-studio"
       ],
       "strict": false
     }

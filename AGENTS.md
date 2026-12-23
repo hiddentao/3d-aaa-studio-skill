@@ -4,7 +4,7 @@ Rules for making 3D models with Tripo3D and refining them in Blender, from a
 written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
-skills, install the `3d-objects-textures-aaa/` directory instead. It has the
+skills, install the `3d-aaa-studio/` directory instead. It has the
 full detail in ten reference files and seven Blender scripts, and the agent
 reads each reference only when a task needs it.
 
@@ -95,14 +95,14 @@ Blender's default light is not judged. Render it in the game's light, at the
 game camera's distance, at the shipped preset, beside its concept crop. A model
 that only passes under a neutral studio light is not approved, and a scene is
 finished only in the target engine, in its own light. The scene pipeline is in
-`3d-objects-textures-aaa/references/pipeline.md`, and it holds for any image
+`3d-aaa-studio/references/pipeline.md`, and it holds for any image
 model that makes the concept art and views.
 
 **13. For the web, hand the engine what it reads.** One GLB per model,
 compressed textures in the format the engine takes, levels of detail in a form
 it understands, and each file loaded once then instantiated. Importers differ
 between engines, so read the target engine's documentation. null3d is one
-worked example in `3d-objects-textures-aaa/references/blender.md`.
+worked example in `3d-aaa-studio/references/blender.md`.
 
 **14. Live Blender is for trying things.** Sculpt and compare views in the
 open Blender, then write the same steps into the build script. A hand edit
@@ -324,7 +324,7 @@ concept; tuning the fill, the light-map strength, the exposure or the post
 sliders to hit a mean; chasing the concept's object count instead of dressing
 each wall from a written story and one anchor; and small blind tests or
 whole-frame scores across framings. The studio practice under each stage is
-in `3d-objects-textures-aaa/references/craft.md`.
+in `3d-aaa-studio/references/craft.md`.
 
 **38. The scene plan is an exact specification of everything in the scene.**
 This is a hard, unviolable rule. The plan cannot skip anything and cannot
@@ -386,7 +386,7 @@ until the test passes.
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
 placement, light and fidelity, materials, dressing, the bake, parity and final
 targets and any other check follow the protocol in
-`3d-objects-textures-aaa/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
+`3d-aaa-studio/references/pipeline.md#adversarial-review-across-rounds-and-sub-agents`:
 reviewers work independently, the team split is chosen at runtime from what
 is being reviewed and compared, existing reviewers and builders are reused
 for their context and new ones are added for gaps or new angles, each
