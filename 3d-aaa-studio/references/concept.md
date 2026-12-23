@@ -78,6 +78,10 @@ have a `t_pose` template that puts a figure into that pose.
 
 ### Show the place in use
 
+**Check a sign, flag, statue or symbol before it enters the picture.** Know
+what it means and if its place and use are respectful, or use a plain invented
+design.
+
 A concept for a single prop shows the object. A concept for a scene shows the
 place being used, because the eye reads realism from use as well as from
 light.

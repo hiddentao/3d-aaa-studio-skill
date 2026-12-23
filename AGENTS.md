@@ -385,7 +385,7 @@ until the test passes.
 **41. Give every scene a technique plan before the mock-up.** Name the scene's
 kinds (interior, outdoor, night, plants, water, cloth, far, moving sun, fast,
 people). `3d-aaa-studio/references/techniques.md` lists the main rendering
-techniques with the kinds that make it core. Give each core technique a row in
+techniques with the kinds that make them core. Give each core technique a row in
 the scene plan: `use` with its engine setting, read from the engine's current
 documentation; `fallback` with its substitute; or `leave out` with a reason from
 the scene. A row adds no item that the pictures lack. Over the frame budget,
@@ -399,7 +399,7 @@ twenty-question frame checklist for each judged view.
 **42. Diagnose a wrong picture before you change it.** Compare before and
 after from the same camera, enlarged, from several sides, in every lighting
 state and in motion. Ask if physics explains what you see, and measure the
-difference. Write the test that fails on the old version, vary the test
+difference. Set a check that the old version fails, vary the test
 object's size, height and angle, and report where the fault went.
 `3d-aaa-studio/references/diagnosis.md` lists the common faults of light,
 buildings, plants, water, cloth and lens with their causes.

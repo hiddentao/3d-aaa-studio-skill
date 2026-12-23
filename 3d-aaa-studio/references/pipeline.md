@@ -2573,7 +2573,8 @@ as a hang. Other targets keep the rules that apply to them.
 
 ## Stage 5: parity
 
-Before the measurements, [prove each
+Turn on the finish that the technique plan names (bloom, grade, sharpening and
+lens), neutral until now. Before the measurements, [prove each
 technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the plan
 marks `use` with an on and an off capture, or its named check. An effect that a
 preset or a misspelt option turned off leaves no error, only a flatter picture.
@@ -2671,16 +2672,16 @@ not inferred from boxes.
 The concept comparison does not catch a stand-in that survived, or an item
 that broke while it was rebuilt. Before the final targets are painted, put the
 approved mock-up frame and the final frame from the same camera side by side
-and go item by item: presence at the approved size and place, production
-finish (no flat-shaded or class-albedo surface, no proxy or card), no
-interpenetration, hung items square on their mounts from two angles, real
-geometry for every freestanding item at every judged angle, light on every
-item in a lit pool, reserved spaces free of wear, no holes or black triangles,
-the focal surface's own light even across it, and every object able to exist
-where it stands (supported, oriented under gravity and its mount, clear of
-and scaled against its neighbours, lit and shadowed as it would be there).
-A failure returns that group to the mock-up stage for a fresh approval; it
-is a production defect, never a design change.
+and go item by item: presence at the approved size and place, production finish
+(no flat-shaded or class-albedo surface, no proxy, no card outside the
+background and backdrop tiers), no interpenetration, hung items square on their
+mounts from two angles, real geometry for every freestanding item at every
+judged angle, light on every item in a lit pool, reserved spaces free of wear,
+no holes or black triangles, the focal surface's own light even across it, and
+every object able to exist where it stands (supported, oriented under gravity
+and its mount, clear of and scaled against its neighbours, lit and shadowed as
+it would be there). A failure returns that group to the mock-up stage for a
+fresh approval; it is a production defect, never a design change.
 [scenes](scenes.md#the-mock-up-to-final-parity-check) holds the checklist and
 the record.
 
@@ -3011,7 +3012,7 @@ and the risk.
 | Metric contract | The golden values reproduced within 1%; a stored report re-measures within 1% | all | One definition per number; risk: none | synthesis |
 | Clipped highlights | Under 0.5% of pixels, leaving out fixtures and sky | 6 | A starting value; risk: a bright scene may want more | synthesis |
 | Post effects | Vignette 0.5 stop or less at the corner on flat grey; colour fringe 1 px or less at the corner at 1080p; grain 2 sRGB codes RMS or less at mid-grey | 6 | Engine sliders do not transfer, so the effect is measured; risk: these are taste, made measurable | synthesis |
-| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 1, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
+| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 1, 5, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
 | Blind test panel | At least 15 observers for a formal result, none of whom worked on the scene; fewer is informal | 6 | ITU-R BT.500, a television method used here by analogy | primary |
 | Blind test result | Pooled d prime 0.5 or less, with the upper 95% bound 1.0 or less | 6 | Chance alone fails one of three guessing artists 87.5% of the time; risk: observers who know the scene are biased | synthesis |
 

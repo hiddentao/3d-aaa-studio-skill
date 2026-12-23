@@ -123,11 +123,11 @@ the start of each stage.
 | 0. Mood art and cameras | The kinds; the hours and the weather; the sun's side for each judged camera; near, middle and far layers; the subject and lens of each view (V1, V2, V3). Ask the picture model for the air, the wet marks, the plants and the cloth that the scene will have, or the target will show a scene without them |
 | 0b. The scene plan | The technique plan, one row each. The author's decision on each dropped core technique |
 | 1. Mock-up, clay pass | Shapes that a technique needs: where light probes stand, water depth and shore slope, where cloth is pinned, ground height under every foot, cards kept out of near view |
-| 1. Mock-up, lit review | Light, bounce, shadow softness, contact, haze density, sky and fixed exposure (L, S, A and R rows, W1, W3, F1, F2), before any texture exists |
+| 1. Mock-up, lit review | Light, bounce, shadow softness, contact, haze density, sky and fixed exposure (L, S, A and R rows, W1, W3, F1, F2, F6, F9, F13), before any texture exists |
 | 2. Materials | The map set, detail and far scales, layer masks, wetness, light through thin things (M rows, G1, G3, F7) |
 | 3. Models and dressing | Rounded edges, levels of detail, wind weights, crown normals, leaf cover in small mips, ground joins, decals, small life (P, C, D, N and E rows, the other G and W rows) |
 | 4. Freeze and bake | Light maps, probes with sky visibility, reflection captures, the ground picture |
-| 5. Parity | First the finish: bloom, grade and sharpening (F4, F5, F8, F10) and any lens effect (V4, V5). Then the proof for each `use` row, then the frame checklist |
+| 5. Parity | First the finish: bloom, grade and sharpening (F4, F5, F8, F10) and any lens effect (V4, V5, V6), then F3, F11 and F12. Then the proof for each `use` row, then the frame checklist |
 | 6. Final targets | Nothing new. The target is painted from the parity render |
 
 ## Habits that come before any effect
@@ -226,7 +226,7 @@ These rows decide what each surface must be able to do.
 | M8 | Trim sheets | Rounded, detailed edges on sills, cornices and beams from one texture | interior, outdoor | A strip layout shared by the kit | Each edge gets its own texture and memory runs out |
 | M9 | Wetness that depends on the material | Plaster goes much darker, stone richer, metal hardly changes | water, option for rain | A porosity value for each class; puddles that fill from the lowest point; a damp rim | One darkening factor for everything, which looks varnished |
 | M10 | Relief from parallax or real displacement | Gravel, paving and bark have depth | option | A height map; real geometry where the outline shows | The outline stays a straight line |
-| M11 | Light through thin things | Leaves, cloth, paper and wax glow against the sun | plants, cloth | A thickness map; less light through after sunset | Crowns glow by themselves at night |
+| M11 | Light through thin things | Leaves, cloth, paper and wax glow against the sun | plants, cloth | A thickness map; the glow comes from each real light and its shadow | Crowns glow by themselves at night |
 | M12 | Soft light under the surface | Skin, marble and wax look soft | people, option for marble | A thickness or curvature map | It is used on rough stone or plaster, which turn to wax |
 | M13 | Fuzz (sheen) | A soft bright rim on moss, velvet, wool and far foliage | cloth, option for moss | A sheen colour and roughness | Moss without it is green paint |
 | M14 | Clear coat | A clear shell on lacquer, glazed tile, car paint and varnish | option | A second, smooth layer over the rough one | The whole material is made smooth, and the wood under the lacquer disappears |
@@ -264,7 +264,7 @@ Order of work by surface. The first step gives the most.
 
 | Id | Technique | What the eye gains | Core for | Prepare it | It fails when |
 | --- | --- | --- | --- | --- | --- |
-| P1 | Dense ground cover from blades and tufts | Fields and banks, not a green carpet | plants | Several tuft models; cover that thins with distance | Tufts stand in rows on bare ground |
+| P1 | Dense ground cover from blades and tufts | Fields and banks, not a green carpet | plants | Several tuft models; cover that thins with distance; placement saved as in G6, or placed by the engine from a fixed seed with its count recorded, if the author agrees | Tufts stand in rows on bare ground |
 | P2 | Clumps: near blades share height, lean and colour | Grass reads as plants | plants | One random value for each clump, not each blade | Even grass, which reads as noise |
 | P3 | Wind at three scales: trunk, branch, leaf | A tree moves in parts | plants | Weights in vertex colour: 0 at the root, 1 at the tip, a phase for each branch | The whole tree slides like a card |
 | P4 | Crown normals bent outward | A crown shades as one soft mass | plants | Copy normals from a hull round the crown | Each leaf card catches light alone, and the crown sparkles |
