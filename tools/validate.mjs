@@ -6,7 +6,7 @@ import { dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-aaa-studio");
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "scene-plan",
-  "pipeline", "craft", "errors"];
+  "pipeline", "craft", "techniques", "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
   "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py",
   "read_pictures.py", "scene_record.py", "measure_picture.py", "compare_scene.py", "check_edit.py"];
@@ -127,6 +127,23 @@ for (const needed of ["Adversarial fidelity rounds", "at least five", "The trace
 const conceptRef = readFileSync(`${SKILL_DIR}/references/concept.md`, "utf8");
 for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overrides the master"]) {
   check(conceptRef.includes(needed), `references/concept.md is missing the bare frame item "${needed}"`);
+}
+
+// --- the technique catalogue: its rules, unique ids, and no reference to a
+// technique that is not in it ------------------------------------------------
+const techniquesRef = readFileSync(`${SKILL_DIR}/references/techniques.md`, "utf8");
+for (const needed of ["The technique plan", "one row for each technique", "cost alone is not a reason",
+  "make a technique cheaper before you drop it", "never from memory", "with the technique on and then off",
+  "The frame checklist"]) {
+  check(techniquesRef.replace(/\s+/g, " ").includes(needed), `references/techniques.md is missing the technique plan item "${needed}"`);
+}
+check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.md: the technique plan is not one of the plan's parts");
+// The example plan sits in a fence, and its rows repeat real ids.
+const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
+const known = new Set(techniqueIds);
+check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
+for (const [, id] of techniquesRef.matchAll(/\b([LSARMGPWCEDNVF]\d{1,2})\b/g)) {
+  check(known.has(id), `references/techniques.md: names technique ${id}, which has no row`);
 }
 
 // --- cross-file links resolve ----------------------------------------------

@@ -98,6 +98,11 @@ light.
 - **Carry every use item into the asset list.** The concept's clutter is
   built, carded or recorded as cut. A clean mock-up that drops it without a
   note is a different room.
+- **Show the air, the ground joins and the weather.** Ask for haze with
+  distance, soft shadow edges, damp or dust where the place has it, and
+  plants or stones at the foot of walls. The
+  [technique plan](techniques.md#the-technique-plan) is read from this
+  picture, so what it leaves out is planned by nobody.
 - **Keep the use consistent across the set.** One room has one level of
   tidiness and one set of marks; a suddenly spotless view does not belong to
   the same place.

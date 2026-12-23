@@ -409,6 +409,12 @@ with the crop, formula or ruling behind each value.
    part to the picture and region that shows it, and later to its mock-up id
    and its model. An item that no picture shows needs the author's recorded
    reason before it enters the registry.
+11. **Technique plan.** One row for each rendering technique that is core for
+   the scene's kinds, by the rules in
+   [techniques](techniques.md#the-technique-plan): its status, the engine
+   setting or substitute, what the art must carry, and the stage that
+   prepares it. A core technique with no row is a missing item, and the plan
+   review fails it like any other.
 
 ## Pose, contact and orientation
 
@@ -675,6 +681,9 @@ Source: scene-record.json; scene_record.py generates every marked block
 10. Provenance: plan id -> picture region -> registry id -> model
 <!-- scene-record:provenance -->
 <!-- /scene-record:provenance -->
+11. Technique plan: scene kinds, then id | technique | status (use, fallback,
+    leave out) | setting or substitute | what the art must carry | stage |
+    on/off proof
 ```
 
 `scene_record.py build` fills each pair of markers with its table. The items
