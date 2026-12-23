@@ -171,6 +171,7 @@ both jobs. Open a reference only when needed.
 | [pipeline](3d-aaa-studio/references/pipeline.md) | build a scene in seven stages, spend triangles and textures by role, set the first-frame budget, or look up a gate and its source |
 | [craft](3d-aaa-studio/references/craft.md) | need the studio practice under a scene stage |
 | [techniques](3d-aaa-studio/references/techniques.md) | plan a scene's rendering, find why a scene does not look AAA, or check a finished frame |
+| [diagnosis](3d-aaa-studio/references/diagnosis.md) | see something wrong in a frame, or need to prove a rendering fix |
 | [errors](3d-aaa-studio/references/errors.md) | read a failed command's exit code or a script error |
 
 `3d-aaa-studio/tools/` holds eight Blender scripts:

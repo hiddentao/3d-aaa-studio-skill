@@ -7,6 +7,9 @@ them fail silently when the art was not prepared: light cannot pass through a
 leaf whose material has no thickness, and a rock cannot blend into ground that
 stores no height.
 
+When a technique is on and the picture still looks wrong, go to
+[diagnosis](diagnosis.md).
+
 Open it before the concept is drawn, again when you write the scene plan, and
 at the start of every later stage.
 

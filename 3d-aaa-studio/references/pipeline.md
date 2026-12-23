@@ -2725,6 +2725,9 @@ things by guesswork is what costs the most time.
 Then fix the earliest cause that fails and measure again. Fixing a later cause
 first hides the error and wastes the work.
 
+[diagnosis](diagnosis.md) lists what the common faults look like and what
+causes each one.
+
 **The shape of a patch names its cause.** A hard-edged patch whose borders
 follow the chart's islands implicates the per-texel lookup: the chart's UVs
 against the payload's layout. A patch shaped like the world (a shadow, an

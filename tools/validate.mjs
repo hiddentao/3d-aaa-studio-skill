@@ -6,7 +6,7 @@ import { dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-aaa-studio");
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "scene-plan",
-  "pipeline", "craft", "techniques", "errors"];
+  "pipeline", "craft", "techniques", "diagnosis", "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
   "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py",
   "read_pictures.py", "scene_record.py", "measure_picture.py", "compare_scene.py", "check_edit.py"];
@@ -142,8 +142,11 @@ check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.m
 const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
 const known = new Set(techniqueIds);
 check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
-for (const [, id] of techniquesRef.matchAll(/\b([LSARMGPWCEDNVF]\d{1,2})\b/g)) {
-  check(known.has(id), `references/techniques.md: names technique ${id}, which has no row`);
+const diagnosisRef = readFileSync(`${SKILL_DIR}/references/diagnosis.md`, "utf8");
+for (const [file, text] of [["techniques", techniquesRef], ["diagnosis", diagnosisRef]]) {
+  for (const [, id] of text.matchAll(/\b([LSARMGPWCEDNVF]\d{1,2})\b/g)) {
+    check(known.has(id), `references/${file}.md: names technique ${id}, which has no row`);
+  }
 }
 
 // --- cross-file links resolve ----------------------------------------------

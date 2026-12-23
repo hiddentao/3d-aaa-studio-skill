@@ -5,7 +5,7 @@ written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
 skills, install the `3d-aaa-studio/` directory instead. It has the
-full detail in eleven reference files and seven Blender scripts, and the agent
+full detail in twelve reference files and seven Blender scripts, and the agent
 reads each reference only when a task needs it.
 
 ## The rules
@@ -395,6 +395,14 @@ for each row at the stage it names. At parity, prove every `use` row with two
 captures, on and off, or a named check, because a misspelt or disabled effect
 gives no error, and have a separate reviewer answer the reference's
 twenty-question frame checklist for each judged view.
+
+**42. Diagnose a wrong picture before you change it.** Compare before and
+after from the same camera, enlarged, from several sides, in every lighting
+state and in motion. Ask if physics explains what you see, and measure the
+difference. Write the test that fails on the old version, vary the test
+object's size, height and angle, and report where the fault went.
+`3d-aaa-studio/references/diagnosis.md` lists the common faults of light,
+buildings, plants, water, cloth and lens with their causes.
 
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up
