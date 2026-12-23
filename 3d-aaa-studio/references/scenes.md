@@ -178,9 +178,10 @@ whole, clean and neutral-lit at high resolution.
 ## The final scene ships no stand-in
 
 The final render holds production meshes only. A proxy, a low-fidelity mesh,
-a flat class-albedo surface, a card or a billboard that survives into the
-final scene is a defect, not a placeholder: the mock-up's stand-ins are
-disposable, and every one is replaced before the scene is called finished.
+a flat class-albedo surface, or a card outside the background tier that
+survives into the final scene is a defect, not a placeholder: the mock-up's
+stand-ins are disposable, and every one is replaced before the scene is called
+finished. Leaf cards in a crown are production geometry.
 Freestanding items that a player or the camera can circle, such as lamps,
 chairs, buckets, motors and crates, are real 3D objects at every judged
 angle.

@@ -2574,11 +2574,11 @@ as a hang. Other targets keep the rules that apply to them.
 ## Stage 5: parity
 
 Before the measurements, [prove each
-technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the
-plan marks `use` with an on and an off capture. An effect that a preset or a
-misspelt option turned off leaves no error, only a flatter picture. Then a
-reviewer answers the [frame checklist](techniques.md#the-frame-checklist) for
-each judged view.
+technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the plan
+marks `use` with an on and an off capture, or its named check. An effect that a
+preset or a misspelt option turned off leaves no error, only a flatter picture.
+Then a reviewer answers the [frame checklist](techniques.md#the-frame-checklist)
+for each judged view.
 
 - Render the judged cameras at the shipped preset, headless, at a pinned
   viewport, from the frozen and baked scene.
@@ -2986,7 +2986,7 @@ and the risk.
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
 | Exposed coincident surfaces | 0 exposed coplanar or near-coplanar visible triangle pairs at the judged and play cameras, inside one model and across objects | 3 | Coplanar faces fight at every depth precision; risk: a hidden pair needs an occlusion check, not a box test; negative control: two coincident quads | synthesis |
-| Technique plan | Every technique that is core for the scene's kinds has a row with a status; every `use` row names its engine setting and has an on/off pair that differs where the row says | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
+| Technique plan | Every technique that is core for the scene's kinds has a row with a status; every `use` row names its engine setting and has an on/off pair that differs where the row says, or the named check where the technique has no off state | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
 | Frame checklist | No `no` left open in any judged view, answered by a reviewer who did not build the scene | 5 | It asks if the frame is good, where a comparison asks only if it changed; risk: `cannot tell` read as a pass; negative control: a frame with contact shadows off | synthesis |
 | Surface separation and decals | Every close surface pair is separated by more than the depth precision of the worst supported path, or biased; blended decals write no depth | 2, 3 | A thin gap resolves on the best path and fails on the worst; risk: depth bias is set when the material is created; negative control: a coplanar decal | synthesis |
 | Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing; the audit passes before the clay placement signature | 1, 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |

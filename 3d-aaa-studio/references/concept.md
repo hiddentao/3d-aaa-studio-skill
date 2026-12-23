@@ -101,8 +101,9 @@ light.
 - **Show the air, the ground joins and the weather.** Ask for haze with
   distance, soft shadow edges, damp or dust where the place has it, and
   plants or stones at the foot of walls. The
-  [technique plan](techniques.md#the-technique-plan) is read from this
-  picture, so what it leaves out is planned by nobody.
+  [technique plan](techniques.md#the-technique-plan) starts from the scene's
+  kinds, but it adds no item that this picture lacks without the author's
+  decision.
 - **Keep the use consistent across the set.** One room has one level of
   tidiness and one set of marks; a suddenly spotless view does not belong to
   the same place.

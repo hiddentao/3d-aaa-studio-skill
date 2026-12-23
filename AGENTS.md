@@ -384,16 +384,17 @@ until the test passes.
 
 **41. Give every scene a technique plan before the mock-up.** Name the scene's
 kinds (interior, outdoor, night, plants, water, cloth, far, moving sun, fast,
-people). `3d-aaa-studio/references/techniques.md` lists every rendering
-technique with the kinds that make it core. Give each core technique a row in
+people). `3d-aaa-studio/references/techniques.md` lists the main rendering
+techniques with the kinds that make it core. Give each core technique a row in
 the scene plan: `use` with its engine setting, read from the engine's current
-documentation; `fallback` with its substitute; or `leave out` with a reason
-from the scene. Over the frame budget, lower a technique's resolution,
-distance or count before you drop it; dropping a core one is the author's
-recorded decision. Prepare the art for each row at the stage it names. At
-parity, prove every `use` row with two captures, on and off, because a
-misspelt or disabled effect gives no error, and have a separate reviewer
-answer the reference's twenty-question frame checklist for each judged view.
+documentation; `fallback` with its substitute; or `leave out` with a reason from
+the scene. A row adds no item that the pictures lack. Over the frame budget,
+lower a technique's resolution, distance or count before you drop it; dropping
+one that the scene does show is the author's recorded decision. Prepare the art
+for each row at the stage it names. At parity, prove every `use` row with two
+captures, on and off, or a named check, because a misspelt or disabled effect
+gives no error, and have a separate reviewer answer the reference's
+twenty-question frame checklist for each judged view.
 
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up

@@ -682,8 +682,8 @@ Source: scene-record.json; scene_record.py generates every marked block
 <!-- scene-record:provenance -->
 <!-- /scene-record:provenance -->
 11. Technique plan: scene kinds, then id | technique | status (use, fallback,
-    leave out) | setting or substitute | what the art must carry | stage |
-    on/off proof
+    leave out) | setting, substitute or reason | devices and loss | what the
+    art must carry | stage | proof
 ```
 
 `scene_record.py build` fills each pair of markers with its table. The items
