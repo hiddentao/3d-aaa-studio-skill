@@ -227,7 +227,7 @@ never failed is not a gate.
 | Stage | What comes out | What it gates |
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
-| 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
+| 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, the technique plan, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
 | 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
@@ -292,6 +292,12 @@ zones. [concept](concept.md#show-the-place-in-use) has the concept rules and
 [dress the room](#dress-the-room) has the placement rules.
 
 ## Stage 0: mood art and cameras
+
+**Name the scene's kinds first,** and read
+[when each technique is decided](techniques.md#when-each-technique-is-decided).
+Ask the picture model for the haze, the wet marks, the plants, the water and
+the cloth that the scene will have. A concept without them sets a target that
+the finished techniques then miss.
 
 The studio practice for reviews, references and automated checks is in
 [craft](craft.md#reviews-references-and-automated-checks).
@@ -501,6 +507,9 @@ holds the method, the plan template and the review loop; the rules are:
   views conflict, say which view governs and why; list hidden sides with
   their label, items kept or cut with reasons, and numbered questions for
   the author. Never substitute a guess or an approximate number.
+- **Plan the rendering techniques with the contents.** The plan holds a
+  [technique plan](techniques.md#the-technique-plan), and no mock-up starts
+  while a technique that is core for the scene has no row.
 - **Exact specification and exact inventory of the plan.** The scene plan is
   an exact inventory and specification of everything in the scene under the
   hard rule in
@@ -1647,6 +1656,9 @@ waits for a staged item.
 
 ## Stage 2: materials
 
+Read the technique plan's surface, ground and plant rows first. They say
+which masks, thickness, height and porosity data each material must carry.
+
 The craft for this stage is in [craft](craft.md#materials-in-practice), with
 texel density in practice and the detail maps.
 
@@ -1880,6 +1892,10 @@ cloth flat or a stone waxy is a defect even when it costs less.
   as accepted.
 
 ## Stage 3: models and dressing
+
+Read the technique plan's plant, water, cloth, particle and distance rows
+first. They say which models need wind weights, bent normals, pinned edges,
+ground joins or far levels, and these are cheap only while a model is made.
 
 The craft for this stage is in [craft](craft.md): kits, trims and tiling;
 layers, blends and decals; levels of detail and bevels; and dressing a room.
@@ -2557,6 +2573,14 @@ as a hang. Other targets keep the rules that apply to them.
 
 ## Stage 5: parity
 
+Turn on the finish that the technique plan names (bloom, grade, sharpening and
+lens), neutral until now. Before the measurements, [prove each
+technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the plan
+marks `use` with an on and an off capture, or its named check. An effect that a
+preset or a misspelt option turned off leaves no error, only a flatter picture.
+Then a reviewer answers the [frame checklist](techniques.md#the-frame-checklist)
+for each judged view.
+
 - Render the judged cameras at the shipped preset, headless, at a pinned
   viewport, from the frozen and baked scene.
 - **Draw the judged frames on the real GPU.** A headless browser defaults to
@@ -2648,16 +2672,16 @@ not inferred from boxes.
 The concept comparison does not catch a stand-in that survived, or an item
 that broke while it was rebuilt. Before the final targets are painted, put the
 approved mock-up frame and the final frame from the same camera side by side
-and go item by item: presence at the approved size and place, production
-finish (no flat-shaded or class-albedo surface, no proxy or card), no
-interpenetration, hung items square on their mounts from two angles, real
-geometry for every freestanding item at every judged angle, light on every
-item in a lit pool, reserved spaces free of wear, no holes or black triangles,
-the focal surface's own light even across it, and every object able to exist
-where it stands (supported, oriented under gravity and its mount, clear of
-and scaled against its neighbours, lit and shadowed as it would be there).
-A failure returns that group to the mock-up stage for a fresh approval; it
-is a production defect, never a design change.
+and go item by item: presence at the approved size and place, production finish
+(no flat-shaded or class-albedo surface, no proxy, no card outside the
+background and backdrop tiers), no interpenetration, hung items square on their
+mounts from two angles, real geometry for every freestanding item at every
+judged angle, light on every item in a lit pool, reserved spaces free of wear,
+no holes or black triangles, the focal surface's own light even across it, and
+every object able to exist where it stands (supported, oriented under gravity
+and its mount, clear of and scaled against its neighbours, lit and shadowed as
+it would be there). A failure returns that group to the mock-up stage for a
+fresh approval; it is a production defect, never a design change.
 [scenes](scenes.md#the-mock-up-to-final-parity-check) holds the checklist and
 the record.
 
@@ -2701,6 +2725,9 @@ things by guesswork is what costs the most time.
 
 Then fix the earliest cause that fails and measure again. Fixing a later cause
 first hides the error and wastes the work.
+
+[diagnosis](diagnosis.md) lists what the common faults look like and what
+causes each one.
 
 **The shape of a patch names its cause.** A hard-edged patch whose borders
 follow the chart's islands implicates the per-texel lookup: the chart's UVs
@@ -2963,6 +2990,8 @@ and the risk.
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
 | Exposed coincident surfaces | 0 exposed coplanar or near-coplanar visible triangle pairs at the judged and play cameras, inside one model and across objects | 3 | Coplanar faces fight at every depth precision; risk: a hidden pair needs an occlusion check, not a box test; negative control: two coincident quads | synthesis |
+| Technique plan | Every technique that is core for the scene's kinds has a row with a status; every `use` row names its engine setting and has an on/off pair that differs where the row says, or the named check where the technique has no off state | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
+| Frame checklist | No `no` left open in any judged view, answered by a reviewer who did not build the scene | 5 | It asks if the frame is good, where a comparison asks only if it changed; risk: `cannot tell` read as a pass; negative control: a frame with contact shadows off | synthesis |
 | Surface separation and decals | Every close surface pair is separated by more than the depth precision of the worst supported path, or biased; blended decals write no depth | 2, 3 | A thin gap resolves on the best path and fails on the worst; risk: depth bias is set when the material is created; negative control: a coplanar decal | synthesis |
 | Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing; the audit passes before the clay placement signature | 1, 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |
 | Inventory | 0 rows missing; every present row's apparent size within half to twice the concept's | 3, 5 | A starting value; risk: a generated concept may overfill | synthesis |
@@ -2983,7 +3012,7 @@ and the risk.
 | Metric contract | The golden values reproduced within 1%; a stored report re-measures within 1% | all | One definition per number; risk: none | synthesis |
 | Clipped highlights | Under 0.5% of pixels, leaving out fixtures and sky | 6 | A starting value; risk: a bright scene may want more | synthesis |
 | Post effects | Vignette 0.5 stop or less at the corner on flat grey; colour fringe 1 px or less at the corner at 1080p; grain 2 sRGB codes RMS or less at mid-grey | 6 | Engine sliders do not transfer, so the effect is measured; risk: these are taste, made measurable | synthesis |
-| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 1, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
+| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 1, 5, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
 | Blind test panel | At least 15 observers for a formal result, none of whom worked on the scene; fewer is informal | 6 | ITU-R BT.500, a television method used here by analogy | primary |
 | Blind test result | Pooled d prime 0.5 or less, with the upper 95% bound 1.0 or less | 6 | Chance alone fails one of three guessing artists 87.5% of the time; risk: observers who know the scene are biased | synthesis |
 

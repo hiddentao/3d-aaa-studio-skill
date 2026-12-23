@@ -1,6 +1,6 @@
 ---
 name: 3d-aaa-studio
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size low-fidelity mock-up lit by planned fixtures and signed by the author, then materials, models, a frozen bake, parity and final targets. Realism is light first, and use alongside it: no constant ambient term, motivated sources, a fixed exposure, one regime per prop; clutter and wear at the level the story supports. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures, and choose the rendering techniques that give a scene its AAA look. An image model makes the concept art, Tripo3D the base mesh, Blender the finish, and the engine draws it. For a scene it fixes the order (mood art, scene plan with a technique plan, a mock-up signed for placement and light, materials, models, bake, parity, final targets) and lists the techniques to plan for: bounce light, soft and contact shadows, sky, haze and volumetric light, reflections, full map sets, wetness, ground joins, plants, water, cloth, particles, levels of detail, lens, exposure and grade. Use to design, light, build or review a 3D scene, room, landscape or environment; when a scene looks flat, fake or not AAA; for a 3D model, prop, character or building from text, concept art or a photo; for fixing, baking, LODs or export; or for Tripo3D, tripo-cli, tripo-mcp, Tripo Bridge or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/3d-aaa-studio-skill
@@ -26,8 +26,8 @@ builds each stage; an adversarial reviewer that did not build it judges it.
 only three costly steps wait for the author's signature: a paid run, a
 production bake and a final target.
 
-0. **Mood art and cameras.** A few mood and colour-key pictures, never
-   geometry. Fit each to a real judged camera and record its lens and heading.
+0. **Mood art, cameras, scene plan.** Mood and colour-key pictures, never
+   geometry, each fitted to a judged camera; then the signed scene plan.
 1. **The mock-up review.** For any scene with a shell, or with items whose sizes
    or places the author has not confirmed at true size, a true-size mock-up
    from the one placement registry with two sign-offs. First the clay
@@ -65,15 +65,29 @@ production bake and a final target.
    to the material UV set, and check the bake scene's shadow flags and light
    ranges, before tracing light
    ([pipeline](references/pipeline.md#bake-correctness)).
-5. **Parity.** Measure the render against the concept on matched framing, and
-   fix the gaps in the scene, never in a picture.
+5. **Parity.** Measure the render against the concept on matched framing. Fix
+   the scene, never the picture; see [diagnosis](references/diagnosis.md).
 6. **Final targets and verification.** Paint each target from the parity
-   render for finish only, have the author sign it, and store the frames and
-   numbers.
+   render, have the author sign it, and store the frames and numbers.
 
 [craft](references/craft.md) holds the studio practice under each stage, and
 [pipeline](references/pipeline.md#the-order-of-work) gives each stage's
 output, gate and numbers, and one table of thresholds with the source of each.
+
+**Every scene gets a technique plan.** A forgotten technique shows only after
+the art that needed it is paid for. Before the mock-up:
+
+1. Name the scene's kinds: interior, outdoor, night, plants, water, cloth,
+   far, moving sun, fast, people.
+2. Open [techniques](references/techniques.md#the-technique-plan) and give
+   every technique that is core for those kinds a row: `use` with its engine
+   setting, `fallback` with its substitute, or `leave out` with a reason from
+   the scene. Cost alone is no reason: make it cheaper first.
+3. Read each setting in the engine's current documentation, never from
+   memory, and prepare the art for it at the stage that the row names.
+4. At parity, prove each `use` row with an on and an off capture or its named
+   check; then a separate reviewer answers the
+   [frame checklist](references/techniques.md#the-frame-checklist).
 
 **Exact scene plan (hard, unviolable rule):** exact rows, no skipping, no
 approximations, no size limit, no change log in it. Read, measure and compare
@@ -107,14 +121,10 @@ none, and clutter stays out of the reserved zones.
 [pipeline](references/pipeline.md#realism-is-also-use) carry the rules.
 
 **Make one dressed picture, then rotate it.** When a scene needs several
-concept views, dress one picture fully and derive the others from it with a
-multi-angle model, not from the brief. fal.ai hosts these, for example
-`fal-ai/qwen-image-edit-2511-multiple-angles`, with azimuth, elevation and
-zoom controls. A rotation keeps the props, places and light consistent;
-correct the source first, because its mistakes repeat in every view. Review
-each output for invented, moved or lost items, and use the rotations as
-concept art, never as geometry.
-[concept](references/concept.md#one-dressed-picture-many-views) has the method.
+concept views, dress one fully and derive the others with a multi-angle model
+such as `fal-ai/qwen-image-edit-2511-multiple-angles`, not from the brief.
+Correct the source first, because its mistakes repeat, and use the rotations
+as concept art ([method](references/concept.md#one-dressed-picture-many-views)).
 
 **Choose each material's route by its surface class.** Natural, irregular
 surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start
@@ -143,28 +153,16 @@ each item with its asset id or missing and its apparent size; a library model
 or out-of-frame item is missing. Fix the largest gap in order (framing, light,
 content, materials, post), then redraw until nothing moves.
 
-**Five changes do not help:** more polygons or larger textures everywhere;
-repainting targets before parity or the concept; tuning fill, light map
-strength, exposure or post sliders for a mean; chasing object count; small
-blind tests or whole-frame scores. See
-[pipeline](references/pipeline.md#what-does-not-help).
+**[Five changes do not help](references/pipeline.md#what-does-not-help):** more
+polygons or larger textures everywhere; repainting targets before parity;
+tuning sliders for a mean; chasing object count; small blind tests.
 
 **Place by the signed table, then check it.** Record each item's position,
-yaw, pitch, scale, support, contact and gaps, and check its size, facing,
-order and alignment from every judged camera; an item turned, scaled or
-offset wrongly counts as missing. Keep every item out of the zones others
-own: player bays, camera paths, hanging fixtures, door swings, fixture
-extents and sight lines. A reviewer who placed nothing re-derives every
-transform.
-[pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
-the zones and the table.
-
-**Test a stand-in's real bounds, not only its anchor.** Measure each placed
-mesh's world box from its geometry and transforms; check it against the walls,
-the floor and every reserved zone; declare each wall item's mount face and
-allowed recess. An anchor test passes a wide item whose box crosses a line, so
-test the box.
-[pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one).
+yaw, pitch, scale, support, contact and gaps, and check them from every judged
+camera; an item turned, scaled or offset wrongly counts as missing. Test each
+placed mesh's real world box, never only its anchor, against walls, floor and
+reserved zones. A reviewer who placed nothing re-derives every transform.
+[pipeline](references/pipeline.md#reserve-the-zones-something-else-owns).
 
 **For a browser, ship compressed, counted parts inside a budget.** Keep a small
 metadata file with binary payloads beside it, never base64 inside JSON. Repack
@@ -184,14 +182,16 @@ One model from setup to a finished GLB; open references only as needed.
 | Reference | Open it when you are | Lines |
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
-| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 229 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 368 |
+| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 239 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 369 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 705 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its eight stages: mood art, the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3041 |
+| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 714 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3070 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
+| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the scenes that need it, the art it needs and how it fails; the technique plan, the on/off proof and the frame checklist | 517 |
+| [diagnosis](references/diagnosis.md) | looking at a frame that seems wrong, accepting a picture, or proving a rendering fix: common faults of light, buildings, ground, plants, water, cloth and lens with their causes, and the habits that keep a fix from moving the fault | 226 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The seven scripts this file runs are in `tools/` beside it. Below,
@@ -280,20 +280,20 @@ feed a crop or the scene to Tripo3D, and never run a paid item before the
 mock-up and its references are approved. [scenes](references/scenes.md) has
 the tiers, inventory, measuring and drawing.
 
-**The final scene ships production meshes only.** No proxy, low-fidelity
-mesh, flat class-albedo surface, card or impostor survives into the final
-render, and a freestanding item the camera can circle is real geometry at
-every judged angle. For a scene meant to resemble real life, judge each
-object in its real place: supported or hung by something that can hold it,
-oriented as gravity and its mount take it, clear of and scaled against its
-neighbours, lit and shadowed as it would be there, at the place the author
-approved on the region and full-scene mock-ups. Before the scene is finished,
-run the mock-up-to-final parity check: the approved mock-up frame and the
-final frame from the same camera, judged item by item on presence, approved
-place, finish, overlap, hanging square, real geometry, light, reserved
-spaces, missing faces and the focal surface's even light.
-[scenes](references/scenes.md#the-mock-up-to-final-parity-check) holds the
-checks.
+**The final scene ships production meshes only.** No proxy, low-fidelity mesh or
+flat class-albedo surface survives into the final render. A card or impostor
+stays only on the background or backdrop tier, where no judged camera sees that
+it is flat; an item the camera can circle is real geometry at every angle. For a
+scene meant to resemble real life, judge each object in its real place:
+supported or hung by something that can hold it, oriented as gravity and its
+mount take it, clear of and scaled against its neighbours, lit and shadowed as
+it would be there, at the place the author approved on the region and full-scene
+mock-ups. Before the scene is finished, run the mock-up-to-final parity check:
+the approved mock-up frame and the final frame from the same camera, judged item
+by item on presence, approved place, finish, overlap, hanging square, real
+geometry, light, reserved spaces, missing faces and the focal surface's even
+light ([checks](references/scenes.md#the-mock-up-to-final-parity-check)).
+
 ## 4. Make the concept art
 
 The concept is the design target. The human gives it, or you make two to four

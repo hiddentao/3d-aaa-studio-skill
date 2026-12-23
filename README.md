@@ -6,6 +6,10 @@ makes the concept art and reference views, [Tripo3D](https://www.tripo3d.ai)
 makes the base mesh, [Blender](https://www.blender.org) does every refinement,
 and the target engine draws the result.
 
+It also lists the rendering techniques behind an AAA look and makes the agent
+plan for them, so that light, air, ground, plants, water and the final image
+get the same care as the models.
+
 Use it for a prop, character, building or environment made from text, concept
 art or a photo, and for Tripo3D setup, repair, baking, levels of detail, GLB
 export and scene parity. It needs a coding agent on the machine that runs
@@ -44,7 +48,10 @@ Blender and the Tripo3D CLI.
    neighbours, materials and display detail, clusters, per-state lighting and
    shadow evidence, and open questions. A separate reviewer attacks the plan
    over rounds, with a soft cap of ten before the author rules on open
-   findings. No stand-in is built until the plan is signed.
+   findings. The plan also holds the technique plan: which rendering
+   techniques the scene needs, such as bounce light, soft shadows, haze,
+   ground joins, wind and local exposure, and the engine setting for each. No
+   stand-in is built until the plan is signed.
 2. **The mock-up review.** A true-size, low-fidelity mock-up from the signed
    plan and the one placement registry. An independent reviewer fails it
    against the concept pictures for structure, items and relative placement
@@ -58,7 +65,8 @@ Blender and the Tripo3D CLI.
 5. **Freeze and production bake.** Freeze the shell, the light-mapped props and
    the light geometry, then bake and record the hashes of the sources.
 6. **Parity.** Measure the render against the concept on matched framing, and
-   fix the scene rather than the picture.
+   fix the scene rather than the picture. Prove each planned technique with an
+   on and an off capture, because a disabled effect gives no error.
 7. **Final targets and verification.** Paint each target from the parity render
    for finish only, sign it, and store the frames and numbers.
 
@@ -162,6 +170,8 @@ both jobs. Open a reference only when needed.
 | [blender](3d-aaa-studio/references/blender.md) | fix a model, compare it with the views, bake a game mesh, export for a web engine, or use live Blender |
 | [pipeline](3d-aaa-studio/references/pipeline.md) | build a scene in seven stages, spend triangles and textures by role, set the first-frame budget, or look up a gate and its source |
 | [craft](3d-aaa-studio/references/craft.md) | need the studio practice under a scene stage |
+| [techniques](3d-aaa-studio/references/techniques.md) | plan a scene's rendering, find why a scene does not look AAA, or check a finished frame |
+| [diagnosis](3d-aaa-studio/references/diagnosis.md) | see something wrong in a frame, or need to prove a rendering fix |
 | [errors](3d-aaa-studio/references/errors.md) | read a failed command's exit code or a script error |
 
 `3d-aaa-studio/tools/` holds eight Blender scripts:

@@ -5,7 +5,7 @@ written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
 skills, install the `3d-aaa-studio/` directory instead. It has the
-full detail in ten reference files and seven Blender scripts, and the agent
+full detail in twelve reference files and seven Blender scripts, and the agent
 reads each reference only when a task needs it.
 
 ## The rules
@@ -381,6 +381,28 @@ before the reviewer opens the plan, registry or build, and counts only when
 the work changed or the crops or angle are new. A finding names its
 measurement, tolerance and pass test; a partly fixed finding stays open
 until the test passes.
+
+**41. Give every scene a technique plan before the mock-up.** Name the scene's
+kinds (interior, outdoor, night, plants, water, cloth, far, moving sun, fast,
+people). `3d-aaa-studio/references/techniques.md` lists the main rendering
+techniques with the kinds that make them core. Give each core technique a row in
+the scene plan: `use` with its engine setting, read from the engine's current
+documentation; `fallback` with its substitute; or `leave out` with a reason from
+the scene. A row adds no item that the pictures lack. Over the frame budget,
+lower a technique's resolution, distance or count before you drop it; dropping
+one that the scene does show is the author's recorded decision. Prepare the art
+for each row at the stage it names. At parity, prove every `use` row with two
+captures, on and off, or a named check, because a misspelt or disabled effect
+gives no error, and have a separate reviewer answer the reference's
+twenty-question frame checklist for each judged view.
+
+**42. Diagnose a wrong picture before you change it.** Compare before and
+after from the same camera, enlarged, from several sides, in every lighting
+state and in motion. Ask if physics explains what you see, and measure the
+difference. Set a check that the old version fails, vary the test
+object's size, height and angle, and report where the fault went.
+`3d-aaa-studio/references/diagnosis.md` lists the common faults of light,
+buildings, plants, water, cloth and lens with their causes.
 
 **Across every review gate, use multiple rounds and a team of independent
 sub-agents.** Concept acceptance, reference views, the scene plan, mock-up

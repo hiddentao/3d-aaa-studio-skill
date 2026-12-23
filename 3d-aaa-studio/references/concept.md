@@ -78,6 +78,10 @@ have a `t_pose` template that puts a figure into that pose.
 
 ### Show the place in use
 
+**Check a sign, flag, statue or symbol before it enters the picture.** Know
+what it means and if its place and use are respectful, or use a plain invented
+design.
+
 A concept for a single prop shows the object. A concept for a scene shows the
 place being used, because the eye reads realism from use as well as from
 light.
@@ -98,6 +102,12 @@ light.
 - **Carry every use item into the asset list.** The concept's clutter is
   built, carded or recorded as cut. A clean mock-up that drops it without a
   note is a different room.
+- **Show the air, the ground joins and the weather.** Ask for haze with
+  distance, soft shadow edges, damp or dust where the place has it, and
+  plants or stones at the foot of walls. The
+  [technique plan](techniques.md#the-technique-plan) starts from the scene's
+  kinds, but it adds no item that this picture lacks without the author's
+  decision.
 - **Keep the use consistent across the set.** One room has one level of
   tidiness and one set of marks; a suddenly spotless view does not belong to
   the same place.
