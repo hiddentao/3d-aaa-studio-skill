@@ -132,11 +132,12 @@ for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overr
 // --- the technique catalogue: its rules, unique ids, and no reference to a
 // technique that is not in it ------------------------------------------------
 const techniquesRef = readFileSync(`${SKILL_DIR}/references/techniques.md`, "utf8");
-const TECHNIQUE_STATUSES = ["`use`", "`engine lacks it`", "`platform lacks it`", "`leave out`", "`author's no`"];
+const TECHNIQUE_STATUSES = ["use", "engine lacks it", "platform lacks it", "leave out", "author's no"];
 for (const needed of ["The technique plan", "no technique in this file is optional",
   "`leave out` has one valid reason: nothing to act on", "Switch off only at run time",
   "The scene ships with every planned technique on", "Lower before you switch off", "Measure on the device",
-  "never from memory", "with the technique on and then off", "The frame checklist", ...TECHNIQUE_STATUSES]) {
+  "never from memory", "with the technique on and then off", "The frame checklist",
+  "in hardware or in software", "blocks the final gate", "never proposes `author's no` for cost, time or speed"]) {
   check(techniquesRef.replace(/\s+/g, " ").includes(needed), `references/techniques.md is missing the technique plan item "${needed}"`);
 }
 check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.md: the technique plan is not one of the plan's parts");
@@ -144,18 +145,27 @@ check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.m
 const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
 const known = new Set(techniqueIds);
 check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
-// A technique is called for by a subject. A cell that calls one optional lets
-// an agent drop it, and an empty cell leaves the plan's author to guess.
+// A technique is called for by a subject. A row that calls it optional, or a
+// cell that weighs its cost, lets an agent drop it, and a cell with no words
+// leaves the plan's author to guess.
 for (const [row, id] of techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|.*$/gm)) {
   const cells = row.split("|").slice(1, -1).map((c) => c.trim());
-  check(cells.length === 6 && cells.every(Boolean), `references/techniques.md: technique ${id} needs six filled cells`);
-  check(!/\boption(al)?\b/i.test(cells[3] ?? ""), `references/techniques.md: technique ${id} is marked as an option`);
+  check(cells.length === 6 && cells.every((c) => /[a-z]/i.test(c)), `references/techniques.md: technique ${id} needs six cells with words in them`);
+  check(!/\boption(al)?\b/i.test(row), `references/techniques.md: technique ${id} is marked as an option`);
+  check(!/\b(budgets?|costs?|cheap(er)?|expensive|afford\w*|performance|frame rate|possible)\b/i.test(cells[3] ?? ""),
+    `references/techniques.md: technique ${id} has a "Core for" cell that weighs cost`);
 }
-// The plan's states are named in three files, and they must be the same ones.
-for (const status of TECHNIQUE_STATUSES) {
-  const plain = status.replaceAll("`", "");
-  check(scenePlanRef.replace(/\s+/g, " ").includes(plain), `references/scene-plan.md: the template lacks the technique status "${plain}"`);
-  check(readFileSync(`${root}/AGENTS.md`, "utf8").includes(status), `AGENTS.md: rule 41 lacks the technique status "${plain}"`);
+// The plan's states are listed in three files. Each list is read from its own
+// place and must hold exactly the same states.
+const agentsRule = readFileSync(`${root}/AGENTS.md`, "utf8").match(/^\*\*41\. [\s\S]*?(?=^\*\*42\. )/m)?.[0] ?? "";
+const statusLists = {
+  "references/techniques.md": [...(techniquesRef.match(/^\| Status \|[\s\S]*?\n\n/m)?.[0] ?? "").matchAll(/^\| `([^`]+)` \|/gm)].map((m) => m[1]),
+  "references/scene-plan.md": (scenePlanRef.match(/\|\s+status \(([^)]*)\)/)?.[1] ?? "").split(",").map((s) => s.trim().replace(/\s+/g, " ")),
+  "AGENTS.md rule 41": [...agentsRule.matchAll(/`([^`]+)`/g)].map((m) => m[1].replace(/\s+/g, " ")).filter((s) => !s.includes("/")),
+};
+const sameStates = (list) => [...new Set(list)].sort().join("|") === [...TECHNIQUE_STATUSES].sort().join("|");
+for (const [file, list] of Object.entries(statusLists)) {
+  check(sameStates(list), `${file}: lists the technique statuses "${list.join(", ")}", they are "${TECHNIQUE_STATUSES.join(", ")}"`);
 }
 const diagnosisRef = readFileSync(`${SKILL_DIR}/references/diagnosis.md`, "utf8");
 for (const [file, text] of [["techniques", techniquesRef], ["diagnosis", diagnosisRef]]) {
@@ -273,6 +283,17 @@ if (gates) {
         `pipeline.md: gate "${c[0]}" has Source "${c[col] ?? ""}"; use primary, practitioner or synthesis`);
       check(!!c[basis], `pipeline.md: gate "${c[0]}" gives no basis`);
     }
+  }
+}
+
+// --- no file calls a technique optional ------------------------------------
+// The rule has one home, and a sentence elsewhere that softens it undoes it.
+for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
+  ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
+  for (const sentence of text.replace(/\s+/g, " ").split(/(?<=[.:;!?])\*{0,2} /)) {
+    if (!/\btechniques?\b/i.test(sentence) || !/\boptional\b/i.test(sentence)) continue;
+    check(/\b(no|none|never|not)\b/i.test(sentence) || /marks a technique as optional/.test(sentence),
+      `${file}: calls a technique optional: "${sentence.slice(0, 80)}"`);
   }
 }
 
