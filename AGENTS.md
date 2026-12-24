@@ -355,16 +355,15 @@ disagreement, and the other pictures only supply what the master cannot
 show. `scene-plan.md` in the skill's
 references holds the method, template and review protocol.
 
-**39. Read pictures with the newest Astra model through Codex.** Astra reads
-the pictures for the plan. In the mock-up review it checks each render
-against the concept picture first, without seeing the plan, and then against
-the scene plan. A separate reviewer agent, on the session model or another
-model, reads the plan and reviews the mock-up.
-Run Astra through `tools/read_pictures.py`. It checks that `codex` is
-installed and signed in and lists an Astra model, and takes the newest one;
-do not hard-code a version or rely on the default model. If a check or a run
-fails, stop, tell the author which one failed and ask how to proceed. Never
-switch to another model silently.
+**39. Read pictures with the newest Astra model through Codex.** Astra reads the
+pictures for the plan. In the mock-up review it checks each render against the
+concept picture first, without seeing the plan, and then against the scene plan.
+A separate reviewer agent, on its own or another model, reads the plan and
+reviews the mock-up. Run Astra through `tools/read_pictures.py`. It checks that
+`codex` is installed and signed in and lists an Astra model, and takes the
+newest one; do not hard-code a version or rely on the default model. If a check
+or a run fails, stop, tell the author which one failed and ask how to proceed.
+Never switch to another model silently.
 
 **40. Pass the readiness checks before a fidelity round.** One structured
 scene record generates the plan tables, registry and builder input through

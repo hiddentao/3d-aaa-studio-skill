@@ -219,7 +219,7 @@ scatter with its exact area, density, size range and seed.
   `parts`, `connects`, `box`, `visibility` and `confidence`; carry them into
   the plan rows. The planner inventory is the source of the placement census
   and item rows; the reviewer inventory is written independently from the
-  same grid crops, as a separate agent (session model or another model),
+  same grid crops, as a separate agent (on its own or another model),
   before the reviewer reads any plan row.
 - **Measure the picture.** With the inventory complete, measure the master
   instead of judging distances by eye. Give one real length that the author

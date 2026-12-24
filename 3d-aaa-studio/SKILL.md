@@ -189,7 +189,7 @@ One model from setup to a finished GLB; open references only as needed.
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
 | [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 238 |
-| [scenes](references/scenes.md) | making the items of a scene, such as a street, a workshop or a canyon camp, from one scene concept | 367 |
+| [scenes](references/scenes.md) | making the items of a scene, such as a street, a workshop or a canyon camp, from one scene concept | 368 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 384 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 236 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to an engine, or working in a live Blender | 468 |

@@ -231,11 +231,12 @@ through the approved mock-up and mark each check pass or fail:
 5. No freestanding item is a card or impostor at any judged angle.
 6. Every item in a lit pool reads as lit, and any item left dark has the
    design's reason recorded.
-7. The reserved spaces, such as empty display spaces, waiting areas, the
-   play zones and any area the author reserves, carry no wear, dirt or decal.
-   Every display space, such as a shop window, a lit niche or a product
-   plinth, has its own visible light and its pool. A display space that the
-   light plan marks as lit and that stands dark is a defect, not a mood.
+7. The reserved spaces, such as empty display spaces, waiting areas, the play
+   zones and any area the author reserves, carry no wear, dirt or decal. Every
+   display space, such as a shop window, a lit niche or a product plinth, has
+   its own light, visible or explained by the scene, and its pool. A display
+   space that the light plan marks as lit and that stands dark is a defect, not
+   a mood.
 8. No black triangle, hole or flipped face is visible.
 9. The focal surface's own light matches its signed rig and is even across it.
 10. Each object can exist as drawn where it stands: supported, oriented by

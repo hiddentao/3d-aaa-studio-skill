@@ -7,8 +7,8 @@ make and to check. So make the pictures first, have a separate reviewer try
 to fail each one against the target, and pay for a run only on pictures that
 passed.
 
-Expect to reject most candidates: about one in eight passes a strict reviewer.
-Models made from passed pictures seldom need a second run for their shape.
+Expect a strict reviewer to reject most candidates. Models made from passed
+pictures seldom need a second run for their shape.
 
 Sections:
 

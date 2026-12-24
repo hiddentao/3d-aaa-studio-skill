@@ -320,11 +320,11 @@ Sections:
   be essential" in a dark corner (Arkane); "we don't reduce detail so much as
   focus it" (Boss Key). Keep calm areas beside busy ones; one practitioner
   aims for about 70% rest and 30% detail.
-- **Give every side a large anchor:** each wall of a room, each front of a
-  street, each bank of a river. Keep each side's dressed length within
-  about 15 percentage points of the concept's, or write the reason for the
-  cut; a generated concept can overfill, so its share is not always one to
-  copy.
+- **Give every side that the concept dresses a large anchor:** each wall of a
+  room, each front of a street, each bank of a river. Keep each side's dressed
+  length within about 15 percentage points of the concept's, or write the reason
+  for the cut; a generated concept can overfill, so its share is not always one
+  to copy.
 - **Rotate and offset by hand.** "Place one rock, then duplicate, shrink,
   rotate, and slightly offset... and repeat", in an asymmetric, fractal
   structure (The Level Design Book).

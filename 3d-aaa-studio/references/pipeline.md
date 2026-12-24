@@ -728,12 +728,12 @@ A first frame that misses its budget is usually waiting on bytes, not on
 triangles. Measure the declared first view before cutting it: its download on
 the wire, its resident texels, and the upload and transcode time under the
 target device's processor and network. The wire bytes compress, so count what
-crosses the socket, not what sits on disk. In a scene with baked light, texture
-bytes are typically about nine tenths of the first-view download and of the
-upload, the light map is the largest single file, and the models' geometry is
-about one tenth; mesh simplification then cuts the GPU's triangle and pipeline
-cost, not the wait. A scene of dense foliage or terrain can differ, so measure.
-Cut in this order:
+crosses the socket, not what sits on disk. In a scene with baked light, as a
+rough guide, texture bytes are most of the first-view download and of the
+upload, the light map is the largest single file, and the models' geometry is a
+small part; mesh simplification then cuts the GPU's triangle and pipeline cost,
+not the wait. A scene of dense foliage or terrain can differ, so measure. Cut in
+this order:
 
 1. **Texture bytes.** The [per-class
    caps](#spend-triangles-and-textures-by-role) first, then shared materials
@@ -1984,9 +1984,9 @@ page only after both tests leave the texture as the cause.
   cannot derive (Bethesda, Naughty Dog: "Nothing is random, and everything must
   have a purpose or a cause").
 - **Big, then medium, then small, in clusters, from the focal object outward.**
-  Give each side of the scene one large anchor first, then a few medium pieces,
-  then small items in clusters with clear floor between them. Repeat
-  irregularly, and keep calm areas beside busy ones.
+  Give each side that the concept dresses one large anchor first, then a few
+  medium pieces, then small items in clusters with clear floor between them.
+  Repeat irregularly, and keep calm areas beside busy ones.
 - **Measure clearances as widths in metres,** taken from the play metrics.
 - **Place decals by purpose:** one wear or grime decal for each contact zone,
   such as a door sill, a kerb, a wheel track, or the ground around legs. No
@@ -3013,7 +3013,7 @@ and the risk.
 | Sampler filtering | Every texture slot uses linear magnification and linear mip filtering, with anisotropy requested on surfaces seen at a slant | 2 | Nearest magnification shows texel edges and non-mipmapped minification shimmers; risk: the anisotropy cap varies by device preset; negative control: nearest or non-mipmapped sampler | synthesis |
 | Levels of detail in a small space | The full mesh plus one level at half the triangles, only for props of 5,000 triangles or more, switched by screen size; no impostors | 3 | Engines switch by screen size, and nothing there is far; a landscape or street needs the whole range; risk: a pop on slow camera moves, so cross-fade | synthesis |
 | Bevel width | At least 2 screen pixels at the nearest normal distance | 3 | Below that the highlight on the edge vanishes; risk: thin triangles cost GPU time, so bevel trims in the normal map | synthesis |
-| Dressing of each side | Every side of the scene (a wall, a street front, a bank) has a large anchor; each side's dressed length within about 15 percentage points of the concept's, or a written reason | 3 | A side without an anchor reads undressed; risk: a generated concept can overfill | synthesis |
+| Dressing of each side | Every side that the concept dresses (a wall, a street front, a bank) has a large anchor; each side's dressed length within about 15 percentage points of the concept's, or a written reason | 3 | A side without an anchor reads undressed; risk: a generated concept can overfill | synthesis |
 | Silhouette | Overlap (IoU) 0.95 or more against the orthographic reference; warn from 0.90 | 3 | A starting value from the skill's view checks; risk: strict for thin or organic shapes | synthesis |
 | Proportion | Primary dimension within 2%; fail above 5% | 3 | A starting value; risk: loose for a part that must fit another | synthesis |
 | Size | Within 1% of the signed table; fail above 3% | 3 | A starting value; risk: loose for parts that must fit | synthesis |

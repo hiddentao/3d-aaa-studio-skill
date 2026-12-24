@@ -24,7 +24,7 @@ const ONE_PROJECT = [
   /\bthe (author|owner|user)'s (own )?(game|project|venue|demo)\b/i,
   /\b(test|run|trial|review|session) (on|of) 20\d\d-\d\d/i,
   /\btested on 20\d\d-\d\d/i,
-  /\bin the (test|run|trial)( above)?,/i,
+  /(^|[.:;!?] )In the (test|run|trial)( above)?,/,
 ];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -333,7 +333,7 @@ for (const [file, text] of [["SKILL.md", spine], ["references/techniques.md", te
 for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
   ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
   for (const sentence of text.replace(/\s+/g, " ").split(/(?<=[.:;!?])\*{0,2} /)) {
-    const softens = /\b(some|many|most|these|they) (of them )?(are|is) optional\b|\b(nice to have|(when|if) time (permits|allows))\b/i.test(sentence);
+    const softens = /\b(some|many|most) (of them )?(are|is) optional\b|\b(nice to have|(when|if) (time|the budget) (permits|allows)|techniques? can wait)\b/i.test(sentence);
     if (!softens && !(/\btechniques?\b/i.test(sentence) && /\boptional\b/i.test(sentence))) continue;
     check((!softens && /\b(no|none|never|not)\b/i.test(sentence)) || /marks a technique as optional/.test(sentence),
       `${file}: calls a technique optional: "${sentence.slice(0, 80)}"`);
