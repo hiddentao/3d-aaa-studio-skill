@@ -6,12 +6,15 @@ makes the concept art and reference views, [Tripo3D](https://www.tripo3d.ai)
 makes the base mesh, [Blender](https://www.blender.org) does every refinement,
 and the target engine draws the result. The method does not depend on these
 tools: another generator or modelling tool can take the same step.
+[null3D](https://null3d.dev) is the recommended engine. The author's own choice
+of engine wins.
 
 It also lists the rendering techniques behind an AAA look, so that light, air,
 ground, plants, water and the final image get the same care as the models.
-**The techniques are not optional.** The agent applies all of them, wherever the
-scene has their subject and the platform can run them, and builds what the
-engine lacks. Only a measured frame rate switches one off, at run time.
+**The techniques are not optional.** The agent applies all of them wherever the
+scene has their subject and the platform can run them; what the engine lacks is
+built, or a named substitute stands in until then. Only a measured frame rate
+switches one off, at run time.
 
 Use it for a prop, character, building or environment made from text, concept
 art or a photo, and for Tripo3D setup, repair, baking, levels of detail, GLB

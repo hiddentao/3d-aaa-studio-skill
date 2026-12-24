@@ -1,8 +1,9 @@
 # The rendering techniques of an AAA scene
 
-**The techniques are not optional.** Apply all of them, wherever the scene has
-their subject and the platform can run them, and build what the engine lacks.
-Only a measured frame rate switches one off, at run time.
+**The techniques are not optional.** Apply all of them wherever the scene has
+their subject and the platform can run them; what the engine lacks is built, or
+a named substitute stands in until then. Only a measured frame rate switches one
+off, at run time.
 
 Good models under weak rendering still look like a student project. This
 reference lists the techniques that studios use to draw a scene, the subject

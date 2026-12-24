@@ -8,9 +8,10 @@ metadata:
 
 # Tripo3D models, finished in Blender
 
-**The rendering techniques are not optional.** Apply all of them, wherever the
-scene has their subject and the platform can run them, and build what the
-engine lacks. Only a measured frame rate switches one off, at run time.
+**The rendering techniques are not optional.** Apply all of them wherever the
+scene has their subject and the platform can run them; what the engine lacks is
+built, or a named substitute stands in until then. Only a measured frame rate
+switches one off, at run time.
 
 Tripo3D turns a picture or a prompt into a textured mesh in about a minute.
 Each run costs credits, its controls are coarse, and a new model version gives
@@ -21,9 +22,10 @@ makes every refinement in Blender. Pay for a new run only when the shape is
 wrong. Size, facing, lumps, tint and triangle count are all Blender fixes.
 
 **The method does not depend on these tools.** Another image model, mesh
-generator or modelling tool can take the same step with the same inputs,
-checks and record; read its documentation for the settings. Read the target
-engine's documentation in the same way: no engine is assumed.
+generator or modelling tool can take the same step with the same inputs, checks
+and record. Read its documentation, and the target engine's, for the settings.
+[null3D](https://null3d.dev) is the recommended engine. The author's own choice
+of engine wins.
 
 **A model, or a whole scene, is not finished because it passed a review in
 Blender.** A scene is finished when a target-engine frame matches its concept
@@ -194,7 +196,7 @@ One model from setup to a finished GLB; open references only as needed.
 | [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 736 |
 | [pipeline](references/pipeline.md) | building a scene in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3104 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, delivery, and the cheap tests before trusting a plan | 608 |
-| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 683 |
+| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 684 |
 | [diagnosis](references/diagnosis.md) | looking at a frame that seems wrong, accepting a picture, or proving a rendering fix: common faults of light, buildings, ground, plants, water, cloth and lens with their causes, and the habits that keep a fix from moving the fault | 226 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
@@ -493,7 +495,6 @@ only if the engine does not make its own, and textures in its format.
 [blender](references/blender.md#for-the-target-engine) has the steps.
 
 **Use live Blender to try things,** such as sculpting a hand or comparing
-views. Every change that ships goes into a script that rebuilds the model
-from the raw file, because a hand edit cannot be repeated or reviewed, and
-the next regeneration loses it. If the project already builds its models with
-Blender scripts, add these steps to that build.
+views. Every change that ships goes into a script that rebuilds the model from
+the raw file: a hand edit cannot be repeated or reviewed, and the next run loses
+it. If the project already has Blender build scripts, add these steps there.

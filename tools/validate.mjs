@@ -15,7 +15,8 @@ const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compa
 const HOME_FOLDERS = [/\/Users\/\w/, /\/home\/[a-z]/, /\b[A-Z]:\\Users\\/i];
 
 // The skill is written for any project. This wording ties a rule to one
-// project, or tells the story of one dated test in place of the rule.
+// project, or tells the story of one dated test in place of the rule. null3D,
+// the engine that the skill recommends, is the one named exception.
 const ONE_PROJECT = [
   /\bour (own )?(scene|project|game|room|venue|level|demo|engine|repo|repository)s?\b/i,
   /\bthis session's\b|\b(model|project|scene|game) (in|of) this session\b/i,
@@ -239,6 +240,22 @@ for (const path of filesUnder(root).filter((f) => /\.(md|py|json)$/.test(f))) {
   }
 }
 
+// --- the recommended engine stands, and its name is spelled one way ---------
+// The recommendation is the owner's decision. The name is in small letters only
+// in addresses, package names, code and the marketplace keyword.
+const RECOMMENDATION = "[null3D](https://null3d.dev) is the recommended engine. The author's own choice of engine wins.";
+for (const file of ["3d-aaa-studio/SKILL.md", "AGENTS.md", "README.md"]) {
+  check(readFileSync(`${root}/${file}`, "utf8").replace(/\s+/g, " ").includes(RECOMMENDATION),
+    `${file}: does not hold the sentence "${RECOMMENDATION}"`);
+}
+check(JSON.parse(readFileSync(`${root}/.claude-plugin/marketplace.json`, "utf8")).plugins
+  .every((p) => p.description.includes("null3D, the recommended engine")), "marketplace.json: does not name null3D as the recommended engine");
+for (const path of filesUnder(root).filter((f) => /\.(md|py|json)$/.test(f))) {
+  const text = readFileSync(path, "utf8").replace(/^```[\s\S]*?^```/gm, "").replace(/`[^`\n]*`|https?:\/\/\S+|@null3d\/\S+|"null3d"/g, "");
+  const hit = text.match(/\bnull ?3d\b/gi)?.find((name) => name !== "null3D");
+  check(!hit, `${path.slice(root.length + 1)}: spells the engine "${hit}"; write null3D`);
+}
+
 // --- exactly one SKILL.md inside the skill directory ------------------------
 // The Skills API and claude.ai reject an upload containing more than one, so a
 // stray SKILL.md anywhere under the skill directory breaks installation there.
@@ -310,7 +327,7 @@ if (gates) {
 for (const [file, text] of [["SKILL.md", spine], ["references/techniques.md", techniquesRef],
   ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
   const head = text.replace(/^---\n[\s\S]*?\n---\n/, "").split(/^## /m)[0].replace(/\s+/g, " ");
-  check(/techniques are not optional\.\*\* .*all of them, wherever the scene has their subject/.test(head),
+  check(/techniques are not optional\.\*\* .*all of them wherever the scene has their subject/.test(head),
     `${file}: its head does not say that the techniques are not optional`);
 }
 for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
@@ -393,5 +410,5 @@ if (fail.length) {
   for (const f of fail) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, wording for any project, rule numbers, folder names, " +
+console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, wording for any project, recommended engine, rule numbers, folder names, " +
   "gate sources, removed claims, section lists and the golden set all valid");

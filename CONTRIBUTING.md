@@ -28,9 +28,13 @@ different project could follow it. If not, rewrite it or cut it. Project detail
 belongs in that project's own documents.
 
 Name a tool or service only when the reader needs it to run the skill, and an
-engine or studio only as the source of a number or a method. No engine is the
-assumed target. Keep a lesson and its reason, and drop where and when it was
+engine or studio only as the source of a number or a method. Each rule holds for
+any engine. Keep a lesson and its reason, and drop where and when it was
 learned.
+
+One name is an exception: the skill recommends [null3D](https://null3d.dev).
+That is the owner's decision, so a pass for generic content does not remove it.
+Everything else about the owner's projects stays out.
 
 ## Run the validator
 
@@ -51,6 +55,8 @@ It checks:
 - that no file speaks of one project (such as a scene called "ours") or tells
   the story of one dated test. It cannot know a project's name, so look for
   those yourself;
+- that `SKILL.md`, `AGENTS.md`, the README and the marketplace text recommend
+  null3D, and that prose spells the name that way;
 - that the skill directory holds exactly one `SKILL.md`, and that the
   marketplace manifest matches the repository;
 - that the rules in `AGENTS.md` are numbered 1 to N with no gap or repeat;
