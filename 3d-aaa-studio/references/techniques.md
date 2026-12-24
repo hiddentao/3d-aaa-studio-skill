@@ -1,8 +1,8 @@
 # The rendering techniques of an AAA scene
 
 **The techniques are not optional.** Apply all of them, wherever the scene has
-their subject and the engine or the platform can run them. Only a measured frame
-rate switches one off, at run time.
+their subject and the platform can run them, and build what the engine lacks.
+Only a measured frame rate switches one off, at run time.
 
 Good models under weak rendering still look like a student project. This
 reference lists the techniques that studios use to draw a scene, the subject
@@ -156,7 +156,8 @@ goes first. The settings and savings stay empty until they are measured:
    grain, colour fringe and flare (F14, F10, V8); sparkle and thin films (M22,
    M18); shadows inside relief (M19); the far part of small life and particles
    (N1, E1, E5); traced light, which hands over to its substitute (L12, R8);
-   simulated cloth and smoke, which hand over to C1 and E4.
+   shadow pages, which hand over to S1 and S6 (S10); simulated cloth and smoke,
+   which hand over to C1 and E4 (C2, E9).
 2. **Name what is only ever lowered.** Light, shadow and contact, haze and
    clean edges (L2, S1, S2, S3, S4, A2, F6) carry the picture. Light units,
    exposure, tone curve and grade (L1, F1, F2, F4) stay the same on every
@@ -277,7 +278,7 @@ twice. L2 and L4 serve the devices and distances without it.
 
 | Id | Technique | What the eye gains | Core for | Prepare it | It fails when |
 | --- | --- | --- | --- | --- | --- |
-| S1 | Sun shadows in several distance ranges | Crisp near, present far | outdoor, when the sun or the moon casts shadows | A shadow distance that covers what the judged views show | Shadows stop at a visible line on a hill |
+| S1 | Sun shadows in several distance ranges | Crisp near, present far | outdoor, an interior that direct sun enters, when the sun or the moon casts shadows | A shadow distance that covers what the judged views show | Shadows stop at a visible line on a hill |
 | S2 | Edges that soften with distance from the caster | Sharp at a post's foot, soft at its top | all | The sun at 0.53 degrees across (0.0093 radians); larger under thin cloud | One blur width everywhere: contact looks loose and roof edges look cut with scissors |
 | S3 | Contact shadows, short rays in screen space | A dark line where a stone meets the ground | all | Nothing, but the object must truly touch | They hide a floating object in one view only |
 | S4 | Ambient occlusion | Creases and corners darken | all | Occlusion maps for detail smaller than the screen effect sees | Dark halos round thin posts; it also darkens direct sun |
@@ -439,7 +440,7 @@ small or far cloth, where a simulation shows no difference.
 | E6 | Heat shimmer | Hot roofs, fires and engines | fire, an engine, hot ground, a hot road or roof | A small area above the source | It covers the frame |
 | E7 | Trails and ribbons | Blades, birds and boats leave a joined strip | blades, birds, boats or lights that leave a strip | A strip that follows the object | Separate dots |
 | E8 | Mesh particles | Near leaves, chips, shells and stones tumble with real faces | leaves, debris or stones that fly or fall near the camera | A few small meshes with spin, light and shadow; cards take over far off | Flat cards turn edge-on and vanish |
-| E9 | Live simulation of smoke, mist or fire | A plume parts round a walker and curls after a blade | smoke, mist or fire, when something passes through it | A small box round the plume, simple shapes for what touches it, and light as in E2; it replaces E4 for that plume | The box edge cuts the plume, or the smoke passes through the walker |
+| E9 | Live simulation of smoke, steam, mist or fire | A plume parts round a walker and curls after a blade | a plume of smoke, steam, mist or fire, when something passes through it | A small box round the plume, simple shapes for what touches it, and light as in E2; it replaces E4 for that plume | The box edge cuts the plume, or the smoke passes through the walker |
 
 ## Detail and distance
 
@@ -569,7 +570,8 @@ was, with no error.
 2. Compare the two at full size. A `use` row passes when the difference is
    visible at the place that the row names, and in the direction that its
    table promises. Judge a row that draws a substitute by what the substitute
-   promises.
+   promises. Prove a replaced row, such as L2 where L12 runs or S1 where S10
+   runs, with its replacement switched off.
 3. No difference: the technique is not running, or this view gives it nothing
    to act on. Check the engine setting, the quality preset, the input maps and
    the device's graphics path. Do not raise the strength until you know that

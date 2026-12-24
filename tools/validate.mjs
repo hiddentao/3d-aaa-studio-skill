@@ -145,6 +145,11 @@ check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.m
 const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
 const known = new Set(techniqueIds);
 check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
+// Each letter runs from 1 without a gap, so a lost row shows.
+for (const letter of new Set(techniqueIds.map((id) => id[0]))) {
+  const count = techniqueIds.filter((id) => id[0] === letter).length;
+  for (let n = 1; n <= count; n++) check(known.has(`${letter}${n}`), `references/techniques.md: technique ${letter}${n} has no row`);
+}
 // A technique is called for by a subject. A row that calls it optional, or a
 // cell that weighs its cost, lets an agent drop it, and a cell with no words
 // leaves the plan's author to guess.
@@ -298,8 +303,9 @@ for (const [file, text] of [["SKILL.md", spine], ["references/techniques.md", te
 for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
   ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
   for (const sentence of text.replace(/\s+/g, " ").split(/(?<=[.:;!?])\*{0,2} /)) {
-    if (!/\btechniques?\b/i.test(sentence) || !/\boptional\b/i.test(sentence)) continue;
-    check(/\b(no|none|never|not)\b/i.test(sentence) || /marks a technique as optional/.test(sentence),
+    const softens = /\b(some|many|most|these|they) (of them )?(are|is) optional\b|\b(nice to have|(when|if) time (permits|allows))\b/i.test(sentence);
+    if (!softens && !(/\btechniques?\b/i.test(sentence) && /\boptional\b/i.test(sentence))) continue;
+    check((!softens && /\b(no|none|never|not)\b/i.test(sentence)) || /marks a technique as optional/.test(sentence),
       `${file}: calls a technique optional: "${sentence.slice(0, 80)}"`);
   }
 }

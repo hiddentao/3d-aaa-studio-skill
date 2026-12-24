@@ -227,12 +227,12 @@ never failed is not a gate.
 | Stage | What comes out | What it gates |
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
-| 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, the technique plan, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
+| 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, the technique plan with its switch-off order, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
 | 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
 | 4. Freeze and production bake | The frozen shell, props and light geometry with their hashes; the production bake | The production bake waits for the freeze |
-| 5. Parity | The render against the concept on matched framing: region values and the inventory | The final targets wait for parity |
+| 5. Parity | The render against the concept on matched framing: region values and the inventory; the on and off proof of each technique; the measured switch-off order; the frame checklist | The final targets wait for parity |
 | 6. Final targets and verification | One target per judged view, painted from the parity render for finish only; the stored frames and numbers | Nothing after it |
 
 **Keep a stage log.** Write one line for each gated step: the date of the

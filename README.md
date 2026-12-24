@@ -9,8 +9,8 @@ and the target engine draws the result.
 It also lists the rendering techniques behind an AAA look, so that light, air,
 ground, plants, water and the final image get the same care as the models.
 **The techniques are not optional.** The agent applies all of them, wherever the
-scene has their subject and the engine or the platform can run them. Only a
-measured frame rate switches one off, at run time.
+scene has their subject and the platform can run them, and builds what the
+engine lacks. Only a measured frame rate switches one off, at run time.
 
 Use it for a prop, character, building or environment made from text, concept
 art or a photo, and for Tripo3D setup, repair, baking, levels of detail, GLB
