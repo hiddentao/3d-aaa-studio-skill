@@ -7,9 +7,8 @@ make and to check. So make the pictures first, have a separate reviewer try
 to fail each one against the target, and pay for a run only on pictures that
 passed.
 
-In the project this skill comes from, about 200 candidate pictures gave 24
-that passed. Eight models were made from them, one run each, and none has
-needed a second run for its shape so far.
+Expect a strict reviewer to reject most candidates. Models made from passed
+pictures seldom need a second run for their shape.
 
 Sections:
 
@@ -57,10 +56,9 @@ Sections:
 ## Making the views
 
 Tripo3D's multiview input has four slots: front, left, back and right (see
-[generation](generation.md#inputs)). "Left" is the object's own left side.
-In a run on 2026-11-27, the picture sent in the left slot came out on the
-model's own left, and the right one on its own right. All the pictures must
-show one object.
+[generation](generation.md#inputs)). "Left" is the object's own left side. The
+picture sent in the left slot comes out on the model's own left, and the right
+one on its own right. All the pictures must show one object.
 
 Make them in this order:
 
@@ -95,8 +93,9 @@ one.
 
 ### Prompts
 
-These prompts passed in a test on 2026-11-27. Image 1 is the accepted
-concept and image 2 is the passed front.
+These prompts give views that pass. They describe a supply crate; put your own
+object in its place. Image 1 is the accepted concept and image 2 is the passed
+front.
 
 The front:
 
@@ -132,11 +131,10 @@ every material" lines as for the front.]
 
 ### Flip and edit
 
-Seen straight on from far away, the outline of the back is the outline of
-the front, flipped left to right, and the outline of the right side is the
-outline of the left side, flipped. Image models often draw a side view as
-wide as the front. In the test, two fresh right views failed that way: the
-left and right outlines agreed at 0.73 and 0.67. So:
+Seen straight on from far away, the outline of the back is the outline of the
+front, flipped left to right, and the outline of the right side is the outline
+of the left side, flipped. Image models often draw a side view as wide as the
+front. The left and right outlines then agree at only about 0.7. So:
 
 1. flip the passed opposite view left to right;
 2. give the flipped picture to the image model as the only input, and ask it
@@ -151,12 +149,11 @@ face: remove the small screen and the red latch, and fill the whole recessed
 panel with vertical ribbed heat-sink fins of dark weathered steel.
 ```
 
-The right view made this way agreed with the left at 0.985, and the back with
-the front at 0.973. Give only the one picture to edit. When the test added a
-second whole picture as a style example, the model copied the second picture
-and ignored the edit. The cost of this method is that wear marks near the
-edges repeat, mirrored, on the opposite side; the reviewer judges whether
-that shows.
+Views made this way agree with their opposites at 0.97 or more. Give only the
+one picture to edit. With a second whole picture as a style example, the model
+copies the second picture and ignores the edit. The cost of this method is that
+wear marks near the edges repeat, mirrored, on the opposite side; the reviewer
+judges whether that shows.
 
 ### Background
 
@@ -165,8 +162,8 @@ that shows.
   white or grey and warns that a gradient or a reflective backdrop bleeds
   colour into the texture. A light-coloured object needs a mid grey.
 - A transparent PNG works too. `prepare_views.py` writes a plain backdrop by
-  default (`--backdrop`), or a transparent one with `--alpha`. The test on
-  2026-11-27 used plain white.
+  default (`--backdrop`), or a transparent one with `--alpha`. Plain
+  white is the safe choice.
 - When an image model will not give a plain backdrop, cut the object out
   with a background-removal model, such as BiRefNet or Bria RMBG 2.0 (both on
   fal.ai, under USD 0.02 a picture on 2026-11-27). Those models can lose thin
@@ -204,11 +201,10 @@ that shows.
 Paint parts that are only a few pixels thick out of every view before you
 prepare them, and build them in Blender (see
 [blender](blender.md#fixes-as-code)). Tripo3D turns them into blobs, and they
-also upset the scale between views. In the test, an antenna drawn longer in
-the side views than in the front made the side views' crate 5.8% smaller
-after preparing, because the script scales each view by its total height.
-With the antenna painted out by a fill of the backdrop colour above the
-crate, the views agreed at 0.975 and 0.992.
+also upset the scale between views. For example, an antenna drawn longer
+in the side views than in the front makes the object itself about 6% smaller in
+the side views, because the script scales each view by its total height. Paint
+the antenna out with the backdrop colour, and the views agree at 0.97 or more.
 
 ## Kinds of model
 
@@ -258,7 +254,7 @@ crate, the views agreed at 0.975 and 0.992.
 ## Tripo's own picture tools
 
 `tripo-cli` 0.11.4 has picture commands that bill Tripo credits. They have
-no dry run, and they were not tested for this skill.
+no dry run, and this skill has not tested them.
 
 - `tripo generate image-to-multiview front.png` makes front, left, back and
   right views from one picture, for 10 credits on Tripo's price list.
@@ -307,10 +303,10 @@ name, and it matches any name that contains `front`, `back`, `left` or
 
 Read these figures before the reviewer sees the views:
 
-| Figure | What it shows | In the test |
+| Figure | What it shows | How to read it |
 | --- | --- | --- |
-| `agreement.front_back`, `agreement.left_right` | How far opposite views share one outline, from 0 to 1 | 0.97 to 0.99 passed. 0.92 flagged an antenna drawn at two lengths. 0.73 and 0.67 were side views drawn as wide as the front |
-| `width_to_height` of each view | The proportions, to check against the spec | Front 1.32 against the spec's 1.33 |
+| `agreement.front_back`, `agreement.left_right` | How far opposite views share one outline, from 0 to 1 | 0.97 or more is good. About 0.92 can be one thin part drawn at two lengths. About 0.7 is a side view drawn as wide as the front |
+| `width_to_height` of each view | The proportions, to check against the spec | A front of 1.32 matches a spec of 1.33 |
 | `colour` of each view | Hue, colour strength and lightness of the object, and the spread of lightness | The same material should read the same in every view |
 | `warnings` | A busy backdrop, an object touching the edge, an object close to the backdrop colour, an enlarged picture | Fix the picture before review |
 

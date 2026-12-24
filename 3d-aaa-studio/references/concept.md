@@ -1,10 +1,9 @@
 # Spec and concept art
 
-The mesh copies its input pictures, and the pictures copy the concept art.
-So a model starts with a written spec and a concept that the human accepts.
-Every later step is checked against these two. A model that must match a
-whole scene, such as a furnished room, starts here too and then goes on to
-[scenes](scenes.md).
+The mesh copies its input pictures, and the pictures copy the concept art. So a
+model starts with a written spec and a concept that the human accepts. Every
+later step is checked against these two. A model that must match a whole scene
+starts here too and then goes on to [scenes](scenes.md).
 
 Sections:
 
@@ -21,7 +20,7 @@ take from their brief. Do not guess a size or a budget.
 | Field | Example | Used by |
 | --- | --- | --- |
 | Name and use | A hero prop, seen up close in a game | The quality tier below |
-| Target | A web game in the project's engine, a desktop engine, or a film render | The Blender finish and the hand-off |
+| Target | A desktop, console or phone game, a web page, or a film render, and the engine that draws it | The Blender finish and the hand-off |
 | Size in metres | 1.0 wide, 0.7 deep, 0.75 tall | `--height`, and the ratios the reviewer checks |
 | The front | The face with the control panel | The front view and `--turn` |
 | Parts by side | Front: screen; own left: cable; back: fins | The view prompts and the checklist |
@@ -86,29 +85,30 @@ A concept for a single prop shows the object. A concept for a scene shows the
 place being used, because the eye reads realism from use as well as from
 light.
 
-- **Choose the amount from the scene and the shot.** A working workshop,
-  workshop or kitchen carries its gear, its marks and its repairs; a formal
-  hall, a showroom or a hero product shot stays clean. State the amount in the
-  brief in words the picture can show, such as "a tidied working room, gear in
-  three small clusters, clear floor around the table" or "a formal hall, no
-  loose objects".
-- **Put clutter in clusters, not an even sprinkle.** Give each wall or corner
-  one group, leave calm areas between them, and keep the space the game or the
-  story needs clear. The picture must show that clearance honestly.
+- **Choose the amount from the scene and the shot.** A workshop, a kitchen or a
+  fishing boat carries its gear, its marks and its repairs; a formal hall, a
+  showroom or a hero product shot stays clean. State the amount in the brief in
+  words the picture can show, such as "a tidied workshop, gear in three small
+  clusters, clear floor around the bench", "an old street after rain, two parked
+  bikes, no litter" or "a formal hall, no loose objects".
+- **Put clutter in clusters, not an even sprinkle.** Give each wall, corner or
+  stretch of ground one group, leave calm areas between them, and keep the space
+  the game or the story needs clear. The picture must show that clearance
+  honestly.
 - **Show wear where use happens, at the camera's scale.** A handle darkens
   where hands hold it, a floor wears along a path, salt blooms at a wall's
   base, soot sits above a stove, dust collects in joints. A mark too small to
   see at the judged camera is not worth painting.
 - **Carry every use item into the asset list.** The concept's clutter is
   built, carded or recorded as cut. A clean mock-up that drops it without a
-  note is a different room.
+  note is a different place.
 - **Show the air, the ground joins and the weather.** Ask for haze with
   distance, soft shadow edges, damp or dust where the place has it, and
   plants or stones at the foot of walls. The
   [technique plan](techniques.md#the-technique-plan) starts from the scene's
   kinds, but it adds no item that this picture lacks without the author's
   decision.
-- **Keep the use consistent across the set.** One room has one level of
+- **Keep the use consistent across the set.** One place has one level of
   tidiness and one set of marks; a suddenly spotless view does not belong to
   the same place.
 
@@ -174,11 +174,10 @@ of the picture must stay in place.
 
 ### Say where a detail sits in the picture
 
-Image models confuse an object's own left and right. In a test on
-2026-11-27, a concept prompt that put details on "the crate's own left side"
-and "the crate's own right side" gave two pictures that both had the sides
-mixed up. The same prompt with each visible face named by its place in the
-picture gave two pictures with every detail in the right place. So:
+Image models confuse an object's own left and right. A prompt that puts details
+on "the crate's own left side" and "the crate's own right side" comes back with
+the sides mixed up. The same prompt with each visible face named by its place in
+the picture gives every detail in the right place. So:
 
 - name the faces that show by where they are in the picture: "the face on
   the LEFT of the picture is the front";
@@ -219,10 +218,10 @@ tripo generate image-to-image concept.png --prompt "<prompt>" -p template=t_pose
 Tripo's price list, read on 2026-11-27, a picture costs 5 to 20 credits by
 model and size. These commands have no dry run.
 
-The test on 2026-11-27 used Google's Nano Banana Pro through fal.ai
-(`fal-ai/nano-banana-pro` and `fal-ai/nano-banana-pro/edit`), at USD 0.15
-for a 2048-pixel picture. Use the image model the human already pays for
-when it can take reference pictures.
+Any image model that takes reference pictures can do this step, so use the one
+the human already pays for. One that works is Google's Nano Banana Pro through
+fal.ai (`fal-ai/nano-banana-pro` and `fal-ai/nano-banana-pro/edit`), at USD
+0.15 for a 2048-pixel picture on 2026-11-27.
 
 ### Accepting the concept
 

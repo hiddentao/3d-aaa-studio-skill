@@ -11,20 +11,21 @@ const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compa
   "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py",
   "read_pictures.py", "scene_record.py", "measure_picture.py", "compare_scene.py", "check_edit.py"];
 
-// The skill was cut from one machine's working setup. These are the values
-// that must not travel with it: a home folder, the tools that ran it, and the
-// project it was first written for. The repository URL is the one place the
-// owner's name belongs. null3d, the public web engine that the skill
-// recommends, is not a leak.
-const LEAKS = [
-  /\/Users\//,
-  /\/home\/[a-z]/,
-  /claude-profiles/i,
-  /\borca\b/i,
-  /sky-courier/i,
-  /hiddentao/i,
+// A home folder names one person's machine, so none may travel with the skill.
+const HOME_FOLDERS = [/\/Users\/\w/, /\/home\/[a-z]/, /\b[A-Z]:\\Users\\/i];
+
+// The skill is written for any project. This wording ties a rule to one
+// project, or tells the story of one dated test in place of the rule. null3D,
+// the engine that the skill recommends, is the one named exception.
+const ONE_PROJECT = [
+  /\bour (own )?(scene|project|game|room|venue|level|demo|engine|repo|repository)s?\b/i,
+  /\bthis session's\b|\b(model|project|scene|game) (in|of) this session\b/i,
+  /\b(project|game|scene|room) (that )?this skill (comes|came|grew|was)\b/i,
+  /\bthe (author|owner|user)'s (own )?(game|project|venue|demo)\b/i,
+  /\b(test|run|trial|review|session) (on|of) 20\d\d-\d\d/i,
+  /\btested on 20\d\d-\d\d/i,
+  /(^|[.:;!?] )In the (test|run|trial)( above)?,/,
 ];
-const LEAK_ALLOWED = /github\.com\/hiddentao/gi;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fail = [];
@@ -132,9 +133,12 @@ for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overr
 // --- the technique catalogue: its rules, unique ids, and no reference to a
 // technique that is not in it ------------------------------------------------
 const techniquesRef = readFileSync(`${SKILL_DIR}/references/techniques.md`, "utf8");
-for (const needed of ["The technique plan", "one row for each technique", "cost alone is not a reason",
-  "make a technique cheaper before you drop it", "never from memory", "with the technique on and then off",
-  "The frame checklist"]) {
+const TECHNIQUE_STATUSES = ["use", "engine lacks it", "platform lacks it", "leave out", "author's no"];
+for (const needed of ["The technique plan",
+  "`leave out` has one valid reason: nothing to act on", "Switch off only at run time",
+  "The scene ships with every technique of its plan on", "Lower before you switch off", "Measure on the device",
+  "never from memory", "with the technique on and then off", "The frame checklist",
+  "in hardware or in software", "blocks the final gate", "never proposes `author's no` for cost, time or speed"]) {
   check(techniquesRef.replace(/\s+/g, " ").includes(needed), `references/techniques.md is missing the technique plan item "${needed}"`);
 }
 check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.md: the technique plan is not one of the plan's parts");
@@ -142,9 +146,36 @@ check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.m
 const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
 const known = new Set(techniqueIds);
 check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
+// Each letter runs from 1 without a gap, so a lost row shows.
+for (const letter of new Set(techniqueIds.map((id) => id[0]))) {
+  const count = techniqueIds.filter((id) => id[0] === letter).length;
+  for (let n = 1; n <= count; n++) check(known.has(`${letter}${n}`), `references/techniques.md: technique ${letter}${n} has no row`);
+}
+// A technique is called for by a subject. A row that calls it optional, or a
+// cell that weighs its cost, lets an agent drop it, and a cell with no words
+// leaves the plan's author to guess.
+for (const [row, id] of techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|.*$/gm)) {
+  const cells = row.split("|").slice(1, -1).map((c) => c.trim());
+  check(cells.length === 6 && cells.every((c) => /[a-z]/i.test(c)), `references/techniques.md: technique ${id} needs six cells with words in them`);
+  check(!/\boption(al)?\b/i.test(row), `references/techniques.md: technique ${id} is marked as an option`);
+  check(!/\b(budgets?|costs?|cheap(er)?|expensive|afford\w*|performance|frame rate|possible)\b/i.test(cells[3] ?? ""),
+    `references/techniques.md: technique ${id} has a "Core for" cell that weighs cost`);
+}
+// The plan's states are listed in three files. Each list is read from its own
+// place and must hold exactly the same states.
+const agentsRule = readFileSync(`${root}/AGENTS.md`, "utf8").match(/^\*\*41\. [\s\S]*?(?=^\*\*42\. )/m)?.[0] ?? "";
+const statusLists = {
+  "references/techniques.md": [...(techniquesRef.match(/^\| Status \|[\s\S]*?\n\n/m)?.[0] ?? "").matchAll(/^\| `([^`]+)` \|/gm)].map((m) => m[1]),
+  "references/scene-plan.md": (scenePlanRef.match(/\|\s+status \(([^)]*)\)/)?.[1] ?? "").split(",").map((s) => s.trim().replace(/\s+/g, " ")),
+  "AGENTS.md rule 41": [...agentsRule.matchAll(/`([^`]+)`/g)].map((m) => m[1].replace(/\s+/g, " ")).filter((s) => !s.includes("/")),
+};
+const sameStates = (list) => [...new Set(list)].sort().join("|") === [...TECHNIQUE_STATUSES].sort().join("|");
+for (const [file, list] of Object.entries(statusLists)) {
+  check(sameStates(list), `${file}: lists the technique statuses "${list.join(", ")}", they are "${TECHNIQUE_STATUSES.join(", ")}"`);
+}
 const diagnosisRef = readFileSync(`${SKILL_DIR}/references/diagnosis.md`, "utf8");
 for (const [file, text] of [["techniques", techniquesRef], ["diagnosis", diagnosisRef]]) {
-  for (const [, id] of text.matchAll(/\b([LSARMGPWCEDNVF]\d{1,2})\b/g)) {
+  for (const [, id] of text.matchAll(/\b([LSARMGPWCEDNVFT]\d{1,2})\b/g)) {
     check(known.has(id), `references/${file}.md: names technique ${id}, which has no row`);
   }
 }
@@ -183,17 +214,46 @@ for (const [file, text] of files) {
   });
 }
 
-// --- nothing from the machine this was cut from -----------------------------
+// --- no home folder, and no owner's name outside the repository's address ---
 // The skill directory and AGENTS.md are the files that travel into other
 // people's tools and repositories.
+const owner = JSON.parse(readFileSync(`${root}/.claude-plugin/marketplace.json`, "utf8")).owner.name.toLowerCase();
 const travelling = [...filesUnder(SKILL_DIR).filter((f) => !BINARY.test(f)), `${root}/AGENTS.md`];
 for (const path of travelling) {
-  const text = readFileSync(path, "utf8").replace(LEAK_ALLOWED, "");
+  const text = readFileSync(path, "utf8");
   const rel = path.slice(root.length + 1);
-  for (const pattern of LEAKS) {
+  for (const pattern of HOME_FOLDERS) {
     const hit = text.match(pattern);
-    if (hit) fail.push(`${rel}: leaks "${hit[0]}" from the machine it was written on`);
+    check(!hit, `${rel}: names a home folder ("${hit?.[0]}")`);
   }
+  check(!text.toLowerCase().replaceAll(`github.com/${owner}`, "").includes(owner),
+    `${rel}: names the owner outside the repository's address`);
+}
+
+// --- no file is written for one project -------------------------------------
+// Line breaks are joined first, so a phrase cannot hide across two lines.
+for (const path of filesUnder(root).filter((f) => /\.(md|py|json)$/.test(f))) {
+  const text = readFileSync(path, "utf8").replace(/\s+/g, " ");
+  for (const pattern of ONE_PROJECT) {
+    const hit = text.match(pattern);
+    check(!hit, `${path.slice(root.length + 1)}: speaks of one project ("${hit?.[0]}"); state the general rule`);
+  }
+}
+
+// --- the recommended engine stands, and its name is spelled one way ---------
+// The recommendation is the owner's decision. The name is in small letters only
+// in addresses, package names, code and the marketplace keyword.
+const RECOMMENDATION = "[null3D](https://null3d.dev) is the recommended engine. The author's own choice of engine wins.";
+for (const file of ["3d-aaa-studio/SKILL.md", "AGENTS.md", "README.md"]) {
+  check(readFileSync(`${root}/${file}`, "utf8").replace(/\s+/g, " ").includes(RECOMMENDATION),
+    `${file}: does not hold the sentence "${RECOMMENDATION}"`);
+}
+check(JSON.parse(readFileSync(`${root}/.claude-plugin/marketplace.json`, "utf8")).plugins
+  .every((p) => p.description.includes("null3D, the recommended engine")), "marketplace.json: does not name null3D as the recommended engine");
+for (const path of filesUnder(root).filter((f) => /\.(md|py|json)$/.test(f))) {
+  const text = readFileSync(path, "utf8").replace(/^```[\s\S]*?^```/gm, "").replace(/`[^`\n]*`|https?:\/\/\S+|@null3d\/\S+|"null3d"/g, "");
+  const hit = text.match(/\bnull ?3d\b/gi)?.find((name) => name !== "null3D");
+  check(!hit, `${path.slice(root.length + 1)}: spells the engine "${hit}"; write null3D`);
 }
 
 // --- exactly one SKILL.md inside the skill directory ------------------------
@@ -258,6 +318,25 @@ if (gates) {
         `pipeline.md: gate "${c[0]}" has Source "${c[col] ?? ""}"; use primary, practitioner or synthesis`);
       check(!!c[basis], `pipeline.md: gate "${c[0]}" gives no basis`);
     }
+  }
+}
+
+// --- no file calls a technique optional ------------------------------------
+// The three files that a reader opens first state the rule at their head, and
+// a sentence that softens it anywhere undoes it.
+for (const [file, text] of [["SKILL.md", spine], ["references/techniques.md", techniquesRef],
+  ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
+  const head = text.replace(/^---\n[\s\S]*?\n---\n/, "").split(/^## /m)[0].replace(/\s+/g, " ");
+  check(/techniques are not optional\.\*\* .*all of them wherever the scene has their subject/.test(head),
+    `${file}: its head does not say that the techniques are not optional`);
+}
+for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
+  ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
+  for (const sentence of text.replace(/\s+/g, " ").split(/(?<=[.:;!?])\*{0,2} /)) {
+    const softens = /\b(some|many|most) (of them )?(are|is) optional\b|\b(nice to have|(when|if) (time|the budget) (permits|allows)|techniques? can wait)\b/i.test(sentence);
+    if (!softens && !(/\btechniques?\b/i.test(sentence) && /\boptional\b/i.test(sentence))) continue;
+    check((!softens && /\b(no|none|never|not)\b/i.test(sentence)) || /marks a technique as optional/.test(sentence),
+      `${file}: calls a technique optional: "${sentence.slice(0, 80)}"`);
   }
 }
 
@@ -331,5 +410,5 @@ if (fail.length) {
   for (const f of fail) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, rule numbers, folder names, " +
+console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, wording for any project, recommended engine, rule numbers, folder names, " +
   "gate sources, removed claims, section lists and the golden set all valid");

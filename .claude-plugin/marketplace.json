@@ -9,8 +9,8 @@
     {
       "name": "3d-aaa-studio",
       "source": "./",
-      "description": "Make 3D models from a written spec to an engine-ready GLB: concept art, scene breakdown into items, matched reference views from every side, reviewed before any credits are spent, one Tripo3D run, and every refinement in Blender, including AAA baking onto a game mesh, levels of detail, GLB export, a plan of the rendering techniques a scene needs, and the hand-off to null3d for web targets.",
-      "version": "1.3.0",
+      "description": "Make 3D models from a written spec to an engine-ready GLB: concept art, scene breakdown into items, matched reference views from every side, reviewed before any credits are spent, one Tripo3D run, and every refinement in Blender, including AAA baking onto a game mesh, levels of detail, GLB export, a plan of the rendering techniques a scene needs, and the hand-off to null3D, the recommended engine.",
+      "version": "1.4.0",
       "author": {
         "name": "hiddentao",
         "url": "https://github.com/hiddentao"

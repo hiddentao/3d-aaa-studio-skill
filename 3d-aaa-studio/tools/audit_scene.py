@@ -10,16 +10,16 @@ missing, loose or never reach the ground.
 
 scene.json:
 {
-  "allow_cards": {"chart": "a printed paper chart"},
+  "allow_cards": {"poster": "a printed paper poster"},
   "touch": [{"models": ["crate-a", "crate-b"],
              "reason": "the lid rests on the crate"}],
   "floor": 0.0,
   "require_connections": true,
   "connection_tolerance": 0.001,
-  "anchors": {"north wall": "the room shell is not in this file"},
-  "allow_air": ["dinghy"],
+  "anchors": {"cliff": "the terrain is not in this file"},
+  "allow_air": ["drone"],
   "require_concept": true,
-  "invented": {"stool": "the author asked for a repair stool not in the concept"},
+  "invented": {"stool": "the author asked for a stool not in the concept"},
   "models": [
     {"name": "bench", "file": "bench.glb", "at": [1.2, -2.0, 0.0],
      "support": "floor", "concept": "concept-main.png: bench under the window"},
@@ -27,8 +27,8 @@ scene.json:
      "support": "bench"},
     {"name": "lantern", "file": "lantern.glb", "at": [4.0, 2.8, 2.2],
      "support": "suspended"},
-    {"name": "chart", "file": "chart.glb", "at": [4.0, 2.8, 1.8],
-     "support": "wall", "allowed_card": "a printed paper chart"},
+    {"name": "poster", "file": "poster.glb", "at": [4.0, 2.8, 1.8],
+     "support": "wall", "allowed_card": "a printed paper poster"},
     {"name": "rail", "file": "scene.glb", "node": "rail-1",
      "connections": [
        {"at": [0.0, 1.0, 0.9], "how": "inserted into", "to": "post-1",
@@ -895,7 +895,7 @@ def selftest():
     assert derived['crate'] == 'floor' and not findings, 'an undeclared floor item did not derive'
     findings, derived = run([bench, model('boot', [0.5, 0.2, 0.5], [1, 0.6, 0.8])])
     assert derived['boot'] == 'bench' and not findings, 'an undeclared stack did not derive'
-    findings, derived = run([model('dinghy', [0, 0, 1], [1, 1, 1.2], exempt=True)])
+    findings, derived = run([model('drone', [0, 0, 1], [1, 1, 1.2], exempt=True)])
     assert not findings and not derived, 'an allow_air item was not exempt'
 
     selftest_connections(model)

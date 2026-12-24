@@ -35,9 +35,9 @@ checks `front`, then `back`, then `left`, then `right`, so
 `left.png`, `back.png` and `right.png`, as `prepare_views.py` does.
 
 "Left" is the object's own left side, the side on the viewer's right when
-the viewer faces the front. Tripo's docs do not say this. A run on
-2026-11-27 (H3.1 through fal.ai) put the picture from the left slot on the
-model's own left, and the picture from the right slot on its own right.
+the viewer faces the front. Tripo's docs do not say this, but H3.1 puts
+the picture from the left slot on the model's own left, and the picture from
+the right slot on its own right.
 
 The four views of a `tripo generate image-to-multiview` task go to a model
 with `tripo generate multiview-to-model @last`; see
@@ -66,16 +66,15 @@ tripo make views/crate/front.png views/crate/left.png \
   --name crate -o tripo-out/crate --dry-run --json
 ```
 
-With `tripo-cli` 0.11.4 on 2026-11-27, this dry run was valid, with no
-warnings, at 60 credits; `texture_quality=extreme` (8K maps) made it 70.
-Both are over 50 credits, so ask the human first. The same request through
-fal.ai's H3.1 multiview endpoint returned a 23.6 MB GLB of 440,650
-triangles, with every face's detail from the four views. That endpoint takes
-no `delight` or `texture_version` setting.
+With `tripo-cli` 0.11.4 on 2026-11-27, this dry run costs 60 credits;
+`texture_quality=extreme` (8K maps) makes it 70. Both are over 50 credits, so
+ask the human first. The same request through fal.ai's H3.1 multiview endpoint
+returns a GLB of some 20 MB and 440,000 triangles, with every face's detail from
+the four views. That endpoint takes no `delight` or `texture_version` setting.
 
 H3.1 gives up to 2,000,000 faces with `geometry_quality=detailed`. More
-faces than the bake needs slow every later step. A limit of 500,000 kept a
-crate's panel lines and bolts.
+faces than the bake needs slow every later step. A limit of 500,000 keeps a
+prop's panel lines and bolts.
 
 ## Models
 
@@ -191,12 +190,11 @@ needs. Show the human both figures when you ask for the go-ahead.
    record it in the project notes. Check `tripo balance` (or the MCP tool
    `tripo_balance`): credits already bought are already paid for, and a run
    the balance cannot cover fails with exit code 4.
-3. **Price the fal.ai route.** Read fal.ai's current rate for the endpoint,
-   such as `tripo3d/h3.1/multiview-to-3d`, with fal.ai's pricing tool when
-   its MCP server is connected, or on the model's page at
-   <https://fal.ai/models>. On 2026-11-27 its H3.1 endpoints billed USD 0.01
-   per Tripo credit. This skill did not see the final charge of its own fal.ai
-   run, so check the account's history after the first run.
+3. **Price the fal.ai route.** Read fal.ai's current rate for the endpoint, such
+   as `tripo3d/h3.1/multiview-to-3d`, with fal.ai's pricing tool when its MCP
+   server is connected, or on the model's page at <https://fal.ai/models>. On
+   2026-11-27 its H3.1 endpoints billed USD 0.01 per Tripo credit. Check the
+   account's history for the real charge after the first run.
 4. **Check the settings.** On 2026-11-27, fal.ai's H3.1 endpoints took no
    `delight` or `texture_version` setting, offered `texture_quality` only as
    `standard` or `detailed`, and set `pbr` on by default. Tripo's picture

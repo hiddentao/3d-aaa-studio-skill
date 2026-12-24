@@ -163,7 +163,7 @@ fails when" cell and preparation hold the fix.
 4. **Ask where the fault went.** A fix that halves the bright line may
    strengthen the dark line on the other side. Report both numbers, look at
    both in a normal scene, and say why the trade is right.
-5. **Prove that off means off.** With a new option off, every pixel must match
+5. **Prove that off means off.** With a new setting off, every pixel must match
    the old version on the same device, with the clock and the random seed
    fixed. Compare two runs of the old version first, to know its own noise.
 6. **Check a borrowed fix as hard as your own.** A repair that a reviewer
@@ -193,8 +193,8 @@ fails when" cell and preparation hold the fix.
 
 ## Speed and quality
 
-[The technique plan](techniques.md#the-technique-plan) says how to hold a frame
-budget and keep the look. To know the cost:
+[Switch off only at run time](techniques.md#switch-off-only-at-run-time) says
+how to reach the frame rate and keep the look. To know the cost:
 
 - **Measure on a quiet computer.** Timings taken while other work runs are
   noise. Collect the changes, stop everything else, and time them once.

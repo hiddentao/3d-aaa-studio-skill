@@ -3,7 +3,8 @@
 Tripo3D gives the base model. Everything after that happens here: measuring,
 turning, cleaning, repairing, repainting, cutting levels of detail and
 exporting. Blender work is free and repeatable, so it comes before any new
-paid run.
+paid run. The scripts here need Blender. In another modelling tool, make the
+same fixes in the same order and hold them to the same checks.
 
 Sections:
 
@@ -15,7 +16,7 @@ Sections:
 - [Fixes as code](#fixes-as-code)
 - [Checking the model against the views](#checking-the-model-against-the-views)
 - [Baking onto a game mesh](#baking-onto-a-game-mesh)
-- [For the web](#for-the-web)
+- [For the target engine](#for-the-target-engine)
 - [Live Blender](#live-blender)
 - [Fitting into a project's build](#fitting-into-a-projects-build)
 
@@ -147,10 +148,9 @@ vanish, and the normals fix above turns them round. A faceted, blocky look on
 a curved surface is flat shading, and smoothing by angle fixes it. Render a
 preview to see which one you have.
 
-A file's size in bytes can change a lot between exports. In the test above,
-the repair took a finished file from 313 KB to 109 KB with the same 3,980
-triangles and the same 512-texel texture. Compare triangles and texture
-sizes, not bytes.
+A file's size in bytes can change a lot between exports. A repair can take a
+file to a third of its size with the same triangles and the same texture.
+Compare triangles and texture sizes, not bytes.
 
 ## Fixes as code
 
@@ -160,11 +160,10 @@ need into a script like the one above, between the import and the export.
 > A GLB stores every texture seam as separate vertices, so after an import
 > each seam looks like a hole and each face can look like its own part.
 > Merge the doubled vertices first, as the first snippet does. Without it,
-> filling holes patches the seams, splitting by loose parts gave 2,266
-> pieces where the model had 2, and decimating tore a test model apart. The
+> filling holes patches the seams, splitting by loose parts gives thousands
+> of pieces where the model has 2, and decimating tears the model apart. The
 > importer's `merge_vertices=True` option is not enough: on Blender 5.3 it
-> left all 8,535 vertices of a test model split, and `remove_doubles` took
-> them to 2,010.
+> leaves the seam vertices split, and `remove_doubles` joins them.
 
 Merge the seams, fill small holes and point every face outward:
 
@@ -246,8 +245,8 @@ bake the original's maps onto it (Cycles, *Selected to Active*), or let
 Tripo's `tripo mesh decimate` rebuild the mesh with the textures baked on.
 
 Carry the reviewer's points: scale one axis to the spec, and build a thin
-part that the pictures left out. On the test crate this took the depth from
-0.778 m to the spec's 0.7 m and put a 0.4 m antenna at the crate's own left
+part that the pictures left out. This example takes a crate's depth from
+0.778 m to the spec's 0.7 m and puts a 0.4 m antenna at the crate's own left
 rear corner:
 
 ```python
@@ -314,17 +313,17 @@ the shares missing and extra, the width and height of the model against the
 reference, and the colour of each.
 
 The model must face -y, as `finish_model.py` leaves it. The left camera
-looks at the model's own left side, which is +x. The figures on 2026-11-27:
+looks at the model's own left side, which is +x. Typical figures:
 
 | Model | Outline agreement |
 | --- | --- |
 | The self-test model against renders of itself | 0.95 to 0.98 |
-| A Tripo3D H3.1 crate against its four input views | 0.93 to 0.95; the lightness of each view within 0.03 |
+| A good Tripo3D H3.1 prop against its four input views | 0.93 to 0.95; the lightness of each view within 0.03 |
 | The same views with left and right swapped | 0.47 |
 
-A good model scored 0.93 or more in these tests. For a view well under that,
-look at its overlay before you change anything, and send the pictures to the
-reviewer with the figures.
+A good model scores 0.93 or more. For a view well under that, look at its
+overlay before you change anything, and send the pictures to the reviewer with
+the figures.
 
 ## Baking onto a game mesh
 
@@ -355,10 +354,9 @@ Then it bakes, with Cycles, a base colour map, a tangent normal map, and a
 roughness and metalness map in glTF's layout (green roughness, blue metal).
 It gives the game mesh one material with the maps and writes the GLB.
 
-On 2026-11-27 it baked the 440,650-triangle crate onto 30,000 triangles with
-2048-texel maps in 37 seconds on a CPU. The game crate scored the same
-outline agreement as the detailed one, 0.93 to 0.95, and looked the same in
-the previews.
+A prop of some 440,000 triangles bakes onto 30,000 with 2048-texel maps in under
+a minute on a CPU. The game mesh should score the same outline agreement as the
+detailed one, 0.93 to 0.95, and look the same in the previews.
 
 A cut-down mesh has uneven triangles and many UV islands. It suits props. A
 character that bends, or a hero piece seen very close, wants a clean game
@@ -370,53 +368,51 @@ another part shows up, lower it.
 Finish and repair first, bake last, then cut levels of detail from the game
 GLB with `finish_model.py --levels`, or let the engine make them.
 
-## For the web
+## For the target engine
 
-When the target is a web page, hand the project's engine what it reads, not
-what Tripo3D exported. Most browser engines want the same three things.
+Hand the engine what it reads, not what the generator exported. Read its
+documentation first for the file format, the scale and axes, the texture
+formats, the level-of-detail options and the import settings. Most engines want
+the same things.
 
-1. **One GLB for each model**, at the size the camera sees it. If the engine
+1. **One file for each model**, at the size the camera sees it. If the engine
    makes its own levels of detail, ship the mesh without baked levels.
 2. **A game mesh for AAA props.** Bake the detailed mesh onto one that fits
    the engine's budget. A large static piece, such as a cliff, a building or a
    scan, can keep its detail if the engine draws fine near the camera and
    coarse far away.
-3. **Compressed textures** in the format the engine reads, usually KTX2 or
-   Basis. Keep each map at the texel density the camera needs; a 4K map gains
-   nothing on an object seen at two metres.
+3. **Compressed textures** in the format the engine reads: its own import often
+   makes BC7 or ASTC, and a browser engine usually takes KTX2. Keep each map at
+   the texel density the camera needs; a 4K map gains nothing on an object seen
+   at two metres.
 4. **Load each file once and place copies**, rather than loading a file for
    every instance.
 5. **Check it in the engine at play distance**, in the engine's own lighting.
 
-The import call, the compression tool and the level-of-detail options differ
-by engine. Read the engine's own documentation for those.
+### For a browser target
 
-### A worked example: a browser engine with its own asset tool
+A browser engine that loads glTF usually ships a command-line asset tool. Its
+own documentation gives the exact flags and package names.
 
-A browser engine that loads glTF usually ships a command-line asset tool. These
-points come from one such tool's documentation, read on 2026-11-27. They are
-one worked example of the five points above; the engine's own documentation
-gives the exact flags and package names.
-
-- The tool makes the levels of detail inside the file, each with about half
-  the triangles of the one above, so ship each model without `--levels`.
-- For a large static piece, a clustering option splits it into patches that
-  draw fine near the camera and coarse far from it.
-- It encodes textures as KTX2, often at most 2048 texels a side. A quality
-  option keeps more detail at a larger size:
+- When the tool makes the levels of detail inside the file, ship each model
+  without `--levels`.
+- For a large static piece, use a clustering option if the tool has one. It
+  splits the piece into patches that draw fine near the camera and coarse far
+  from it.
+- Encode textures as KTX2, and check the tool's largest texture size and its
+  quality option. A staged option, where there is one, downloads the finer
+  levels after the first picture. A bundler plugin can do the same work at
+  import time:
 
   ```bash
   <engine-asset-cli> assets optimize build/ public/models/ --lod \
     --texture-quality high
   ```
 
-  Add the clustering option for large static meshes, and a staged option to
-  download the finer levels after the first picture. A bundler plugin can do
-  the same at import time.
-- Load each file once with the engine's model loader and place it with its
-  scene instancing call, or make many copies with its instance batch.
-- Check the model with the engine's headless screenshot command, which draws
-  one frame of the project's page in a browser.
+- Check the model with the engine's screenshot command, or with one frame of the
+  project's page in a browser.
+
+### Facing
 
 `finish_model.py` leaves the front facing -y in Blender, which the glTF
 export turns into +Z, glTF's own front.
