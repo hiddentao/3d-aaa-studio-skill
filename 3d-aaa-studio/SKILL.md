@@ -8,14 +8,17 @@ metadata:
 
 # Tripo3D models, finished in Blender
 
+**The rendering techniques are not optional.** Apply all of them, wherever the
+scene has their subject and the engine or the platform can run them. Only a
+measured frame rate switches one off, at run time.
+
 Tripo3D turns a picture or a prompt into a textured mesh in about a minute.
 Each run costs credits, its controls are coarse, and a new model version gives
 a different mesh for the same request. Blender is free and exact, and a script
 gives the same result every time. So this skill spends its care on the
 pictures before the run, takes the base mesh from Tripo3D once, keeps it, and
 makes every refinement in Blender. Pay for a new run only when the shape is
-wrong. Size, facing, a lumpy hand, a texture tint and a triangle budget are
-all Blender fixes.
+wrong. Size, facing, lumps, tint and triangle count are all Blender fixes.
 
 **A model, or a whole room, is not finished because it passed a review in
 Blender.** A scene is finished when a target-engine frame matches its concept
@@ -78,16 +81,13 @@ output, gate and numbers, and one table of thresholds with the source of each.
 the art that needed it is paid for. Before the mock-up:
 
 1. Name the scene's kinds and other subjects, then give every id in
-   [techniques](references/techniques.md#the-technique-plan) a status. None is
-   optional: when its subject is in the scene, build it. A substitute stands
-   only until the build is done, or where no route exists.
+   [techniques](references/techniques.md#the-technique-plan) a status. Draw a
+   substitute only until the technique is built, or where no route exists.
 2. Read each setting in the engine's current documentation, never from
    memory, and prepare the art for it at the stage that the row names.
 3. At parity, prove each row that draws with an on and an off capture or its
    check; then a separate reviewer answers the
    [frame checklist](references/techniques.md#the-frame-checklist).
-4. Ship with everything on. Only a measured frame rate [switches one
-   off](references/techniques.md#switch-off-only-at-run-time), at run time.
 
 **Exact scene plan (hard, unviolable rule):** exact rows, no skipping, no
 approximations, no size limit, no change log in it. Read, measure and compare
@@ -190,7 +190,7 @@ One model from setup to a finished GLB; open references only as needed.
 | [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 719 |
 | [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3089 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
-| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 676 |
+| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 681 |
 | [diagnosis](references/diagnosis.md) | looking at a frame that seems wrong, accepting a picture, or proving a rendering fix: common faults of light, buildings, ground, plants, water, cloth and lens with their causes, and the habits that keep a fix from moving the fault | 226 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

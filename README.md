@@ -6,9 +6,11 @@ makes the concept art and reference views, [Tripo3D](https://www.tripo3d.ai)
 makes the base mesh, [Blender](https://www.blender.org) does every refinement,
 and the target engine draws the result.
 
-It also lists the rendering techniques behind an AAA look and makes the agent
-plan for them, so that light, air, ground, plants, water and the final image
-get the same care as the models.
+It also lists the rendering techniques behind an AAA look, so that light, air,
+ground, plants, water and the final image get the same care as the models.
+**The techniques are not optional.** The agent applies all of them, wherever the
+scene has their subject and the engine or the platform can run them. Only a
+measured frame rate switches one off, at run time.
 
 Use it for a prop, character, building or environment made from text, concept
 art or a photo, and for Tripo3D setup, repair, baking, levels of detail, GLB
@@ -50,8 +52,8 @@ Blender and the Tripo3D CLI.
    over rounds, with a soft cap of ten before the author rules on open
    findings. The plan also holds the technique plan: every rendering technique
    that the scene has a subject for, such as bounce light, soft shadows, haze,
-   ground joins, wind and local exposure, and the engine setting for each. None
-   is optional. No stand-in is built until the plan is signed.
+   ground joins, wind and local exposure, and the engine setting for each. No
+   stand-in is built until the plan is signed.
 2. **The mock-up review.** A true-size, low-fidelity mock-up from the signed
    plan and the one placement registry. An independent reviewer fails it
    against the concept pictures for structure, items and relative placement
@@ -65,10 +67,8 @@ Blender and the Tripo3D CLI.
 5. **Freeze and production bake.** Freeze the shell, the light-mapped props and
    the light geometry, then bake and record the hashes of the sources.
 6. **Parity.** Measure the render against the concept on matched framing, and
-   fix the scene rather than the picture. Prove each planned technique with an
-   on and an off capture, because a disabled effect gives no error. The scene
-   ships with all of them on; a device switches one off at run time only when
-   its measured frame rate requires it.
+   fix the scene rather than the picture. Prove each technique with an
+   on and an off capture, because a disabled effect gives no error.
 7. **Final targets and verification.** Paint each target from the parity render
    for finish only, sign it, and store the frames and numbers.
 

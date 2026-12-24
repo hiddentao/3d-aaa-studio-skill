@@ -133,9 +133,9 @@ for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overr
 // technique that is not in it ------------------------------------------------
 const techniquesRef = readFileSync(`${SKILL_DIR}/references/techniques.md`, "utf8");
 const TECHNIQUE_STATUSES = ["use", "engine lacks it", "platform lacks it", "leave out", "author's no"];
-for (const needed of ["The technique plan", "no technique in this file is optional",
+for (const needed of ["The technique plan",
   "`leave out` has one valid reason: nothing to act on", "Switch off only at run time",
-  "The scene ships with every planned technique on", "Lower before you switch off", "Measure on the device",
+  "The scene ships with every technique of its plan on", "Lower before you switch off", "Measure on the device",
   "never from memory", "with the technique on and then off", "The frame checklist",
   "in hardware or in software", "blocks the final gate", "never proposes `author's no` for cost, time or speed"]) {
   check(techniquesRef.replace(/\s+/g, " ").includes(needed), `references/techniques.md is missing the technique plan item "${needed}"`);
@@ -287,7 +287,14 @@ if (gates) {
 }
 
 // --- no file calls a technique optional ------------------------------------
-// The rule has one home, and a sentence elsewhere that softens it undoes it.
+// The three files that a reader opens first state the rule at their head, and
+// a sentence that softens it anywhere undoes it.
+for (const [file, text] of [["SKILL.md", spine], ["references/techniques.md", techniquesRef],
+  ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
+  const head = text.replace(/^---\n[\s\S]*?\n---\n/, "").split(/^## /m)[0].replace(/\s+/g, " ");
+  check(/techniques are not optional\.\*\* .*all of them, wherever the scene has their subject/.test(head),
+    `${file}: its head does not say that the techniques are not optional`);
+}
 for (const [file, text] of [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
   ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]]) {
   for (const sentence of text.replace(/\s+/g, " ").split(/(?<=[.:;!?])\*{0,2} /)) {

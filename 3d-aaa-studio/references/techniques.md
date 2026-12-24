@@ -1,5 +1,9 @@
 # The rendering techniques of an AAA scene
 
+**The techniques are not optional.** Apply all of them, wherever the scene has
+their subject and the engine or the platform can run them. Only a measured frame
+rate switches one off, at run time.
+
 Good models under weak rendering still look like a student project. This
 reference lists the techniques that studios use to draw a scene, the subject
 that calls for each one, and what the art must carry for it to work. Most of
@@ -45,9 +49,9 @@ Sections:
 
 ## The technique plan
 
-**Every scene carries a technique plan, and no technique in this file is
-optional.** When the scene holds a technique's subject, the technique is core:
-it gets a row, and it is built. The plan is part 11 of the [scene
+**Every scene carries a technique plan.** When the scene holds a technique's
+subject, the technique is core: it gets a row, and it is built. The plan is
+part 11 of the [scene
 plan](scene-plan.md#the-plans-parts), and no mock-up starts without it. A
 technique nobody wrote down is noticed at parity, after the models that needed
 it have been paid for.
@@ -72,7 +76,7 @@ it have been paid for.
 | Status | Means | The row must also hold |
 | --- | --- | --- |
 | `use` | The engine has it and the scene uses it | The engine setting and the asset that feeds it |
-| `engine lacks it` | The platform could run it, but the engine has no such feature | The nearest thing that the engine can do, drawn now; what the eye loses; what must be built, as a task |
+| `engine lacks it` | The platform could run it, but the engine has no such feature | The nearest thing that the engine can do, drawn now; what the eye loses; what must be built |
 | `platform lacks it` | No target device has a route to it, in hardware or in software | The routes that were checked, the substitute drawn now, and what the eye loses |
 | `leave out` | The scene has nothing for the technique to act on | The missing subject, by name |
 | `author's no` | The author refuses a technique that the scene could use | The author's written decision, its date and its reason |
@@ -99,11 +103,11 @@ device](#switch-off-only-at-run-time) settles later what runs there.
 **A missing hardware feature is not a missing route.** A browser with
 compute shaders can [trace rays][bvh] and [choose clusters of
 triangles][clusters] although it has no ray queries or mesh shaders. When its
-engine does neither, L12, R8 and D10 are `engine lacks it`, with a build task.
+engine does neither, L12, R8 and D10 are `engine lacks it`.
 
-**An `engine lacks it` row is open work.** Build the technique, in the engine
+**An `engine lacks it` row is not finished.** Build the technique, in the engine
 or beside it, then change the row to `use`. The substitute stands only until
-then. An open row blocks the final gate, unless the author signs it with a
+then. Such a row blocks the final gate, unless the author signs it with a
 date.
 
 **The agent never proposes `author's no` for cost, time or speed.** Those
@@ -119,7 +123,8 @@ The reviewer of the scene plan fails the plan when:
 
 - a technique id is missing, or a cell marks a technique as optional;
 - a `use` row has no setting;
-- an `engine lacks it` row has no substitute or no build task;
+- an `engine lacks it` row has no substitute, or does not say what must be
+  built;
 - a `platform lacks it` row does not name the substitute and the routes that
   were checked, or the reviewer finds a hardware or software route;
 - a `leave out` row does not name the missing subject, or a judged view shows
@@ -130,10 +135,10 @@ The reviewer of the scene plan fails the plan when:
 
 ## Switch off only at run time
 
-**The scene ships with every planned technique on.** Only the engine's quality
-control, or a quality preset, may lower or switch off a technique, on a device
-whose measured frame rate requires it. A cost that somebody guessed beforehand
-removes work that the device may well have carried.
+**The scene ships with every technique of its plan on.** Only the engine's
+quality control, or a quality preset, may lower or switch off a technique, on a
+device whose measured frame rate requires it. A cost that somebody guessed
+beforehand removes work that the device may well have carried.
 
 Write the switch-off order under the technique plan. What viewers miss least
 goes first. The settings and savings stay empty until they are measured:
