@@ -2,10 +2,10 @@
 
 [pipeline](pipeline.md) gives the order of work, the gates and their numbers.
 This reference holds the craft under each stage: how studios build kits and
-trims, set density, place decals, dress a room, light it, grade it, check it
-against photographs and deliver it to a browser. Open it when a stage needs
-the detail, and take thresholds from the pipeline's gates table, where each
-one carries its source.
+trims, set density, place decals, dress a scene, light it, grade it, check it
+against photographs and deliver it. Open it when a stage needs the detail, and
+take thresholds from the pipeline's gates table, where each one carries its
+source.
 
 Sections:
 
@@ -19,13 +19,13 @@ Sections:
 - [Levels of detail, shadow proxies and
   bevels](#levels-of-detail-shadow-proxies-and-bevels)
 - [Materials in practice](#materials-in-practice)
-- [Dressing a room](#dressing-a-room)
+- [Dressing a scene](#dressing-a-scene)
 - [Light in practice](#light-in-practice)
 - [Probes, shadows and reflections](#probes-shadows-and-reflections)
 - [Composition, colour and grade](#composition-colour-and-grade)
 - [Reference capture and photoreal
   checks](#reference-capture-and-photoreal-checks)
-- [Browser delivery in practice](#browser-delivery-in-practice)
+- [Delivery in practice](#delivery-in-practice)
 - [Cheap tests before you trust the
   plan](#cheap-tests-before-you-trust-the-plan)
 
@@ -84,17 +84,17 @@ Sections:
 - **Clearances are widths.** Published clearances are widths in metres: an
   accessible route is at least 915 mm and a turning circle 1,525 mm. A share
   of the floor is not a clearance.
-- **Bands of detail are relative to the space.** Inside a room, judge detail
-  in bands the room has (the focal object, the walls, the view outside), not
-  in fixed distance bands that a small room never reaches.
-- **Furnish from the concept's clusters, not the free spots.** The density
-  of a concept comes from how its groups crowd a corner, a wall or a bench.
-  Copy each group's place and order and its number of pieces, not one
-  example per listed type, and check that structural posts stand where the
-  concept sets them, inboard of the walls where it draws side aisles. Have a
-  separate reviewer fail the mock-up against the concept region by region. An
-  item moved to an open spot because the list has one fails the review even
-  when every listed item is present.
+- **Bands of detail are relative to the space.** Judge detail in the bands
+  that the scene has, such as the focal object, the walls and the view outside
+  for a room, or the near bank, the far bank and the ridge for a valley. Fixed
+  distance bands miss in both: a small room never reaches the far one.
+- **Furnish from the concept's clusters, not the free spots.** The density of a
+  concept comes from how its groups crowd a corner, a wall, a kerb or a tree.
+  Copy each group's place and order and its number of pieces, not one example
+  per listed type, and check that posts, trunks and other structure stand where
+  the concept sets them. Have a separate reviewer fail the mock-up against the
+  concept region by region. An item moved to an open spot because the list has
+  one fails the review even when every listed item is present.
 - **Decompose the concept before any mock-up geometry.** Write the scene plan
   first: frame and cameras, every structural member with its joints, angles
   and supports, each picture section mapped to the 3D space, each item with
@@ -118,17 +118,17 @@ Sections:
   boxes and depth order against the pictures, expands every counted piece to
   its own place row, and judges the render, not only the plan text. Build no
   stand-in until the plan is signed.
-- **Check every mock-up render against its light and shell claims.** Close
-  the shell at each junction (roof deck to wall top, eaves fascia) and scan
-  the side and hero renders for a bright slit where sky shows through. Put
-  each light outside its opaque mesh and nearby clutter, then measure the
-  pool it should make (bench, table, curtain) in pixels; a spot aimed only
-  at the first object often overshoots onto the back wall, so check the
-  flanking surfaces stay dark and highlights are not clipped. Project the
-  foreground and end clusters through the camera's field to confirm the
-  chosen lens frames them at the concept's proportions. Keep the plan view
-  square to the hall's length with roof framing hidden, and keep scale
-  figures in the grey pass only.
+- **Check every mock-up render against its light and shell claims.** Close the
+  shell at each junction (roof deck to wall top, eaves fascia) and scan the side
+  and hero renders for a bright slit where sky shows through. Put each light
+  outside its opaque mesh and nearby clutter, then measure the pool it should
+  make (bench, doorway, pavement) in pixels; a spot aimed only at the first
+  object often overshoots onto what stands behind it, so check that the flanking
+  surfaces stay dark and highlights are not clipped. Project the foreground and
+  end clusters through the camera's field to confirm the chosen lens frames them
+  at the concept's proportions. Keep the plan view square to the scene's main
+  axis with roofs and tree crowns hidden, and keep scale figures in the grey
+  pass only.
 - **Match a camera to the concept only to start the blockout.** Artists solve
   it (fSpy is one tool), overlay the concept on the engine view, and keep
   adjusting the camera as the blockout grows. Painted perspective often
@@ -238,10 +238,11 @@ Sections:
   object's size on screen, and CryEngine by distance together with the
   object's size; none uses a fixed distance band. Unreal's default groups give
   props and architecture four levels at half the triangles each.
-- **Inside a small room, few levels pay off.** Give a prop of 5,000 triangles
-  or more its full mesh plus one level at half the triangles, switched by
-  screen size with a cross-fade, and use no impostors inside; nothing in a
-  room is far enough away for more.
+- **In a small space, few levels pay off.** Give a prop of 5,000 triangles or
+  more its full mesh plus one level at half the triangles, switched by screen
+  size with a cross-fade, and use no impostors; nothing there is far enough away
+  for more. A landscape or a street needs the whole range, from full mesh to
+  impostor.
 - **Shadow proxies for static geometry.** Offline meshes with 60 to 80% fewer
   triangles can cast the shadows of static level geometry (Killzone Shadow
   Fall).
@@ -286,9 +287,10 @@ Sections:
   supersampling bug); an sRGB shortcut, which is most wrong for dark albedos;
   exposure metered after the albedo; and the tone curve.
 
-## Dressing a room
+## Dressing a scene
 
-- **Write the room's people and story first.** Bethesda dresses to the
+- **Write the place's people and story first.** For nature, write what shaped it
+  instead: water, wind, rock falls, animals, paths. Bethesda dresses to the
   occupants' "preferences and personalities"; XCOM 2's artist wrote "WHO lived
   there" beside each room in the level list.
 - **Follow the rules of placed storytelling** (Smith and Worch): build a
@@ -318,7 +320,8 @@ Sections:
   be essential" in a dark corner (Arkane); "we don't reduce detail so much as
   focus it" (Boss Key). Keep calm areas beside busy ones; one practitioner
   aims for about 70% rest and 30% detail.
-- **Give every wall a large anchor.** Keep each wall's dressed length within
+- **Give every side a large anchor:** each wall of a room, each front of a
+  street, each bank of a river. Keep each side's dressed length within
   about 15 percentage points of the concept's, or write the reason for the
   cut; a generated concept can overfill, so its share is not always one to
   copy.
@@ -331,8 +334,8 @@ Sections:
   settle states its contact: two points for a leaning item, a hook for a hung
   one. Check contact points at the lowest subdivision level.
 - **Tolerances depend on the camera that judges the view.** A floating gap no
-  larger than one pixel at the nearest judged camera is about 1.5 mm at 1.5 m
-  and 3 mm at 3 m for a 60-degree, 1,080-pixel camera; a narrower lens has
+  larger than one pixel at the nearest judged camera is about 1.6 mm at 1.5 m
+  and 3.2 mm at 3 m for a 60-degree, 1,080-pixel camera; a narrower lens has
   smaller pixels and a wider one larger. Hard props on hard floors do not
   sink; soft or irregular items, such as coils, sacks and hung cloth, may sink
   5 to 10 mm. An item that leans on purpose carries a written waiver.
@@ -342,13 +345,13 @@ Sections:
   physics runs and plan sight-line blockers with design (Naughty Dog). "No
   screenshot can replace a playtest."
 - **Props shape the light.** "A motivated light is a light source with a
-  plausible fixture." Two similar sources frame what sits between them.
-  Choose props that cast broken shadows, as Naughty Dog chose racks for "cast
+  plausible fixture." Two similar sources frame what sits between them. Choose
+  props that cast broken shadows, as Naughty Dog chose racks for "cast
   interesting and broken shadows throughout the space", and where the camera
   path is fixed, hide off-camera blockers ("flags") to shape the light. From
   each camera stop, nothing stands between the camera and the focal object's
-  point of use, and each wall shows at least one cast shadow from a prop; the
-  reserved cones of the lamps win over that shadow.
+  point of use, and each lit side shows at least one cast shadow from a prop;
+  the reserved cones of the lamps win over that shadow.
 
 ## Light in practice
 
@@ -366,12 +369,13 @@ Sections:
 - **Film ratios are a vocabulary, not a target.** Key-to-fill of 2:1 (1 stop)
   reads soft, 4:1 (2 stops) dramatic, 8:1 (3 stops) noir and 16:1 or more low
   key. The scene's own targets come from its concept regions.
-- **Exposure and luminance.** With the meter constant K = 12.5, luminance is
-  L = 2^(EV100 − 3) cd/m², so EV100 0 is 0.125 cd/m² and EV100 10 is 128.
-  Interiors sit at EV100 4 to 7 in Unity's guide and home interiors at 5 to 7
-  in the ANSI table. Meter the light before the albedo, as Frostbite and
-  Activision do: metering after it exposes a dark room too bright, and Sucker
-  Punch found the loop drove its albedos too dark.
+- **Exposure and luminance.** With the meter constant K = 12.5, luminance is L =
+  2^(EV100 − 3) cd/m², so EV100 0 is 0.125 cd/m² and EV100 10 is 128. Take the
+  band of the scene from a published exposure table: interiors sit at EV100 4 to
+  7 in Unity's guide and home interiors at 5 to 7 in the ANSI table. Meter the
+  light before the albedo, as Frostbite and Activision do: metering after it
+  exposes a dark room too bright, and Sucker Punch found the loop drove its
+  albedos too dark.
 - **Light-map density.** Unity's default is 40 texels per metre (2.5 cm), and
   its indirect-only map 2 per metre; Battlefront used about 50 cm and
   Battlefront II about 25 cm texels for indirect light. Put resolution where
@@ -405,7 +409,7 @@ Sections:
   thumb uses it.
 - **Turn on contact shadows where the engine has them.** Unreal's are off by
   default; its examples use a length of 0.1 of the screen.
-- **Shadow maps are fine at room scale.** A 90-degree spot with a 512 map
+- **Shadow maps are fine at close range.** A 90-degree spot with a 512 map
   gives texels of about 2 mm at 0.5 m and 8 mm at 2 m, far finer than a light
   map, which is why moving objects keep runtime shadows.
 - **Occlude specular too.** Without specular occlusion a cubemap glows in the
@@ -417,7 +421,7 @@ Sections:
 - **Place reflection probes by surface and by light.** Put one at the centre
   of each strongly reflective surface and one in each area of distinct light;
   overlap their volumes for smooth blends; parallax-correct them with a box
-  that fits the room (Lagarde and Zanuttini). Keep captures away from nearby
+  that fits the space (Lagarde and Zanuttini). Keep captures away from nearby
   geometry.
 - **Fade the cubemap by roughness.** Unreal mixes the cubemap with the light
   map's indirect diffuse, fully at roughness 0.3 and not at all below 0.1, to
@@ -497,14 +501,35 @@ Sections:
   real-world light than under simple lights; no source ranks a material cue
   above lighting.
 - **Blind tests by the numbers.** Show single images for up to 5 seconds at
-  game resolution: about 20 photographs of comparable real rooms mixed with
+  game resolution: about 20 photographs of comparable real places mixed with
   about 20 game frames. A formal result needs at least 15 observers who did
   not work on the scene. With two choices, a one-sided p below 0.05 needs 15
   of 20 answers right, 26 of 40, or 59 of 100. Untrained observers lean
   towards answering "photo", which flatters a render, so report that bias
   with the result.
 
-## Browser delivery in practice
+## Delivery in practice
+
+For every target:
+
+- **Budget each device class apart.** A desktop, a console, a phone and a
+  browser on each of them have different memory, draw-call, triangle and
+  download limits. Take each limit from the platform's and the engine's
+  documentation, write it into the brief, and measure on the slowest device of
+  each class.
+- **Measure the frame time, not the refresh.** Report GPU pass time from
+  timestamp queries, or the frame time with the frame-rate cap off, over five
+  runs, with the median and the spread; capped frame intervals hide the real
+  cost.
+- **Ship only what is referenced.** Build the output from what the manifest or
+  the map references, fail the build on an unreferenced, missing or wrong-hash
+  file, and print a size report per file. Folders copied wholesale, such as an
+  engine's always-included resources folder, ship everything in them.
+- **Show a first frame early.** Load the lowest level of detail first and
+  stream the rest, light maps included. A console's 20-second static-screen
+  limit is a fail line, not a target.
+
+For a browser target:
 
 - **Know WebGPU's limits.** It has no three-channel 8-bit format (an rgb8 map
   lands as rgba8unorm at 4 bytes); rgb9e5ufloat is the cheapest uncompressed
@@ -516,33 +541,24 @@ Sections:
 - **Choose geometry compression by decode time.** The meshopt decoder runs at
   about 1 GB/s; Draco decoded 25 to 39 times slower in its author's tests,
   although its files are usually smaller.
-- **Show a first frame early.** KTX2 stores mips smallest first "to display a
-  low resolution image quickly"; load the lowest level of detail first and
-  stream the rest, light maps included.
+- **Use KTX2 for the early frame.** It stores mips smallest first "to display a
+  low resolution image quickly".
 - **Keep the main thread free.** Work in chunks of 50 ms or less, answer input
   within 100 ms, and make a first load interactive in 5 s or less on a
-  mid-range phone (RAIL). A console's 20-second static-screen limit is a fail
-  line, not a target.
-- **Starting budgets for one scene** [synthesis]: GPU-resident bytes 512 MiB
-  on a desktop and 256 MiB on a mid-range phone; 1,000 draw calls a frame on a
-  desktop and 200 on a phone (PlayCanvas gives 100 to 200 as "a rough target
-  for low end mobile devices"); 3M triangles on a desktop and 750k on a
-  phone; 20 MB before the first frame on a desktop and 10 MB on a phone.
+  mid-range phone (RAIL).
+- **Starting budgets for one browser scene** [synthesis]: GPU-resident bytes 512
+  MiB on a desktop and 256 MiB on a mid-range phone; 1,000 draw calls a frame on
+  a desktop and 200 on a phone (PlayCanvas gives 100 to 200 as "a rough target
+  for low end mobile devices"); 3M triangles on a desktop and 750k on a phone;
+  20 MB before the first frame on a desktop and 10 MB on a phone.
 - **Measure each stage.** Mark each file's fetch, decode, transcode, upload
   and first frame with performance.mark and performance.measure; observe
   long-animation-frame entries for every frame over 50 ms; time GPU passes
   with timestamp queries (rounded to 100 µs); and test phone memory on a real
   phone, because performance.memory exists only in Chrome and Edge.
-- **Measure the frame time, not the refresh.** Report GPU pass time from
-  timestamp queries, or the frame time with the frame-rate cap off, over five
-  runs, with the median and the spread; capped browser frame intervals hide
-  the real cost.
-- **Ship the closure of the manifest.** Build the output from what the
-  manifest references; prune and deduplicate glTF data (glTF Transform's prune
-  and dedup); fail the build on an unreferenced, missing or wrong-hash file;
-  print a size report per file. Folders copied wholesale, such as a bundler's
-  public folder or an engine's always-included resources folder, ship
-  everything in them, so check them the same way.
+- **Prune and deduplicate glTF data** (glTF Transform's prune and dedup). A
+  bundler's public folder ships everything in it, so check it like any other
+  output.
 
 ## Cheap tests before you trust the plan
 
@@ -556,30 +572,30 @@ before the gates block anything.
   gates table's tolerance, and the falloff exponent is 2 ± 0.1. A light with a
   range cut-off or a windowed falloff fails, and the engine's light units or
   range need a change before any physical rule can hold.
-- **The concept's light is a target a lit room can reach.** Collect 20 to 30
-  photographs of comparable rooms in the same lighting state, licensed or the
+- **The concept's light is a target real light can reach.** Collect 20 to 30
+  photographs of comparable places in the same lighting state, licensed or the
   owner's own, for measurement only. Set the region bands on half of them.
   Measure the other half, every concept view, the known flat renders, and a
   path-traced render of the planned fixtures in physical units, all with the
-  openings (doorways, windows, lit niches) masked, because the brightest 5%
-  of a frame follows them. The bands hold at least 80% of the held-out
-  photographs and every concept view, and fail the flat renders. If the
+  openings (doorways, windows, lit niches) and the sky masked, because the
+  brightest 5% of a frame follows them. The bands hold at least 80% of the
+  held-out photographs and every concept view, and fail the flat renders. If the
   concepts sit outside the photographs' range, take the bands from the
   photographs and record the departure; if the path-traced planned fixtures
   cannot reach the bands, the bands are wrong for this space.
 - **A painted vignette is not light.** A concept's fall towards its edges can
-  be a painted vignette. Fit the concept's ceiling and floor luminance against
+  be a painted vignette. Fit the concept's upper and lower luminance against
   the distance from the frame's centre and compare the fit with the engine's
   own vignette curve before treating the fall as light.
 - **The concept views can be framed from inside the space.** Solve each
-  concept's camera in the planned room from its measured lens and the room's
-  lines, and check that each standing point lies inside the walls and the
-  camera limits with the lens within 5 degrees. A view that cannot be framed
-  gets a new framing from the author before any light gate can block on it.
-- **How much of the gap is light.** Bake a grey preview map with every room
+  concept's camera in the planned space from its measured lens and the scene's
+  lines, and check that each standing point lies inside the space and the camera
+  limits with the lens within 5 degrees. A view that cannot be framed gets a new
+  framing from the author before any light gate can block on it.
+- **How much of the gap is light.** Bake a grey preview map with every
   surface at sRGB 128 and the current fixtures, and draw the judged views in
   the engine and in a path tracer. Engine grey against path-traced grey says
-  whether the engine's light path or the fixture plan makes the room flat.
+  whether the engine's light path or the fixture plan makes the scene flat.
   Ratios within one surface, such as a floor's fall from beside the focal
   object to the front edge, depend little on albedo: if the grey frames are
   as flat as the textured ones, the light makes the flatness, not the

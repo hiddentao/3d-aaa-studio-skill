@@ -168,11 +168,11 @@ goes first. The settings and savings stay empty until they are measured:
    the whole frame is such a setting too, with F13 to repair it.
 4. **Measure on the device.** Use the shipped build, its heaviest judged view
    and a moving clip, and read frame time as
-   [craft](craft.md#browser-delivery-in-practice) says. Measure with
-   everything on. While the device misses its target, take the next step and
-   measure again, and stop at the first step that reaches it. Write the device
-   and both frame times in the row. A step that saves nothing measurable
-   leaves the order, and its technique stays on.
+   [craft](craft.md#delivery-in-practice) says. Measure with everything on.
+   While the device misses its target, take the next step and measure again, and
+   stop at the first step that reaches it. Write the device and both frame times
+   in the row. A step that saves nothing measurable leaves the order, and its
+   technique stays on.
 5. **Let the engine take the same steps.** When its quality control works
    live, it steps down only after the frame time has stayed over the target,
    and steps up more slowly, so that the picture does not flicker between two

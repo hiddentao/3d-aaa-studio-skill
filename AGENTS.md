@@ -1,12 +1,13 @@
 # Tripo3D models, finished in Blender
 
 Rules for making 3D models with Tripo3D and refining them in Blender, from a
-written spec to an engine-ready GLB.
+written spec to a file the target engine reads. Any generator or modelling tool
+that gives the same result can take the same step.
 
 This file is for agents without Agent Skills support. If your tool supports
-skills, install the `3d-aaa-studio/` directory instead. It has the
-full detail in twelve reference files and seven Blender scripts, and the agent
-reads each reference only when a task needs it.
+skills, install the `3d-aaa-studio/` directory instead. It has the full detail
+in its reference files and its scripts, and the agent reads each reference only
+when a task needs it.
 
 ## The rules
 
@@ -22,23 +23,23 @@ to four concept pictures, or take the human's, and have the human accept
 one. Name each visible face by its place in the picture, because image models
 confuse an object's own left and right.
 
-**3. Break a scene into items, give each a role, and model only what the
-player cares about.** Tripo3D makes one object per run. Ask the human where
-the player can go, what they can use, how close the camera comes and what the
-budget is. Then sort every item into a role: focal object, interactive, near
-dressing, far dressing or background, and into a tier: interactive (its own
-AAA run), set dressing (a cheaper run, copies reused), background (a picture
-on a card or in the wall's texture, no run) or backdrop (one wide picture).
-The role sets the item's texture size, triangle cap and levels of detail
-before it is modelled: props 512 texels a side, hero props 1,024, room 1,024
-except stone and floor 2,048, table 2,048. Anything placed more than once
-shares one level-of-detail set, anything beyond the first metre of play
-distance gets at least two, and a model over its cap needs the author's signed
-exception with its cost. Put unclear items in the background, and let the
-human move items between tiers before you spend anything. Walls, floors,
-glass, rope and chains are Blender builds. Draw each item that gets a run on
-its own from the scene, naming each unusual part and each material colour in
-words.
+**3. Break a scene into items, give each a role, and model only what the player
+cares about.** Tripo3D makes one object per run. Ask the human where the player
+can go, what they can use, how close the camera comes and what the budget is.
+Then sort every item into a role: focal object, interactive, near dressing, far
+dressing or background, and into a tier: interactive (its own AAA run), set
+dressing (a cheaper run, copies reused), background (a picture on a card or in a
+surface's texture, no run) or backdrop (one wide picture). The role sets the
+item's texture size, triangle cap and levels of detail before it is modelled:
+the starting texture sizes for a browser are 512 texels a side for a prop, 1,024
+for a hero prop or a large surface, and 2,048 for a large surface with close
+relief or the focal object. Anything placed more than once shares one
+level-of-detail set, anything beyond the first metre of play distance gets at
+least two, and a model over its cap needs the author's signed exception with its
+cost. Put unclear items in the background, and let the human move items between
+tiers before you spend anything. Walls, floors, glass, rope and chains are
+Blender builds. Draw each item that gets a run on its own from the scene, naming
+each unusual part and each material colour in words.
 
 **4. Make matched views, and have them reviewed before you pay.** Make the
 front first, then the left, back and right from the concept and the passed
@@ -98,11 +99,11 @@ scene is finished only in the target engine, in its own light. The scene
 pipeline is in `3d-aaa-studio/references/pipeline.md`, and it holds for any
 image model that makes the concept art and views.
 
-**13. For the web, hand the engine what it reads.** One GLB per model,
-compressed textures in the format the engine takes, levels of detail in a form
-it understands, and each file loaded once then instantiated. Importers differ
-between engines, so read the target engine's documentation. null3d is one
-worked example in `3d-aaa-studio/references/blender.md`.
+**13. Hand the engine what it reads.** One file per model, compressed textures
+in the format the engine takes, levels of detail in a form it understands, and
+each file loaded once then instantiated. Importers differ between engines, so
+read the target engine's documentation. The steps are in
+`3d-aaa-studio/references/blender.md`.
 
 **14. Live Blender is for trying things.** Sculpt and compare views in the
 open Blender, then write the same steps into the build script. A hand edit
@@ -140,52 +141,48 @@ envelope, origin and mount, at its real size, place and facing (never a flat
 card or a mesh whose bounds or origin differ from the finished piece), a
 human-height figure, the focal object and the zones other things own. The clay
 pass draws every stand-in at one flat mid-grey under neutral shading, with no
-designed fixture and no light map, as orthographic elevations of every wall, a
-top-down plan and the judged views at low fidelity. Before the author sees it,
-the placed-mesh audit fails on any undeclared interpenetration and on any item
-whose declared support its geometry contradicts or that nothing holds. The
-author signs the placement sheet: the item list, sizes, clearances, supports
-and touching pairs; an unclear support or touching pair is the author's
-recorded answer, never settled by taste. The sheet also names the set the
-opening camera must see; only that set is measured against the first-frame
-budget, and everything outside it is staged to arrive after the first frame.
-The lit review then puts each
-stand-in at its class's planned albedo and roughness as flat values with no
-textures, lights it with the planned fixtures in physical units and their
-shadows, a preview bake, the reflection probes and a fixed exposure, and signs
-light alone. Items absent by design are listed, not drawn. Before the whole
-room, give each group of neighbours (a windowsill, a tool board, a bench run, a
-shelf) its own close mock-up from the camera that judges that area, and have
-the author pass the group. Every one of these mock-ups is a low-fidelity
-render: the reference picture that feeds an item's run is a separate,
-high-fidelity drawing, never a mock-up frame. Before the author sees the
-mock-up, an independent reviewer who placed nothing runs at least five
-mandatory fidelity rounds (one reviewer or a team split by view or region) on
-the rendered mock-up against the signed plan and
-the approved concept pictures: it traces every plan id and child row to one
+designed fixture and no light map, as orthographic elevations of every main face
+(a wall, a street front, a bank, a side of the object), a top-down plan and the
+judged views at low fidelity. Before the author sees it, the placed-mesh audit
+fails on any undeclared interpenetration and on any item whose declared support
+its geometry contradicts or that nothing holds. The author signs the placement
+sheet: the item list, sizes, clearances, supports and touching pairs; an unclear
+support or touching pair is the author's recorded answer, never settled by
+taste. The sheet also names the set the opening camera must see; only that set
+is measured against the first-frame budget, and everything outside it is staged
+to arrive after the first frame. The lit review then puts each stand-in at its
+class's planned albedo and roughness as flat values with no textures, lights it
+with the planned fixtures in physical units and their shadows, a preview bake,
+the reflection probes and a fixed exposure, and signs light alone. Items absent
+by design are listed, not drawn. Before the whole scene, give each group of
+neighbours (a shelf, a tool board, a shop front, a stretch of bank) its own
+close mock-up from the camera that judges that area, and have the author pass
+the group. Every one of these mock-ups is a low-fidelity render: the reference
+picture that feeds an item's run is a separate, high-fidelity drawing, never a
+mock-up frame. Before the author sees the mock-up, an independent reviewer who
+placed nothing runs at least five mandatory fidelity rounds (one reviewer or a
+team split by view or region) on the rendered mock-up against the signed plan
+and the approved concept pictures: it traces every plan id and child row to one
 registry entry and builder handler (unknown or unbuilt ids fail the build),
-checks size, material class and path detail, crops each view against the
-concept with projected boxes, and records findings and verdicts in a separate
-review file. The same reviewer fails it against the
-approved concept pictures on structure, layout, item presence and density and
-each item's position relative to its neighbours, including posts that stand
-inboard of the walls where the concept draws side aisles, and every placed
-item names the concept picture and region that shows it there; an item the
-concept does not draw where the mock-up puts it fails even when the inventory
-lists it. Render the
-lit review from every
-judged camera and from above; the author checks the light alone (pools and
-falloff, contact and cast shadows, reflections on glossy proxies, the view
-through each opening), and the agent changes it and renders again until the
-author signs the light sheet: the light plan and each judged camera's lens and
-heading. The signed placement table is a file the placement test reads: no
-item more than 1 cm or 1 degree from its row without the author's recorded
-decision, and no item the author ruled out present in the scene. No paid item
-run starts before this mock-up is approved. After the approval, draw each item
-alone from the scene and its crop, make its reference views, have the author
-approve them, then run the item through Tripo3D and Blender with its materials
-and textures (sourcing photoreal references where needed), and assemble the
-scene from the finished items.
+checks size, material class and path detail, crops each view against the concept
+with projected boxes, and records findings and verdicts in a separate review
+file. The same reviewer fails it against the approved concept pictures on
+structure, layout, item presence and density and each item's position relative
+to its neighbours, including the line that each post, trunk or rock face stands
+on, and every placed item names the concept picture and region that shows it
+there; an item the concept does not draw where the mock-up puts it fails even
+when the inventory lists it. Render the lit review from every judged camera and
+from above; the author checks the light alone (pools and falloff, contact and
+cast shadows, reflections on glossy proxies, the view through each opening), and
+the agent changes it and renders again until the author signs the light sheet:
+the light plan and each judged camera's lens and heading. The signed placement
+table is a file the placement test reads: no item more than 1 cm or 1 degree
+from its row without the author's recorded decision, and no item the author
+ruled out present in the scene. No paid item run starts before this mock-up is
+approved. After the approval, draw each item alone from the scene and its crop,
+make its reference views, have the author approve them, then run the item
+through Tripo3D and Blender with its materials and textures (sourcing photoreal
+references where needed), and assemble the scene from the finished items.
 
 **19. Run the light pass on the lit mock-up after the clay pass is signed,
 and sign light alone.** First bake every surface at sRGB 128 to judge the
@@ -198,15 +195,15 @@ Placement stays frozen by the clay signature, and the author signs the light
 sheet for this pass alone.
 
 **20. Realism is light first, and use alongside it.** No constant, unoccluded
-ambient term carries the room; a fill needs a believable source and direction,
+ambient term carries the scene; a fill needs a believable source and direction,
 and no specular when it is faint. Live and baked lights share one tested
 conversion from lumens and Kelvin, and the light-map strength stays at its
 physical value. Each area the light plan marks lit gets a source close enough
-for its planned gradient; areas marked dark get none. Bake the static shadows
-of wall objects at about 0.75 cm a texel on the lit patches. Openings show the
-outside in the same units and exposure. Split a number into its sources before
-changing a light. The scene's amount of clutter and wear is chosen with its
-design and carried from the concept through the mock-up to the materials and
+for its planned gradient; areas marked dark get none. Bake the static shadows of
+small fixed objects at about 0.75 cm a texel on the lit patches. Openings show
+the outside in the same units and exposure. Split a number into its sources
+before changing a light. The scene's amount of clutter and wear is chosen with
+its design and carried from the concept through the mock-up to the materials and
 parity. Wear and tear is the second realism indicator beside clutter: paint it
 into the albedo, roughness and normal maps or build it as geometry, keep each
 map's mean inside its measured band, and never rely on live decals over baked
@@ -261,14 +258,14 @@ recorded and verified from every judged camera; an item that is turned, scaled
 or offset wrongly counts as missing. A reviewer re-derives each transform from
 the signed table and fails what the numbers cannot reproduce.
 
-**29. Keep every item out of the zones others own.** Player bays, camera
-paths, the drop of a hanging fixture, door swings, fixture extents and judged
-sight lines belong to something else. Keep a placement table with a measured
-clearance per item to every reserved zone, and assert it in a test. Test the
-anchors first, then each placed mesh's real box from its geometry and
-transforms against the walls, the floor and every zone; an anchor test passes
-a wide item whose box crosses the line. Declare each wall item's mount face
-and allowed recess, and the signed pieces that may enter a zone.
+**29. Keep every item out of the zones others own.** Display spaces, camera
+paths, the drop of a hanging fixture, door swings, vehicle paths, fixture
+extents and judged sight lines belong to something else. Keep a placement table
+with a measured clearance per item to every reserved zone, and assert it in a
+test. Test the anchors first, then each placed mesh's real box from its geometry
+and transforms against the walls, the ground and every zone; an anchor test
+passes a wide item whose box crosses the line. Declare each wall item's mount
+face and allowed recess, and the signed pieces that may enter a zone.
 
 **30. One command rebuilds the scene, and every rebuild is diffed.** Build
 from committed sources only. A structural diff of materials, meshes, triangles
@@ -295,34 +292,35 @@ sources, its current output and the shipped files. Delete superseded levels,
 replaced maps, tuning backups and models no longer placed by any scene, in the
 same change; keep licence notes and audit the shipped manifest both ways.
 
-**35. For a browser, ship compressed, counted parts inside a budget.** Keep a
-small metadata file with binary payloads beside it, never base64 inside JSON.
-Repack the light-map atlas, store light maps as compressed HDR textures, set
-memory budgets per device class, and keep the longest silent gap of the
-loading screen to one second on every device. Name the reference device and
-network before production: a mid-range phone and 20 Mbit/s, with a 10 Mbit/s
-floor. Pass the first-frame line: at most 20 MiB downloaded, 80 MiB resident,
-24 pipelines, 800,000 triangles and 200 draws, inside 20 seconds to the drawn
-play frame; the download halves at 10 Mbit/s. Keep the full scene inside 256
-MiB of textures on a phone and 512 MiB on a desktop, never bypass the engine's
-texture cap, and never raise the shared heap past its supported maximum
-without a measurement. Count the costs the asset list hides: sequential
-fetches, duplicate downloads, textures decoded before they are visible,
-pipeline builds and the copies a phone keeps per texture. A model streamed
-after the first frame is a budget entry.
+**35. Ship compressed, counted parts inside a budget for each device class.**
+Before production, name a reference device for each class that ships (desktop,
+console, phone, browser), and write its limits for download or install size,
+texture memory, pipelines, triangles, draws and time to the first frame. Repack
+the light-map atlas, store light maps as compressed HDR textures, never bypass
+the engine's texture cap, and keep the longest silent gap of the loading screen
+to one second on every device. Count the costs the asset list hides: sequential
+reads, duplicate downloads, textures decoded before they are visible, pipeline
+builds and the copies a device keeps per texture. A model streamed after the
+first frame is a budget entry. For a browser target, keep a small metadata file
+with binary payloads beside it, never base64 inside JSON, and never raise the
+shared heap past its supported maximum without a measurement. The first-frame
+line for a browser on a mid-range phone at 20 Mbit/s is at most 20 MiB
+downloaded, 80 MiB resident, 24 pipelines, 800,000 triangles and 200 draws,
+inside 20 seconds to the drawn play frame; the download halves at 10 Mbit/s. In
+a browser, keep the full scene inside 256 MiB of textures on a phone and 512 MiB
+on a desktop.
 
 **36. Build with one agent, judge with another.** Every stage gets an
 adversarial reviewer that did not build it and is told to attack the work. A
-builder never passes its own work, and the author signs each gated step.
-The reviewer may run on the model in this session or on a different AI model
-from the builder; a separate reviewer agent that did not build the work is
-what this rule requires.
+builder never passes its own work, and the author signs each gated step. The
+reviewer may run on the same AI model as the builder or on a different one; a
+separate reviewer agent that did not build the work is what this rule requires.
 
 **37. Know the five changes that do not help.** More polygons or larger
 textures everywhere; repainting targets before parity or redrawing the
 concept; tuning the fill, the light-map strength, the exposure or the post
 sliders to hit a mean; chasing the concept's object count instead of dressing
-each wall from a written story and one anchor; and small blind tests or
+each side from a written story and one anchor; and small blind tests or
 whole-frame scores across framings. The studio practice under each stage is
 in `3d-aaa-studio/references/craft.md`.
 
@@ -452,9 +450,14 @@ Test before you commit: for every sentence you add, ask whether a reader on a
 different project could follow it. If not, rewrite it or cut it. Project
 detail belongs in that project's own documents, not in this skill.
 
-The one exception is a named third-party tool that the skill chooses to
-recommend, such as the web engine it prefers: that is a recommendation for
-every reader, not a description of one project.
+Name a tool or service only when the reader needs it to run the skill, and name
+an engine or studio only as the source of a number or a method. Never take one
+engine as the target: where a rule depends on the engine, send the reader to
+that engine's documentation. Make each rule hold for an interior, an exterior,
+nature, a city, a vehicle and a single product, and vary the examples.
+
+Keep the lesson and its reason, and drop where and when it was learned. A date
+belongs only beside a price, a version, a licence or a service's limit.
 
 **Write enduring rules, not history.** Put no changelog, dated entry, owner
 attribution, round number or amendment note in the skill docs; version

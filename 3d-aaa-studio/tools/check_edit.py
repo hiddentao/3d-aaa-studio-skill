@@ -2,9 +2,9 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "opencv-python-headless", "pillow"]
 # ///
-"""Checks that an edited concept picture kept the master's building in place, so
+"""Checks that an edited concept picture kept the master's structure in place, so
 an edit can be used as a reference: a bare frame with the props taken out, or
-the same room in another light.
+the same place in another light.
 
     uv run --script tools/check_edit.py master.png bare-frame.png \
         --inventory inventory/planner-inventory.json --out bare-frame-check.png

@@ -11,20 +11,20 @@ const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compa
   "measure_frame.py", "audit_scene.py", "inventory_grid.py", "compare_inventory.py", "project_landmarks.py",
   "read_pictures.py", "scene_record.py", "measure_picture.py", "compare_scene.py", "check_edit.py"];
 
-// The skill was cut from one machine's working setup. These are the values
-// that must not travel with it: a home folder, the tools that ran it, and the
-// project it was first written for. The repository URL is the one place the
-// owner's name belongs. null3d, the public web engine that the skill
-// recommends, is not a leak.
-const LEAKS = [
-  /\/Users\//,
-  /\/home\/[a-z]/,
-  /claude-profiles/i,
-  /\borca\b/i,
-  /sky-courier/i,
-  /hiddentao/i,
+// A home folder names one person's machine, so none may travel with the skill.
+const HOME_FOLDERS = [/\/Users\/\w/, /\/home\/[a-z]/, /\b[A-Z]:\\Users\\/i];
+
+// The skill is written for any project. This wording ties a rule to one
+// project, or tells the story of one dated test in place of the rule.
+const ONE_PROJECT = [
+  /\bour (own )?(scene|project|game|room|venue|level|demo|engine|repo|repository)s?\b/i,
+  /\bthis session's\b|\b(model|project|scene|game) (in|of) this session\b/i,
+  /\b(project|game|scene|room) (that )?this skill (comes|came|grew|was)\b/i,
+  /\bthe (author|owner|user)'s (own )?(game|project|venue|demo)\b/i,
+  /\b(test|run|trial|review|session) (on|of) 20\d\d-\d\d/i,
+  /\btested on 20\d\d-\d\d/i,
+  /\bin the (test|run|trial)( above)?,/i,
 ];
-const LEAK_ALLOWED = /github\.com\/hiddentao/gi;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fail = [];
@@ -213,16 +213,29 @@ for (const [file, text] of files) {
   });
 }
 
-// --- nothing from the machine this was cut from -----------------------------
+// --- no home folder, and no owner's name outside the repository's address ---
 // The skill directory and AGENTS.md are the files that travel into other
 // people's tools and repositories.
+const owner = JSON.parse(readFileSync(`${root}/.claude-plugin/marketplace.json`, "utf8")).owner.name.toLowerCase();
 const travelling = [...filesUnder(SKILL_DIR).filter((f) => !BINARY.test(f)), `${root}/AGENTS.md`];
 for (const path of travelling) {
-  const text = readFileSync(path, "utf8").replace(LEAK_ALLOWED, "");
+  const text = readFileSync(path, "utf8");
   const rel = path.slice(root.length + 1);
-  for (const pattern of LEAKS) {
+  for (const pattern of HOME_FOLDERS) {
     const hit = text.match(pattern);
-    if (hit) fail.push(`${rel}: leaks "${hit[0]}" from the machine it was written on`);
+    check(!hit, `${rel}: names a home folder ("${hit?.[0]}")`);
+  }
+  check(!text.toLowerCase().replaceAll(`github.com/${owner}`, "").includes(owner),
+    `${rel}: names the owner outside the repository's address`);
+}
+
+// --- no file is written for one project -------------------------------------
+// Line breaks are joined first, so a phrase cannot hide across two lines.
+for (const path of filesUnder(root).filter((f) => /\.(md|py|json)$/.test(f))) {
+  const text = readFileSync(path, "utf8").replace(/\s+/g, " ");
+  for (const pattern of ONE_PROJECT) {
+    const hit = text.match(pattern);
+    check(!hit, `${path.slice(root.length + 1)}: speaks of one project ("${hit?.[0]}"); state the general rule`);
   }
 }
 
@@ -380,5 +393,5 @@ if (fail.length) {
   for (const f of fail) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, rule numbers, folder names, " +
+console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, wording for any project, rule numbers, folder names, " +
   "gate sources, removed claims, section lists and the golden set all valid");

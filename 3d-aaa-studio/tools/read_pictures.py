@@ -315,7 +315,7 @@ beams, rafters, braces, boards, walls, floors, openings, straps, plates, bolts.
 
 For every entry:
 name: what it is, as a short singular common noun with at most one describing word, such as \
-"suitcase", "tie beam" or "oil lantern". Put colour, place and order in detail, never in the name.
+"suitcase", "tie beam" or "street lamp". Put colour, place and order in detail, never in the name.
 count: the number you can count. Never write several, some or a few.
 support: what holds it, as a short singular common noun, such as "shelf", "floor" or "post".
 detail: its material, colour, shape, marks and wear, and where it is among others of its kind.

@@ -28,8 +28,8 @@ are under the Apache 2.0 licence. They run on this machine, so the picture is
 not uploaded. --selftest needs only numpy, scipy, Pillow and OpenCV.
 
 The straight edges in the picture fix the camera's tilt, roll and heading, and
-the lens when they converge enough. A view straight along a room does not fix
-the lens: camera.json gives the error, and --lens sets a lens the author
+the lens when they converge enough. A view straight along a room or street does
+not fix the lens: camera.json gives the error, and --lens sets a lens the author
 decided. A picture with few straight edges falls back on the surfaces in the
 depth map, and camera.json says which was used.
 

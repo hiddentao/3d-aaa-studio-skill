@@ -1,10 +1,11 @@
 # Concept art to AAA-quality 3D objects, materials and scenes
 
 An [Agent Skill](https://agentskills.io) that takes a concept picture to an
-engine-ready 3D model, or a whole room, with an AAA finish. An image model
+engine-ready 3D model, or a whole scene, with an AAA finish. An image model
 makes the concept art and reference views, [Tripo3D](https://www.tripo3d.ai)
 makes the base mesh, [Blender](https://www.blender.org) does every refinement,
-and the target engine draws the result.
+and the target engine draws the result. The method does not depend on these
+tools: another generator or modelling tool can take the same step.
 
 It also lists the rendering techniques behind an AAA look, so that light, air,
 ground, plants, water and the final image get the same care as the models.
@@ -38,7 +39,9 @@ Blender and the Tripo3D CLI.
 7. Compare the finished model with the views, then judge it in the game's own
    light at play distance.
 
-### A whole scene or room
+### A whole scene
+
+An interior, a street, a landscape or a vehicle all take the same steps.
 
 0. **Mood art and cameras.** A few mood and colour-key pictures, each fitted
    to a judged camera. For several views, rotate one dressed picture with a
@@ -73,9 +76,10 @@ Blender and the Tripo3D CLI.
    for finish only, sign it, and store the frames and numbers.
 
 Only a paid run, a production bake and a final target wait for a signature.
-The first-frame line is 20 MiB downloaded, 80 MiB resident, 24 pipelines,
-800,000 triangles and 200 draws, inside 20 seconds on a mid-range phone at
-20 Mbit/s.
+Each device class that ships (desktop, console, phone, browser) gets its own
+budget and reference device. For example, the first-frame line for a browser on
+a mid-range phone at 20 Mbit/s is 20 MiB downloaded, 80 MiB resident, 24
+pipelines, 800,000 triangles and 200 draws, inside 20 seconds.
 
 Realism is light first: no constant ambient term, a believable source for every
 fill, one fixed exposure, one regime per prop.
@@ -93,9 +97,8 @@ practice.
   `blender` on the path. Live control needs Blender Lab's
   [MCP add-on and server](https://projects.blender.org/lab/blender_mcp).
 
-Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
-macOS. The full path ran on 2026-11-27 on Linux with Blender 5.3.0,
-`tripo-cli` 0.11.4, Nano Banana Pro and one H3.1 run through fal.ai.
+Checked with Blender 5.3.0 on macOS (`tripo-cli` 0.11.2, Node 24) and on Linux
+(`tripo-cli` 0.11.4).
 
 The skill follows the
 [Agent Skills specification](https://agentskills.io/specification). Copy the
@@ -169,7 +172,7 @@ both jobs. Open a reference only when needed.
 | [scenes](3d-aaa-studio/references/scenes.md) | break a scene concept into items and draw each one |
 | [pictures](3d-aaa-studio/references/pictures.md) | make, prepare, measure and review reference views |
 | [generation](3d-aaa-studio/references/generation.md) | choose a model or parameters, use several pictures, chain Tripo's steps, or count credits |
-| [blender](3d-aaa-studio/references/blender.md) | fix a model, compare it with the views, bake a game mesh, export for a web engine, or use live Blender |
+| [blender](3d-aaa-studio/references/blender.md) | fix a model, compare it with the views, bake a game mesh, export for the target engine, or use live Blender |
 | [pipeline](3d-aaa-studio/references/pipeline.md) | build a scene in seven stages, spend triangles and textures by role, set the first-frame budget, or look up a gate and its source |
 | [craft](3d-aaa-studio/references/craft.md) | need the studio practice under a scene stage |
 | [techniques](3d-aaa-studio/references/techniques.md) | plan a scene's rendering, find why a scene does not look AAA, or check a finished frame |

@@ -18,7 +18,7 @@ Every cell needs an entry: list each visible object with its count, even
 small or distant ones, or mark the cell empty with a note. Divide a pixel
 position in a crop by the cell's scale and add the box corner to get its place
 in the picture. The same grid is
-copied for the planner article inventory and the reviewer's independent
+copied for the planner's inventory and the reviewer's independent
 inventory; tools/compare_inventory.py diffs them before a plan can pass.
 """
 import argparse

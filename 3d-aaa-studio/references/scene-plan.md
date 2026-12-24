@@ -1,6 +1,6 @@
 # From concept pictures to a scene plan
 
-A mock-up built straight from the inventory is a guess at the room. The
+A mock-up built straight from the inventory is a guess at the place. The
 first deliverable after the concept pictures is a written scene plan that
 takes every picture apart: the structure and how its members connect, every
 section of the picture and what part of the space it shows, every item, where
@@ -107,7 +107,7 @@ as many rounds as the findings need, and signed before the mock-up starts.
 A plan is not a texture brief. Do not record every crack, stain or scratch.
 Record what a person can name at the judged camera: what an item is, what it
 displays, what it is made of and how its surface behaves, how its parts go
-together, how it connects to the room or another item, which way gravity and
+together, how it connects to the scene or another item, which way gravity and
 its mount take it, and how the light and shadow fall on it. Texture detail
 belongs to the material stage.
 
@@ -117,16 +117,34 @@ Work on each picture, then reconcile the set. A picture is evidence about one
 moment of one space, not a flat layout.
 
 **Look at the whole picture before its parts.** A person sees the space first:
-the shell, the roof and floor planes, the two directions of structure, the
-main bays and the zones of use. Read that whole-picture structure first,
-before zooming into props. Then subdivide the picture into large regions
-(left bay, centre nave, stage, right aisle, roof slope, floor foreground),
-and subdivide each region into smaller sections and individual items. For
-every region and every smaller part, repeat the same reading: what structure
-is here, what items are here, how they are posed, what they touch, what they
-show, and how they are lit. Return to the whole picture after the parts to
-check that nothing large was lost, such as a member joining two frames, a
-beam running along the hall, or a line of posts hidden behind props.
+the ground and what encloses it, the main masses, the directions of structure
+and the zones of use. Read that whole-picture structure first, before zooming
+into props. Then subdivide the picture into large regions (in a street: left
+facades, roadway, right facades, sky, near pavement; in a canyon: near bank,
+river, far wall, rim, sky), and subdivide each region into smaller sections and
+individual items. For every region and every smaller part, repeat the same
+reading: what structure is here, what items are here, how they are posed, what
+they touch, what they show, and how they are lit. Return to the whole picture
+after the parts to check that nothing large was lost, such as a member joining
+two frames, a beam running the length of a building, a ledge that continues
+behind trees, or a line of posts hidden behind props.
+
+**Name what the structure is in this kind of scene.** "Structure" in this
+reference is whatever carries or encloses the rest, and the same rules of
+members, joints and bearings hold for it:
+
+| Scene | Structure to count and measure |
+| --- | --- |
+| Interior | Walls, openings, posts, beams, roof frames, stairs |
+| Street or city | Building lines and storeys, facade bays, kerbs, road camber, poles and the cables between them |
+| Canyon or other landform | Terrain profile, rock layers and ledges, fallen blocks, river bed and banks |
+| Forest | Ground form, trunks with their spacing and lean, main branches, fallen logs, layers of undergrowth |
+| Vehicle or ship | Hull or body, frames, decks, axles, masts, rigging, panels and hatches |
+| Single product | Housing parts, seams and gaps, fasteners, moving parts, the plinth or surface it stands on |
+
+In a natural scene, a rock, a trunk or a plant that a person can point at in the
+picture gets its own row. A field of grass, leaves or gravel is a surface or a
+scatter with its exact area, density, size range and seed.
 
 - **Recover the camera.** Record the eye height, the horizontal field of view
   or an estimate from the vanishing points, the heading, and where the
@@ -145,23 +163,23 @@ beam running along the hall, or a line of posts hidden behind props.
   stair riser of about 0.18 m, bricks and floorboards at their real scale, a
   person. Compare items at about the same depth before trusting a ratio.
   Record the size and where it came from.
-- **Divide the picture into sections.** Mark floor, walls, roof, openings,
-  each wall bay, the stage or focal area, and each cluster of items. For each
-  section write what part of the 3D space it shows and how deep it is.
-- **Census every placed object by its support or zone.** Props sit on,
-  hang from, lean against or lie around many kinds of place: structural
-  members (posts, columns, braces, tie beams, rafters, purlins, roof
-  frames), walls and wall rails, shelves and table tops, floor zones,
-  benches, stage, steps, doorways and the space above them. A picture may
-  fill posts and beams with ropes, rings, chains, bracket lanterns,
-  pulleys, cages and bags, or it may spread goods across shelves, carts,
-  stalls, steps or ground. Before writing rows, divide every picture into
-  zones and supports and make a close crop of each; list every object
-  resting on, attached to, hung from, leaning against or lying in that
-  place, even when the object is small, distant or partly hidden. Record
-  the list per support and zone, including places that carry none, as the
-  placement census. A cluster of small props is not optional dressing; if
-  the picture shows it, the plan has a row.
+- **Divide the picture into sections.** Mark the ground, each enclosing face
+  (walls, facades, cliffs, banks), what is overhead, the openings, the focal
+  area, and each cluster of items. For each section write what part of the 3D
+  space it shows and how deep it is.
+- **Census every placed object by its support or zone.** Props sit on, hang
+  from, lean against or lie around many kinds of place: structural members
+  (posts, columns, braces, tie beams, rafters, purlins, roof frames), walls and
+  wall rails, shelves and table tops, floor zones, steps, doorways, ledges,
+  banks, branches, decks and the space above them. A picture may fill posts and
+  beams with ropes, chains, lamps and signs, or it may spread goods across
+  shelves, carts, stalls, steps or ground. Before writing rows, divide every
+  picture into zones and supports and make a close crop of each; list every
+  object resting on, attached to, hung from, leaning against or lying in that
+  place, even when the object is small, distant or partly hidden. Record the
+  list per support and zone, including places that carry none, as the placement
+  census. A cluster of small props is not optional dressing; if the picture
+  shows it, the plan has a row.
 - **Inventory first, representation later.** The census covers every prop
   and item in the scene, near or far, close to a camera or never
   approached. Each gets a row with its size, place, support and a tier:
@@ -215,18 +233,19 @@ beam running along the hall, or a line of posts hidden behind props.
   distance in metres. It runs on this machine with openly licensed models, so
   the picture is not uploaded. Open `check.png` first: the yellow horizon must
   pass through the point where the floorboards or wall lines meet, and each
-  outline must follow its item. Correct a wrong box in the inventory and run
-  it again. In rooms rendered from a known camera the tilt was right to 0.1
-  degrees, an item whose floor contact shows was placed within about 3% of its
-  distance, and the others mostly within 10%, with a few far worse. So the
-  camera and the outlines are measurements, and a place or size from them is a
-  starting number: replace it with a derived value wherever a contact, an
-  alignment or a standard size fixes it, and check that the projected outline
-  still fits. Record the entry number of each item as `measured`, beside its
-  box in the row's source, so the mock-up is later compared with the same
-  outline.
+  outline must follow its item. Correct a wrong box in the inventory and run it
+  again. On test renders of rooms with a known camera the tilt is right to 0.1
+  degrees, an item whose floor contact shows is placed within about 3% of its
+  distance, and the others mostly within 10%, with a few far worse. A natural
+  scene has few straight edges, so its camera comes from the surfaces in the
+  depth map and is less exact: `camera.json` says which was used. So the camera
+  and the outlines are measurements, and a place or size from them is a starting
+  number: replace it with a derived value wherever a contact, an alignment or a
+  standard size fixes it, and check that the projected outline still fits.
+  Record the entry number of each item as `measured`, beside its box in the
+  row's source, so the mock-up is later compared with the same outline.
 - **Every counted piece has a place row.** A count in one row is not a
-  placement. Each instance a row counts (each stacked trunk, each box in a
+  placement. Each instance a row counts (each stacked crate, each box in a
   row, each chain on a rail, each item on a shelf, bench, table, cabinet
   shelf or inside a chest) gets a child row with its own id, position,
   support and size, or the plan states its index in a named stack or row.
@@ -261,31 +280,30 @@ beam running along the hall, or a line of posts hidden behind props.
   their true outline (arch, light split, bars, louvers), so structure and
   fittings read as the picture shows them.
 - **Check screen proportions by projection.** Before fixing the frame, pick
-  landmarks the pictures show clearly (post spacing, stage or curtain width,
-  main door width, wall height, foreground cluster inner edges) and measure
+  landmarks the pictures show clearly (post or lamp spacing, door width, wall or
+  cliff height, a bridge's ends, a foreground cluster's inner edges) and measure
   their pixel positions in each concept picture. Choose the camera position,
-  lens and hall dimensions so a perspective projection of the plan lands
-  those landmarks at the concept's frame fractions (for example the main tie
-  beam spans about 60% of the frame, the stage curtain about 20%, and the
-  foreground table and trunk stack enter the bottom corners). Record the
-  predicted pixel or fraction of each landmark. Do not wait for the mock-up
-  to discover that the lens is too wide or the room too broad: the plan
-  owns the camera fit, and the mock-up uses the plan's cameras.
-- **Crop and read each section at zoom, recursively.** Decompose the scene
-  from the whole picture to large sections (overhead, each wall, focal
-  area, ground and foreground), then subsections (one bay, one shelf or
-  bench, one rail or canopy), then sub-subsections and single items (one
-  joint, one crate, one fixture). For every crop, read that crop on its own
-  as a fresh question: list every item in it with full detail of shape,
-  parts, material, colour,
-  size, orientation, contacts and condition, then add or correct the plan
-  rows for that crop. Use this liberally in both the first draft and every
+  lens and the main dimensions so a perspective projection of the plan lands
+  those landmarks at the concept's frame fractions (for example, a bridge spans
+  60% of the frame, the tower behind it stands at 20%, and two foreground rocks
+  enter the bottom corners). Record the predicted pixel or fraction of each
+  landmark. Do not wait for the mock-up to discover that the lens is too wide or
+  the space too broad: the plan owns the camera fit, and the mock-up uses the
+  plan's cameras.
+- **Crop and read each section at zoom, recursively.** Decompose the scene from
+  the whole picture to large sections (overhead, each enclosing face, focal
+  area, ground and foreground), then subsections (one bay, one shelf or bench,
+  one rail or canopy), then sub-subsections and single items (one joint, one
+  crate, one fixture). For every crop, read that crop on its own as a fresh
+  question: list every item in it with full detail of shape, parts, material,
+  colour, size, orientation, contacts and condition, then add or correct the
+  plan rows for that crop. Use this liberally in both the first draft and every
   review round: crop each section and subsection again, read it alone, and
-  compare the list with the plan so nothing is read only from the
-  whole-frame glance or inherited from an earlier summary. The grid crops
-  from `inventory_grid.py` start this pass; add closer crops wherever a
-  crop holds a cluster, a joint or a small detail. Record the crop, its
-  region and what it adds or corrects.
+  compare the list with the plan so nothing is read only from the whole-frame
+  glance or inherited from an earlier summary. The grid crops from
+  `inventory_grid.py` start this pass; add closer crops wherever a crop holds a
+  cluster, a joint or a small detail. Record the crop, its region and what it
+  adds or corrects.
 - **Use image tools as eyes, not as truth.** Crop and enlarge each region,
   raise contrast to trace dark beams, and mark a grid or vanishing lines.
   `measure_picture.py` fits the camera, the depth and the outlines. The tools
@@ -312,36 +330,36 @@ with the crop, formula or ruling behind each value.
 1. **Frame, cameras and dimensions.** Room or site size, origin, axes, floor
    level, judged cameras with lens, eye height and heading, scale anchors and
    the main bays and spans.
-2. **Structural skeleton and connections.** Walk the load path from the
-   ground up: foundations and floor, walls and openings, posts and columns,
-   primary frames or trusses, longitudinal members that link the frames
-   along the other axis (wall plates, aisle or post-line plates, girts, sill
-   beams, ridge and purlins), secondary members (joists, braces, rafters,
-   battens), tertiary fixtures and cladding. Read the structure in both
-   directions and at every level: across the hall, along the hall, at floor,
-   eaves, mid and ridge. Count the bays and frames and list every member
-   family with its spacing. For every member give its id, kind, section
-   size, material and finish, its span and bay rhythm, its two ends, and how
-   each end connects (post and beam, mortise or tenon, bolted plate, strap,
-   bracket, corbel, lap joint); list what bears on it and what it bears on.
-   State whether each post stands on a wall or inboard of it. List roof
-   pitch, brace angles, stair rise and run, and similar values, and check
-   that every brace meets two members. A member family seen in one direction
-   does not excuse missing the members that tie those frames together along
-   the other direction. Add the placement census for every support and
-   zone: each structural member and bay, wall, shelf, table top, floor zone,
-   stage and step, listing the objects fixed to, hung from, resting on,
-   leaning against or lying in it, with position, mount and count, and
-   recording places that carry none. For every bearing, state the exact
-   level of the carrier's top and the borne member's underside from one
-   shared plane formula; a purlin or plate that sits above or below the
-   member it is said to carry is a finding. Where
+2. **Structural skeleton and connections.** Walk the load path from the ground
+   up: foundations and floor, walls and openings, posts and columns, primary
+   frames or trusses, longitudinal members that link the frames along the other
+   axis (wall plates, aisle or post-line plates, girts, sill beams, ridge and
+   purlins), secondary members (joists, braces, rafters, battens), tertiary
+   fixtures and cladding. Read the structure in both directions and at every
+   level: across the building, along it, at floor, eaves, mid and ridge. For a
+   landform, vehicle or product, walk the members that [its kind of
+   scene](#read-the-concept-as-a-3d-scene) names in the same way. Count the bays
+   and frames and list every member family with its spacing. For every member
+   give its id, kind, section size, material and finish, its span and bay
+   rhythm, its two ends, and how each end connects (post and beam, mortise or
+   tenon, bolted plate, strap, bracket, corbel, lap joint); list what bears on
+   it and what it bears on. State whether each post stands on a wall or inboard
+   of it. List roof pitch, brace angles, stair rise and run, and similar values,
+   and check that every brace meets two members. A member family seen in one
+   direction does not excuse missing the members that tie those frames together
+   along the other direction. Add the placement census for every support and
+   zone: each structural member and bay, wall, shelf, table top, ground zone and
+   step, listing the objects fixed to, hung from, resting on, leaning against or
+   lying in it, with position, mount and count, and recording places that carry
+   none. For every bearing, state the exact level of the carrier's top and the
+   borne member's underside from one shared plane formula; a purlin or plate
+   that sits above or below the member it is said to carry is a finding. Where
    an opening sits in a framed surface, give the position of every framing
-   member around it and the clear gap to the opening edge; no rafter, joist
-   or bar crosses a window or door opening.
+   member around it and the clear gap to the opening edge; no rafter, joist or
+   bar crosses a window or door opening.
 3. **Openings and fixed surfaces.** Doors, windows, hatches, arches and
    their frames, mullions, sills and heads, with their shapes, sizes,
-   positions and the wall each pierces; floors, decking, steps, stage and
+   positions and the wall each pierces; floors, roads, decking, steps and
    any fixed platforms with their levels, materials, bond or board direction
    and wear. Mark the reserved zones: clear aisles, focal working space,
    camera paths, door swings, hanging fixture drops and judged sight lines.
@@ -396,8 +414,8 @@ with the crop, formula or ruling behind each value.
 8. **Materials, use and wear.** For each surface class give the material,
    the colour family, roughness and gloss character, the pattern and its
    scale and direction, and the wear and use marks visible at the judged
-   camera: paths worn in the floor, soot above a lamp, dust on ledges, a
-   chair pulled out, cards scattered. Tie each mark to where use happens.
+   camera: paths worn in the floor, soot above a lamp, tyre marks at a
+   kerb, dust on ledges, a chair pulled out. Tie each mark to where use happens.
 9. **Ambiguities and decisions.** List every item shown partly or only in
    one view, every hidden side whose value needs the author's decision,
    every view conflict with its master reading and whether the author has
@@ -422,20 +440,20 @@ with the crop, formula or ruling behind each value.
 
 A place and a facing are not a pose. Two mock-ups can put a ladder "against
 the wall" while one stands on its rails with both upper ends flush on the
-wall and the other turns its width across the room and drives a rail into
+wall and the other turns its width away from the wall and drives a rail into
 the brick. The plan records pose and touching the same way for every object:
 
 - **Position and orientation.** Record the origin point on the floor or
   mount, the yaw about the vertical, any pitch or roll, and which local axis
-  of the model faces the room, the wall or the aisle. An object that leans
+  of the model faces the open space, the wall or the path. An object that leans
   has a lean angle in a named plane, positive toward a named member.
-- **Contacts by body part.** Record every touching pair as
-  `object.part -> target.part` with the contact point or line and its
-  coordinates. Examples: ladder left rail foot and right rail foot -> floor;
-  both upper rail ends -> wall face at a given height and x; mirror frame
-  back top edge -> wall; roll tops -> post face; trunk lid underside -> trunk
-  base top; chain top -> tie beam underside; lantern hook -> chain bottom.
-  Record the body parts that touch, not only the objects.
+- **Contacts by body part.** Record every touching pair as `object.part ->
+  target.part` with the contact point or line and its coordinates. Examples:
+  ladder left rail foot and right rail foot -> floor; both upper rail ends ->
+  wall face at a given height and x; mirror frame back top edge -> wall; boulder
+  underside -> river bed; bicycle handlebar -> lamp post; chain top -> beam
+  underside; lantern hook -> chain bottom. Record the body parts that touch, not
+  only the objects.
 - **Flush and square.** For an edge that rests on a wall or post, every
   point of that edge touches the plane, which means the object's width lies
   along the wall, not across it. Check the two ends of the edge, not only
@@ -448,7 +466,7 @@ the brick. The plan records pose and touching the same way for every object:
   both sides in 3D.
 - **Clearance is part of the pose.** Record the nearest gap from each
   object to its neighbours, the post it stands beside, and the boundary of
-  the reserved aisle. An object posed in free space where the picture shows
+  the reserved path. An object posed in free space where the picture shows
   it touching or leaning fails the pose check.
 - **Contact is evidence.** A contact shadow, an occlusion line where the
   object meets its support, and the way its weight sits on the support
@@ -493,12 +511,12 @@ last round or the crops or angle are new.
   count in the review. A review that only checks the plan's existing rows
   against the pictures does not count as a completeness check. The reviewer
   must never copy, edit or reuse the planner inventory to build its own.
-- **Recount before reading the rows.** First walk the pictures alone and
-  write an independent census: every item, what support or zone it occupies
-  (posts, beams, walls, shelves, table tops, stage, steps, floor), and
-  every fixture. Only then compare it set by set
-  against the plan rows and report both missing and extra items. Checking
-  only the listed rows lets an omission pass every round.
+- **Recount before reading the rows.** First walk the pictures alone and write
+  an independent census: every item, what support or zone it occupies (posts,
+  beams, walls, shelves, table tops, ledges, steps, ground), and every fixture.
+  Only then compare it set by set against the plan rows and report both missing
+  and extra items. Checking only the listed rows lets an omission pass every
+  round.
 - **Ask what is missing from the plan at the start of every round.** Open
   each round with the direct question: what is in the pictures and the
   scene that the plan does not list yet? Sweep the pictures again for
@@ -512,28 +530,27 @@ last round or the crops or angle are new.
   measure of what is missing. Each round may start fresh inventory and crop
   readers again, split across regions or check types; no earlier inventory
   is trusted as complete.
-- **Attack completeness by census.** For each support and zone count the
-  visible objects in the crops and compare with the census table; a post,
-  beam bay, shelf, table, step or floor zone that carries visible props in
-  the picture and none in the plan fails the round. Count clusters, not
-  only kinds: if a picture shows three cages near the posts and the plan
-  lists one, the plan is short. Check that every row carries a tier,
-  including distant clusters marked card or texture; an item dropped
-  because it will be simplified later is a missing row.
-- **Project the plan through its cameras with the tool.** Write the camera
-  and landmark coordinates into a small JSON file and run
-  `tools/project_landmarks.py camera.json --report landmarks.md`. Compare
-  the generated pixel positions and frame fractions with the concept
-  pictures (foreground cluster entries, main beam span, opening or curtain
-  width, horizon, floor share); the residual must stay inside the stated
-  pixel tolerance, typically 25 px on a 1280-wide picture. Paste the tool's
-  table into the plan; never hand-enter projection numbers. If any scale,
-  lens or frame amendment is made, rerun the tool and update every derived
-  coordinate, angle, slope and plane formula in the plan text in the same
-  revision; a reference table that disagrees with the builder is a blocker.
+- **Attack completeness by census.** For each support and zone count the visible
+  objects in the crops and compare with the census table; a post, beam bay,
+  shelf, table, step or floor zone that carries visible props in the picture and
+  none in the plan fails the round. Count clusters, not only kinds: if a picture
+  shows three parked bicycles and the plan lists one, the plan is short. Check
+  that every row carries a tier, including distant clusters marked card or
+  texture; an item dropped because it will be simplified later is a missing row.
+- **Project the plan through its cameras with the tool.** Write the camera and
+  landmark coordinates into a small JSON file and run
+  `tools/project_landmarks.py camera.json --report landmarks.md`. Compare the
+  generated pixel positions and frame fractions with the concept pictures
+  (foreground cluster entries, main span, opening width, horizon, ground share);
+  the residual must stay inside the stated pixel tolerance, typically 25 px on a
+  1280-wide picture. Paste the tool's table into the plan; never hand-enter
+  projection numbers. If any scale, lens or frame amendment is made, rerun the
+  tool and update every derived coordinate, angle, slope and plane formula in
+  the plan text in the same revision; a reference table that disagrees with the
+  builder is a blocker.
 - **Check every visible item box, not only frame landmarks.** A landmark
-  table of six edges (posts, curtain, two foreground corners) can pass while
-  a whole cluster sits against the wrong wall or hides behind another item.
+  table of six edges (posts, a door, two foreground corners) can pass while
+  a whole cluster sits on the wrong side or hides behind another item.
   For each judged camera, list every foreground and midground item the
   picture shows with its concept pixel box (left, right, top, bottom) and
   the projected box from the registry position and size; compare both, and

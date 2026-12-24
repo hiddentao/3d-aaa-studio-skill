@@ -77,9 +77,9 @@ checks Node, the key, the config file's permissions, the API connection and
 the balance. `tripo whoami` prints the region, the API address and the key's
 last four characters, never the whole key.
 
-On Linux, the desktop secret store does the same job through `secret-tool`
-(from libsecret). This form follows libsecret's documentation and was not run
-for this skill:
+On Linux, the desktop secret store does the same job through `secret-tool` (from
+libsecret). This form follows libsecret's documentation; this skill has not
+tested it:
 
 ```bash
 secret-tool store --label "Tripo3D API key" service tripo3d-api-key

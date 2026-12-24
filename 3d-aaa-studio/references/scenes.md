@@ -1,8 +1,8 @@
 # Scenes and environments
 
 Tripo3D makes one object per run, as one closed mesh with one texture. A
-scene concept, such as a furnished room, a street or a cliff path, holds
-dozens of objects, large flat surfaces and repeated parts. Break the scene
+scene concept, such as a workshop, a street at night or a canyon camp, holds
+dozens of objects, large surfaces and repeated parts. Break the scene
 into items, make each item as a model of its own, and put the scene back
 together in Blender or in the engine.
 
@@ -34,7 +34,7 @@ items, ask the human five questions about the scene:
 1. Where can the player go: walk around inside it, see it only from fixed
    views, or pass it at a distance?
 2. What can the player touch, use, move or collide with here?
-3. How close does the camera come to the walls and the furniture?
+3. How close does the camera come to the ground, the walls and the objects?
 4. What is the scene's budget: triangles, texture memory, or the slowest
    device it must run on?
 5. What use does the place show: what is left out, where it wears, and how
@@ -50,10 +50,10 @@ stand. Give each one a tier and a one-line reason:
 
 | Tier | Items | How it is made |
 | --- | --- | --- |
-| Interactive | What the player uses, moves or collides with: the pool table, the balls, the cues, a door that opens | Its own run at the AAA tier (see [concept](concept.md#quality-tiers)), baked onto a game mesh, with its moving parts as separate items and a collision shape |
-| Set dressing | Still items that the camera passes close to and sees from more than one side: chairs, a display cabinet, an oar rack, a canoe overhead | One run each at the standard tier, placed as copies where it repeats, with a simple collision shape or none |
-| Background | Items seen from one side or from far away: ropes and buoys hung on a wall, framed pictures, trophies behind glass | No run. A flat card with the item's picture on it, or relief painted into the wall's texture and normal map. A far item that needs real depth gets one run at the distant-prop tier |
-| Backdrop | The view beyond the playable space: the sea, the boats, the sky | One wide picture on a backdrop plane or as a sky map |
+| Interactive | What the player uses, moves or collides with: a workbench vice, a cart, a tiller, a door that opens | Its own run at the AAA tier (see [concept](concept.md#quality-tiers)), baked onto a game mesh, with its moving parts as separate items and a collision shape |
+| Set dressing | Still items that the camera passes close to and sees from more than one side: a parked bicycle, a market stall, a boulder by the path, a tool cabinet | One run each at the standard tier, placed as copies where it repeats, with a simple collision shape or none |
+| Background | Items seen from one side or from far away: signs high on a facade, tools on the far wall, a distant pine | No run. A flat card with the item's picture on it, or relief painted into the wall's texture and normal map. A far item that needs real depth gets one run at the distant-prop tier |
+| Backdrop | The view beyond the playable space: the far canyon rim, the skyline, the sea, the sky | One wide picture on a backdrop plane or as a sky map |
 
 The concept's use layer belongs in this list. Every loose item takes a tier
 by the same tests, and every wear mark belongs to the surface that carries it.
@@ -76,35 +76,37 @@ Some items need a route other than a Tripo3D run, whatever their tier:
 
 | What the item is | Route |
 | --- | --- |
-| An item that repeats: chairs, oars, trophies, buoys, barrels | One run, placed many times. Two designs, such as a low chair and a bar stool, are two items |
+| An item that repeats: crates, lamp posts, chairs, barrels, rocks | One run, placed many times. Two designs, such as a low chair and a bar stool, are two items |
 | A simple shape: a ball, a plain plank, a pipe | Model it in Blender. A run costs credits for a shape that takes a minute to build |
-| The shell: walls, floor, ceiling, beams, door frames | Build in Blender with tiling materials. Tripo3D gives a closed object with one texture that does not repeat, and a wall needs exact sizes and a texture that does |
+| The shell: walls, floor, ceiling, beams, a facade, a road, a hull's deck | Build in Blender with tiling materials. Tripo3D gives a closed object with one texture that does not repeat, and a wall needs exact sizes and a texture that does |
+| Terrain and plants: a cliff, a river bed, grass, a tree crown | Sculpt or generate the terrain, or build it from scans; scatter plants from a small set of modelled ones with the engine's instancing |
 | A part only a few pixels thick against the item it belongs to: rope, chains, cables, rigging, a hanging lamp's rod | Build in Blender. A coiled rope or a bundle that forms a solid mass can be a run |
-| Glass, water, flames and lights: lamp glass, a glass dome, the glass of a cabinet door, a harbour | Build in Blender or in the engine. In the pictures, show glass as an opaque stand-in or leave it out |
+| Glass, water, flames and lights: lamp glass, a glass dome, the glass of a cabinet door, a stream | Build in Blender or in the engine. In the pictures, show glass as an opaque stand-in or leave it out |
 | Text and logos: signs, labels, framed certificates | A plain shape from Tripo3D, with the text added as a decal in Blender or the engine |
 
 Group items into one run only when all of these hold: they touch, they never
 move apart, they share a material, they are small, and they always appear
-together. A trophy fixed to its plinth is one item. Three loose trophies on
-a shelf are three items, or one item placed three times. The table and the
-balls on it are separate items, because the balls move.
+together. A lamp fixed to its post is one item. Three loose jars on a shelf
+are three items, or one item placed three times. A cart and the sacks on it
+are separate items when the sacks can be taken off.
 
 Write the inventory into the scene's spec, one row for each item, before
-any picture is made:
+any picture is made. This example mixes an indoor and an outdoor scene to show
+each tier:
 
 | Item | Count | Tier | Size (m) | Route | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Pool table | 1 | Interactive | 2.1 x 1.2 x 0.8 | Own run | Cloth dark teal; coin slot on the long side |
-| Pool balls | 16 | Interactive | about 0.05 across | Blender spheres | |
-| Tall chair | 2 | Set dressing | 1.0 tall | One run, placed twice | Back legs hidden in the concept: invented |
-| Oar | 12 | Set dressing | 2.4 long | One run, placed 12 times | Rack built in Blender |
-| Rope coil on the wall | 3 | Background | 0.4 across | Card from the item's picture | Seen from the front only |
-| Harbour view | 1 | Backdrop | | Wide picture beyond the door | |
-| Stone wall | 4 | Shell | from the floor plan | Blender, tiling material | |
+| Workbench | 1 | Interactive | 1.8 x 0.7 x 0.9 | Own run | Vice on the short side; drawer opens |
+| Ball bearing | 16 | Interactive | about 0.05 across | Blender spheres | |
+| Tall stool | 2 | Set dressing | 0.75 tall | One run, placed twice | Back legs hidden in the concept: invented |
+| Street lamp | 12 | Set dressing | 4.2 tall | One run, placed 12 times | Glass and cable built in Blender |
+| Sign on the far facade | 3 | Background | 0.6 across | Card from the item's picture | Seen from the front only |
+| Canyon rim | 1 | Backdrop | | Wide picture beyond the river | |
+| Brick wall | 4 | Shell | from the plan | Blender, tiling material | |
 
-The rows here are an example. Every tier is the human's to confirm, every
-size comes from the human or from the measuring below, and the human
-confirms the inventory before you spend anything on it.
+Every tier is the human's to confirm, every size comes from the human or from
+the measuring below, and the human confirms the inventory before you spend
+anything on it.
 
 ### Cards and backdrops
 
@@ -131,7 +133,7 @@ known: a door is about 2 m tall, a seat about 0.45 m high, a stair step
 about 0.18 m. Compare items that stand at about the same distance from the
 camera, because perspective shrinks the far ones. Write each size into the
 inventory and ask the human to confirm the sizes that matter, such as a
-table that must fit the room.
+boat that must fit its berth.
 
 ## The low-fidelity item pass
 
@@ -147,15 +149,15 @@ list the author approved:
    distance, and its origin and mount (the base, the hook or the wall face).
    Keep it low-poly and untextured, with its class's planned albedo as a flat
    value.
-3. Group the items that stand together in one part of the scene, a
-   windowsill set, a tool board, a bench run, a shelf, a wall band, and give
-   each group its own close mock-up at true size, in the planned light and
-   from the camera that judges that area. The author checks each group's
+3. Group the items that stand together in one part of the scene, such as a
+   shelf, a shop front, a camp fire and its seats or a stretch of river bank,
+   and give each group its own close mock-up at true size, in the planned light
+   and from the camera that judges that area. The author checks each group's
    sizes, contact, spacing and front-to-back order before the whole scene is
    assembled. Fix a group before the full mock-up is drawn.
 4. Place every item in the full mock-up and check its size, contact,
    clearances and its place in the concept picture. An item that the concept
-   draws on a wall, a corner, a sill or beside another item is mocked there,
+   draws on a wall, a kerb, a ledge or beside another item is mocked there,
    not near there: walk the concept region by region and match the placement
    first, then check clearance. Where a measured clearance forces a move, the
    move is recorded as a departure and the author approves it. The author
@@ -165,7 +167,7 @@ list the author approved:
 Record per item: the source pictures, the crop, the low-fidelity mesh and its
 size, and the author's approval. Record per group: its items, its judging
 camera and the author's approval. A wrong item costs one group check; found
-only in the full room, it costs a rebuild of the room's review. No item gets
+only in the full scene, it costs a rebuild of the whole review. No item gets
 a paid run before this pass is approved.
 
 Every mock-up in this pass, of one item, a group or the whole scene, is a
@@ -231,9 +233,9 @@ through the approved mock-up and mark each check pass or fail:
    design's reason recorded.
 7. The reserved spaces, such as empty display spaces, waiting areas, the
    play zones and any area the author reserves, carry no wear, dirt or decal.
-   Every display space is lit as a display: a trophy bay and the cue holder's
-   niche each carry a visible light bar and its pool. A display space that
-   stands dark is a defect, not a mood.
+   Every display space, such as a shop window, a lit niche or a product
+   plinth, has its own visible light and its pool. A display space that the
+   light plan marks as lit and that stands dark is a defect, not a mood.
 8. No black triangle, hole or flipped face is visible.
 9. The focal surface's own light matches its signed rig and is even across it.
 10. Each object can exist as drawn where it stands: supported, oriented by
@@ -287,35 +289,31 @@ made from it are the mesh run's inputs. Never feed Tripo3D a scene or a crop.
 4. Show the item's drawing and its views to the author. The author approves
    them before the item's run; record the approval with the item.
 
-A prompt for drawing an item out of a scene. It passed in a test on
-2026-11-27 with a games room picture, for a pool table and a tall chair:
+A prompt for drawing an item out of a scene, with a chair as the example:
 
 ```text
 Image 1 is a scene. Image 2 is a close crop of one item in it: the <item>
 that stands <where it is in the picture, for example: at the right of the
-picture, beside the trophy niche>. Draw only that item, alone and whole, as
+picture, beside the forge>. Draw only that item, alone and whole, as
 a product photograph for a 3D model reference: three-quarter view from a
 little above, the whole item in frame with space around it. Keep its design
 exactly as in images 1 and 2: <every distinctive part in words, for example:
 its legs are SQUARE in section, straight and slightly tapered, not turned,
 not round; a long slot is cut through the middle of the top rail>. <The
 material and its colour in words, for example: the whole chair is light
-honey-coloured pine with a clear varnish, the same light wood as the pool
-table in image 1, not a dark brown.> Complete the parts that image 1 hides,
+honey-coloured pine with a clear varnish, the same light wood as the
+workbench in image 1, not a dark brown.> Complete the parts that image 1 hides,
 such as <the back legs>, in the same style. Leave out everything else: no
-wall, floor or other object, <no balls, and no cloth draped over the end>.
+wall, floor or other object, <no tools, and no coat hung over the back>.
 Plain light grey background, soft, even, neutral white light, no coloured
 light from the scene, no cast shadow. No text.
 ```
 
-The first drawings in that test named the parts in general terms only, and
-both failed. The model gave the table turned, round legs where the scene has
-square ones, made its dark teal cloth grass green, made the honey-coloured
-chair dark brown, and dropped the slot in the chair's top rail. With each
-distinctive part and each colour named in words, as above, both passed. An
-image model puts the common version of a part in place of an unusual one,
-and when it takes out the scene's light it guesses the material colour, so
-say both.
+Name each distinctive part and each colour in words, as above. An image model
+puts the common version of a part in place of an unusual one: turned legs for
+square ones, a plain rail for a slotted one. When it takes out the scene's
+light it also guesses the material colour, and light wood comes back dark
+brown. A prompt that names the parts in general terms only fails in both ways.
 
 Rules for this step:
 
@@ -351,9 +349,10 @@ of that order.
 
 1. Finish each item with `finish_model.py`, at the height from the
    inventory and with its front to -y.
-2. Build the shell in Blender: walls, floor and beams as simple meshes at
-   the sizes from the inventory, with tiling materials from a material
-   library or the project's own. Tripo3D is not the tool for these.
+2. Build the shell in Blender: walls, floor and beams, or the ground, road and
+   facades, as simple meshes at the sizes from the inventory, with tiling
+   materials from a material library or the project's own. An object generator
+   is not the tool for these.
 3. Place the items with a layout script that reads the finished files,
    never by hand, so that the scene rebuilds from the raw files. Place a
    repeated item as linked copies that share one mesh: `obj.copy()` without
@@ -361,9 +360,8 @@ of that order.
 4. Render the scene from each judged camera, and give the render and that
    view's concept side by side to the reviewer.
 
-For a web scene, keep each item as its own GLB and load each file once, then
-place copies (see [blender](blender.md#for-the-web)). A typical browser engine
-loads a file once and places copies with its scene instancing call, or with an
-instance batch for many copies of one mesh. Large static pieces of the shell,
-such as a cliff or a whole building, can keep a detailed mesh with the asset
-tool's clustering option.
+Keep each item as its own file, load it once and place copies with the engine's
+instancing. Large static pieces of the shell, such as a cliff or a whole
+building, can keep a detailed mesh where the engine draws clustered geometry;
+its documentation says how. For a browser target, see
+[blender](blender.md#for-the-target-engine).

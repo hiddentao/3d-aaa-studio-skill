@@ -2,7 +2,7 @@
 
 Issues and pull requests are welcome.
 
-The skill is prose and ten scripts that an agent runs as written, so a wrong
+The skill is prose and scripts that an agent runs as written, so a wrong
 command or a stale flag fails on someone else's machine. Three checks stand
 between a change and a merge. CI runs the validator and the part of the
 self-test that needs no Blender.
@@ -27,8 +27,10 @@ Before you commit, read each sentence you added and ask whether someone on a
 different project could follow it. If not, rewrite it or cut it. Project detail
 belongs in that project's own documents.
 
-A tool the skill recommends to every reader, such as the web engine it prefers,
-is a choice for all readers and belongs here.
+Name a tool or service only when the reader needs it to run the skill, and an
+engine or studio only as the source of a number or a method. No engine is the
+assumed target. Keep a lesson and its reason, and drop where and when it was
+learned.
 
 ## Run the validator
 
@@ -44,8 +46,11 @@ It checks:
 - that every script the prose runs exists;
 - that links and anchors between files resolve;
 - that prose wraps at 80 columns and has no em or en dashes;
-- that nothing from the machine the skill was written on (a home folder, a
-  tool's name, a project's name) has reached the files that travel;
+- that no home folder, and no owner's name outside the repository's address, has
+  reached the files that travel;
+- that no file speaks of one project (such as a scene called "ours") or tells
+  the story of one dated test. It cannot know a project's name, so look for
+  those yourself;
 - that the skill directory holds exactly one `SKILL.md`, and that the
   marketplace manifest matches the repository;
 - that the rules in `AGENTS.md` are numbered 1 to N with no gap or repeat;

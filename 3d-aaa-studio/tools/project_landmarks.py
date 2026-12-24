@@ -1,5 +1,5 @@
 """Projects plan landmarks through a candidate pinhole camera and compares them
-with the pixel positions measured in the concept picture, so a camera or room
+with the pixel positions measured in the concept picture, so a camera or
 proportion claim is computed, never hand-entered.
 
     python3 tools/project_landmarks.py camera.json [--report landmarks.md]
@@ -12,7 +12,7 @@ camera.json:
  "tolerance_px":25,
  "landmarks":[
    {"name":"left post top","xyz":[4.8,2.8,5.2],"concept_px":[255,150]},
-   {"name":"stage curtain left","xyz":[3.56,-13.68,1.9],"concept_px":[510,null]}]}
+   {"name":"doorway left edge","xyz":[3.56,-13.68,1.9],"concept_px":[510,null]}]}
 
 z is up. "roll" turns the camera clockwise, in degrees, as seen from behind it;
 leave it out for a level camera. measure_picture.py writes this file with the

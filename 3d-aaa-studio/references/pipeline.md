@@ -1,6 +1,6 @@
 # From a concept picture to an engine scene
 
-A model can pass every check and the room still look wrong. This reference
+A model can pass every check and the scene still look wrong. This reference
 gives the order that stops that. The design numbers are fixed on a true-size
 clay mock-up that the author signs for placement alone; the light is then
 fixed on the same mock-up lit by its planned fixtures and signed on its own.
@@ -8,9 +8,9 @@ The scene is measured against the concept on matched framing before any final
 target is painted. Three steps gate money or days of work, because only they
 are costly to undo: paid generation runs, production bakes and final targets.
 
-Open this reference when you are building a scene or a room for a game,
-product or film, lighting it, detailing its materials, placing its items,
-baking it, or judging a finished scene against its concept and targets.
+Open this reference when you are building a scene for a game, a product or a
+film, lighting it, detailing its materials, placing its items, baking it, or
+judging a finished scene against its concept and targets.
 
 Sections:
 
@@ -29,7 +29,7 @@ Sections:
 - [Stage 2: materials](#stage-2-materials)
 - [Stage 3: models and dressing](#stage-3-models-and-dressing)
 - [Stage 4: freeze and production bake](#stage-4-freeze-and-production-bake)
-- [Delivery to a browser](#delivery-to-a-browser)
+- [Delivery](#delivery)
 - [Stage 5: parity](#stage-5-parity)
 - [Stage 6: final targets and
   verification](#stage-6-final-targets-and-verification)
@@ -64,19 +64,19 @@ is never signed on one pass.
   source views, renders, files, measurements or test runs, and writes its
   own findings file and verdict without seeing another reviewer's findings
   or the builder's answer first. A builder never reviews its own work.
-- **A reviewer may run on the model in this session.** The author allows a
-  reviewer to use the model in this session, the same model as the planner
-  or builder, or a different AI model from the builder. A separate reviewer
-  agent that did not build the work, with fresh inputs, is what it requires.
-- **Read pictures with the newest Astra model through Codex.** Astra reads
-  the pictures for the plan (the planner's inventory and the structure
-  reading) and for the mock-up review, where it checks each render against
-  the concept first and then against the plan. A separate reviewer agent on
-  the session model or another model reads the same crops for the plan;
-  when Astra built the mock-up, a separate reviewer agent that did not build
-  it reviews it. Run Astra through `tools/read_pictures.py`. It checks in order
-  that `codex` is installed, that it is signed in and that it lists an Astra
-  model that reads pictures, then takes the newest one listed:
+- **A reviewer may run on the same model as the builder,** or on a
+  different AI model. A separate reviewer agent that did not build the work,
+  with fresh inputs, is what the rule requires.
+- **Read pictures with the newest Astra model through Codex,** or with another
+  strong vision model that takes the same crops and gives the same lists. Astra
+  reads the pictures for the plan (the planner's inventory and the structure
+  reading) and for the mock-up review, where it checks each render against the
+  concept first and then against the plan. A separate reviewer agent on its own
+  or another model reads the same crops for the plan; when Astra built the
+  mock-up, a separate reviewer agent that did not build it reviews it. Run Astra
+  through `tools/read_pictures.py`. It checks in order that `codex` is
+  installed, that it is signed in and that it lists an Astra model that reads
+  pictures, then takes the newest one listed:
 
   `python3 tools/read_pictures.py --check`
 
@@ -228,7 +228,7 @@ never failed is not a gate.
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
 | 0b. The scene plan | A detailed decomposition of every concept picture: frame and cameras, structural skeleton and member connections with angles, openings and reserved zones, every item with its support, mount and relations, clusters and density, per-state light and shadow plan, materials and use, the technique plan with its switch-off order, ambiguities and provenance, reviewed adversarially over rounds | No mock-up, paid run or bake before the plan is signed |
-| 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
+| 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as elevations of the main faces, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
 | 4. Freeze and production bake | The frozen shell, props and light geometry with their hashes; the production bake | The production bake waits for the freeze |
@@ -250,29 +250,30 @@ the shortfall, not a goal.
 
 ### Realism is also use
 
-Light makes a surface believable; use makes a place believable. A working
-room shows what its people leave out and what their hands, feet and weather
-wear down. A formal room or a showroom shows almost none of it. The amount is
-a design value for the scene and the shot, recorded with the design, not a
-default that every scene receives.
+Light makes a surface believable; use makes a place believable. A workshop, a
+market street or a ship's deck shows what its people leave out and what their
+hands, feet, wheels and weather wear down. A canyon shows water lines, loose
+rock and animal paths. A showroom or a new product shows almost none of it. The
+amount is a design value for the scene and the shot, recorded with the design,
+not a default that every scene receives.
 
 - **Stage 0, concept.** State the use level in the brief: what is left out, in
   how many clusters, how tidy the place is, and where the wear shows. The
   concept set must show it at the judged camera's scale. A picture of a
-  working room with an empty floor and clean walls is not a fidelity target
-  for that room.
+  working place with empty ground and clean walls is not a fidelity target for
+  that place.
 - **Stage 1, mock-up.** The use items are inventory items like any other:
   every loose item gets a proxy, a place and a tier, and every wear mark gets
   its place on a surface. The author signs the clutter on the clay placement
   sheet, then the light that falls on it on the lit review. A clean clay
-  mock-up of a working room fails the placement review.
+  mock-up of a working place fails the placement review.
 - **Stage 2, materials.** The wear in the concept becomes masks and roughness:
   edge wear, foot paths, handle sheen, salt bloom, soot, dust in joints. Match
   the amount to the concept; do not add generic grime, and do not remove the
   marks because a scan came clean.
 - **Stage 3, dressing.** Group clutter into sets, keep calm areas between
   them, and keep every item out of the zones others own. If the concept
-  overfills a wall, cut by the dress-the-room rules and record the cut.
+  overfills a side, cut by the dressing rules and record the cut.
 - **Wear lives in the maps and the geometry.** Paint the wear into the
   albedo, roughness and normal maps, or build it as geometry; a live decal
   laid over a baked wall renders wrong, often black, and a flat proxy with no
@@ -286,10 +287,10 @@ default that every scene receives.
   camera. A scene that matches the light but drops the gear has not reached
   parity.
 
-The clear play space still wins. Clutter goes where the player does not use
-the room: on walls, in corners, under furniture and outside the reserved
-zones. [concept](concept.md#show-the-place-in-use) has the concept rules and
-[dress the room](#dress-the-room) has the placement rules.
+The clear play space still wins. Clutter goes where the player does not use the
+space: against walls and kerbs, in corners, under furniture, off the path and
+outside the reserved zones. [concept](concept.md#show-the-place-in-use) has the
+concept rules and [dress the scene](#dress-the-scene) has the placement rules.
 
 ## Stage 0: mood art and cameras
 
@@ -308,13 +309,12 @@ Use the concept pictures for mood, palette, materials, contents and
 composition. They are not a geometry spec, and generated views cannot be made
 to agree with each other.
 
-Measured on a generated set of 19 views of one room: 4 of 12 edits from the
-master painted a different room; small parts drifted between views (a shade's
-finish, a fireguard, the size of trophies). In the night view the two posts of
-the same screen disagree by 5,866 px under the one camera its own points imply,
-and one bay's two corners disagree by 410 px. A generated view is not a
-projection of one arrangement of objects, so redrawing does not reconcile the
-set; it buys new drift.
+Of a dozen edits from one master, expect several to paint a different place, and
+small parts to drift between views: a finish, a fitting, the size of an object.
+Two ends of one straight object can disagree by hundreds or thousands of pixels
+under the one camera that the picture's own points imply. A generated view is
+not a projection of one arrangement of objects, so redrawing does not reconcile
+the set; it buys new drift.
 
 ### Rotate one dressed picture into the set
 
@@ -349,24 +349,24 @@ What the concept does fix, and must be honoured:
   to satisfy a day shot and a night shot at once matches neither. If the output
   needs more than one look, tune the one the concept shows, then make the others
   follow it; do not average them.
-- **Contents and composition.** What stands in the room, where the focal
+- **Contents and composition.** What stands in the scene, where the focal
   object sits, and how each camera frames it come from the pictures, subject to
   the space and clearance the product needs.
 - **The surface language.** The materials, colours, wear and mood are read
   from the pictures as design intent. The values come from calibrated
   references in [Stage 2](#stage-2-materials), never from the picture's pixels.
 
-Never build a room to a drawn room that cannot hold the product. Record each
-departure in the plan with the numbers that forced it; a departure without a
-number is a guess.
+Never build a space to a drawn one that cannot hold what must happen in it.
+Record each departure in the plan with the numbers that forced it; a departure
+without a number is a guess.
 
 ### Measure what the concept holds
 
 A concept shows how much there is, as well as the mood: how many objects, how
-many light sources, how much surface detail and how much contrast. Measured on
-one project, a concept carried about ten times the distinct objects of the
-first render of the same view. A target painted from a thin render inherits
-the thinness, so measure the concept first. For every judged view, write:
+many light sources, how much surface detail and how much contrast. A concept can
+carry ten times the distinct objects of the first render of the same view. A
+target painted from a thin render inherits the thinness, so measure the concept
+first. For every judged view, write:
 
 - every object by kind and count, as rows of the
   [inventory](#the-itemised-inventory-and-the-loop-that-uses-it);
@@ -391,12 +391,12 @@ hold the scene to.
    poses as data the build reads, so a headless render uses the same camera.
 3. **Fit each concept to its judged camera, and record the lens and the
    heading:** the horizontal field of view, the eye height and the direction.
-   Generated concepts often imply a narrower lens than a game camera: in one
-   measured set, about 77 to 84 degrees across against cameras at 95 to 105.
-   A framing gap of that size moves whole-frame numbers as much as a gap in
-   the light does. Keep each judged camera within 5 degrees of its
-   concept's lens and heading. Where it cannot be, only region-matched
-   measures may block ([Stage 5](#compare-like-with-like)).
+   Generated concepts often imply a narrower lens than a game camera: about 80
+   degrees across against 95 to 105 is common. A framing gap of that size moves
+   whole-frame numbers as much as a gap in the light does. Keep each judged
+   camera within 5 degrees of its concept's lens and heading. Where it cannot
+   be, only region-matched measures may block ([Stage
+   5](#compare-like-with-like)).
 4. **Give each target picture a camera that can stand where it was taken.**
    If the output camera cannot reach that viewpoint, matching cannot be judged
    at all.
@@ -406,11 +406,11 @@ hold the scene to.
 A picture is usable as a *target* only if some camera can reproduce it from the
 scene it describes. Test that before you accept the art, not after the models
 exist. A generated concept usually fails; a photograph usually passes, and a
-photographed room that passes can serve as a reference.
+photographed place that passes can serve as a reference.
 
-- Choose landmarks whose geometry you know: the corners of the focal object,
-  a doorway, the room's corners. Solve the camera and read the reprojection
-  error.
+- Choose landmarks whose geometry you know: the corners of the focal object, a
+  doorway, the corners of a building or a room, two lamp posts. Solve the camera
+  and read the reprojection error.
 - **A fit within a few pixels at 2000 px wide** means the picture and the scene
   agree, and the picture can be a target.
 - **A fit in the hundreds of pixels** means the picture's geometry contradicts
@@ -425,13 +425,13 @@ drawn to a contradiction is ten redraws.
 
 ### Draw concept art to the space that exists
 
-A generated concept image invents whatever room it likes unless you tell it
-otherwise: a smaller room, a wider focal object, a perspective that cannot be
-taken. Draw it to the dimensions the project has.
+A generated concept image invents whatever space it likes unless you tell it
+otherwise: a smaller room, a wider street, a taller focal object, a perspective
+that cannot be taken. Draw it to the dimensions the project has.
 
-- **Put the dimensions in the prompt and in the reference**: the room's length,
+- **Put the dimensions in the prompt and in the reference**: the space's length,
   width and height, the focal object's footprint, the clearance the product
-  needs around it, the fixed furniture's sizes, and what is deliberately
+  needs around it, the sizes of what is fixed, and what is deliberately
   absent.
 - **Put the camera in the prompt**: eye height, field of view, direction. Give
   the model a render of the real scene as the composition base wherever the
@@ -439,7 +439,7 @@ taken. Draw it to the dimensions the project has.
 - **Require the usable space to be visible.** The picture must show a place
   where the focal object can be used with the clearance the product needs. If
   a composition cannot show that honestly, change the camera rather than the
-  room.
+  space.
 - **Keep an older picture for art direction only**: palette, light, materials.
   Never for dimensions.
 
@@ -459,23 +459,24 @@ set is taken apart into a written scene plan, and that plan is reviewed
 adversarially before any stand-in mesh exists. [scene-plan](scene-plan.md)
 holds the method, the plan template and the review loop; the rules are:
 
-- **Read every picture as a 3D space, whole to parts.** Start with the
-  whole picture: shell, roof and floor planes, the structure running in both
-  directions, the bays and the zones of use. Then divide into regions and
-  sections and reverse-engineer each part: the structure, the item, the
-  item's faces, its pose, its contacts, its support, and the light and
-  shadow that prove it. Return to the whole to catch missing large members.
-  Recover the camera, fix one frame and unit, measure from known-size
-  anchors, and use image tools such as crops, line detection, vanishing
-  points, camera fitting or depth as aids, not as truth. Ask for extra
-  concept views or detail drawings where the set hides a joint or side.
+- **Read every picture as a 3D space, whole to parts.** Start with the whole
+  picture: the ground and what encloses it, the structure in every direction,
+  and the zones of use. Then divide into regions and sections and
+  reverse-engineer each part: the structure, the item, the item's faces, its
+  pose, its contacts, its support, and the light and shadow that prove it.
+  Return to the whole to catch missing large members. Recover the camera, fix
+  one frame and unit, measure from known-size anchors, and use image tools such
+  as crops, line detection, vanishing points, camera fitting or depth as aids,
+  not as truth. Ask for extra concept views or detail drawings where the set
+  hides a joint or side.
 - **Break down the structure and its joints in both directions.** List every
-  structural member with its section, material, span, angle and connection
-  to what it bears on and what bears on it: frames across the hall and the
-  plates, girts and purlins that tie those frames along the hall, floor
-  framing, braces, rafters and cladding at every level. State whether a post
-  stands on a wall or inboard of it, where every brace lands, the roof pitch,
-  the stair rise and run, and the bay rhythm. A member with no joint, no
+  structural member with its section, material, span, angle and connection to
+  what it bears on and what bears on it: in a building, the frames across it and
+  the members that tie those frames along it, floor framing, braces, rafters and
+  cladding at every level; elsewhere, what [its kind of
+  scene](scene-plan.md#read-the-concept-as-a-3d-scene) names. State whether a
+  post stands on a wall or inboard of it, where every brace lands, the roof
+  pitch, the stair rise and run, and the bay rhythm. A member with no joint, no
   support, or a missing tie between frames is a finding.
 - **Place every item against gravity and the structure, with pose and
   contacts.** For each item record its support or mount: on the floor,
@@ -564,19 +565,19 @@ are common to both; the lit review adds the light:
   focal surface, under the colour pipeline chosen
   [by test](#one-colour-pipeline-chosen-by-test).
 - **The zones other things own:** the focal object's working space, the
-  camera paths and limits, the drop of a hanging fixture, player bays and door
-  swings ([below](#reserve-the-zones-something-else-owns)).
+  camera paths and limits, the drop of a hanging fixture, display spaces, door
+  swings and vehicle paths ([below](#reserve-the-zones-something-else-owns)).
 
 ### Sign the placement on a clay pass first
 
 The first of the two signatures is a clay placement pass. Draw the shell and
 every inventory item as its low-fidelity envelope mesh at true size, place and
-facing, at one flat mid-grey albedo under neutral shading: no designed
-fixture, no light map, no colour and no reflection. Draw an orthographic
-elevation of every wall, a top-down plan, and the judged-camera views at low
-fidelity. The pass judges placement alone: the item list, each size, the
-clearances to neighbours and to every reserved zone, the supports and the
-touching pairs.
+facing, at one flat mid-grey albedo under neutral shading: no designed fixture,
+no light map, no colour and no reflection. Draw an orthographic elevation of
+every main face (each wall, street front, bank or side of the object), a
+top-down plan, and the judged-camera views at low fidelity. The pass judges
+placement alone: the item list, each size, the clearances to neighbours and to
+every reserved zone, the supports and the touching pairs.
 
 Before the author sees it, run the placed-mesh audit under
 [the stand-in audit](#a-stand-in-is-a-low-fidelity-model-of-the-real-one):
@@ -683,7 +684,7 @@ Each round checks the drift three ways:
   that overlapping cells and the two questions give. Sort the true ones by
   cause: the render does not meet the plan, so fix the mock-up; or the plan
   does not match the concept, so fix the plan first. When many things in one
-  view moved the same way, check the camera and the room before you move any
+  view moved the same way, check the camera and the shell before you move any
   item. A run with no findings is not a pass on its own: confirm that it read
   every cell and that `rows_in_no_crop` is empty or explained, because a row
   that no view shows has not been checked.
@@ -727,14 +728,15 @@ A first frame that misses its budget is usually waiting on bytes, not on
 triangles. Measure the declared first view before cutting it: its download on
 the wire, its resident texels, and the upload and transcode time under the
 target device's processor and network. The wire bytes compress, so count what
-crosses the socket, not what sits on disk. In a measured room, texture bytes
-were about nine tenths of the first-view download and of the upload, the
-light map was the largest single file, and the models' geometry was about one
-tenth of the bytes; mesh simplification cut the GPU's triangle and pipeline
-cost, not the wait. Cut in this order:
+crosses the socket, not what sits on disk. In a scene with baked light, texture
+bytes are typically about nine tenths of the first-view download and of the
+upload, the light map is the largest single file, and the models' geometry is
+about one tenth; mesh simplification then cuts the GPU's triangle and pipeline
+cost, not the wait. A scene of dense foliage or terrain can differ, so measure.
+Cut in this order:
 
-1. **Texture bytes.** The per-class caps first (props 512, hero props 1,024,
-   room 1,024 except stone and floor 2,048, table 2,048), then shared materials
+1. **Texture bytes.** The [per-class
+   caps](#spend-triangles-and-textures-by-role) first, then shared materials
    and atlases that pack a class's maps into fewer pages. This is the largest
    term in the download and in the upload.
 2. **The light map.** It is usually the largest single file. A bake's map is
@@ -759,7 +761,7 @@ cost, not the wait. Cut in this order:
 ### Fail the mock-up against the concept before the author sees it
 
 A mock-up built from the inventory alone can hold every listed item and still
-show a different room. Items drift into free floor and wall space, clusters
+show a different place. Items drift into free ground and wall space, clusters
 lose their order, and extras appear where no concept picture draws them. A
 separate reviewer who placed nothing compares every judged render with the
 concept picture it matches, region by region, before the author sees it. Give
@@ -768,13 +770,12 @@ and have the reviewer write the findings to a review file beside the mock-up.
 
 The reviewer fails the mock-up on four things:
 
-- Structure: trusses, posts and their braces, openings, windows, stage,
-  steps and doors, including whether a post stands inboard of the wall where
-  the picture shows a side aisle or on the wall, and any beam, arch or
-  opening that no concept picture shows.
-- Layout: where each cluster stands in the room, its wall and bay, its depth
-  from the judged camera, and the floor and wall space the concept leaves
-  clear.
+- Structure: posts, frames and their braces, openings, steps and doors, or rock
+  faces, banks, trunks, hulls and panels, including the line each stands on,
+  and any beam, arch or opening that no concept picture shows.
+- Layout: where each cluster stands in the scene, the face or zone it belongs
+  to, its depth from the judged camera, and the ground and wall space the
+  concept leaves clear.
 - Items: each item the concept shows, its count and the density of each
   cluster, since a mock-up can hold one of each listed type in a thin row
   where the concept crowds a corner, with nothing added that no concept
@@ -792,24 +793,23 @@ and is not listed in `invented` with the author's reason. Render again after
 the fixes and repeat until no finding remains open. Show the review file with
 the mock-up sheet so the author reads the findings already settled.
 
-### The groups of neighbours pass before the whole room
+### The groups of neighbours pass before the whole scene
 
-A room has natural groups: the sill set under one window, a tool board, a
-bench run, a shelf's props, a wall band. Give each group its own close
+A scene has natural groups: a shelf's props, a tool board, a shop front, a camp
+fire with its seats, a stretch of river bank. Give each group its own close
 mock-up at true size, in the clay pass for placement and then in the planned
 light from the camera that judges that area, and put the group in front of the
-author before the whole room. The group checks relative size, contact, spacing
+author before the whole scene. The group checks relative size, contact, spacing
 and front-to-back order, and its place in the concept picture: an item the
-concept draws in a corner, on a sill or beside another item is mocked there,
-not near there, and the author's approval of the region and then the full
-scene fixes the final placement. A move forced by a measured clearance is
-recorded as a departure for the author to approve. A group that passes both
-its clay and lit reviews is not re-checked in the full mock-up; a group that
-fails is fixed there, not in the room review. Record the group, its items, its
-camera and its approval beside the item list. Every one of these mock-ups is a
-low-fidelity render:
-rough meshes at flat albedo, never a reference picture. The reference that
-feeds a mesh run is drawn separately, at high fidelity, with the item alone
+concept draws in a corner, on a sill or beside another item is mocked there, not
+near there, and the author's approval of the region and then the full scene
+fixes the final placement. A move forced by a measured clearance is recorded as
+a departure for the author to approve. A group that passes both its clay and lit
+reviews is not re-checked in the full mock-up; a group that fails is fixed
+there, not in the scene review. Record the group, its items, its camera and its
+approval beside the item list. Every one of these mock-ups is a low-fidelity
+render: rough meshes at flat albedo, never a reference picture. The reference
+that feeds a mesh run is drawn separately, at high fidelity, with the item alone
 and whole in neutral light.
 
 ### A stand-in is a low-fidelity model of the real one
@@ -822,18 +822,17 @@ job is to test the real size, place, contact and clearance, and a stand-in
 whose origin or bounds differ from the finished model tests a different
 object.
 
-One room pass showed why: a bench 4 cm deeper than the signed depth crossed
-the cue reserve, two decals were turned across their wall and stood edge-on as
-blades, a chair reached 6 cm into the wall, and three hanging props placed at
-floor height stood buried half a metre deep. Every anchor was inside its zone;
-the mock-up and its anchor test passed. The defects surfaced only when each
-placed mesh's real box was measured against the walls, the floor and the
-reserved zones.
+An anchor test alone misses real faults. A bench a few centimetres deeper than
+its signed depth crosses a reserved zone, a decal turned across its wall stands
+edge-on as a blade, a chair reaches into the wall, and a hanging prop placed at
+ground height stands buried, while every anchor is inside its zone. These show
+only when each placed mesh's real box is measured against the walls, the ground
+and the reserved zones.
 
 Then audit the placed stand-ins by their real bounds, not their anchors:
 
-- Measure each mesh's world box from its GLB accessor bounds and node
-  transforms, and check it against the wall planes, the floor and every
+- Measure each mesh's world box from its bounds and node transforms in the
+  exported file, and check it against the wall planes, the floor and every
   reserved zone.
 - Fail any overlap above 0.1% of the smaller box between two placed boxes
   unless the pair is declared and signed.
@@ -873,13 +872,13 @@ mock-up is the scene's blockout, and the light pass runs on it.
 
 The author confirms the scene twice before either sheet asks for a signature:
 
-- **Before the build.** Send the author, in plain words with the concept
-  crops: the full item list, each item's purpose and each `by design`
-  absence; the wall-by-wall story; the focal object at true size; the planned
-  light pools and fixtures; and every open choice. The author says which
-  items and groups are wanted and which light reads are right; record the
-  answers in the sheet. A stand-in the author did not ask for wastes the pass,
-  and a missing group makes a wall read empty.
+- **Before the build.** Send the author, in plain words with the concept crops:
+  the full item list, each item's purpose and each `by design` absence; the
+  story of each side of the scene; the focal object at true size; the planned
+  light pools and fixtures; and every open choice. The author says which items
+  and groups are wanted and which light reads are right; record the answers in
+  the sheet. A stand-in the author did not ask for wastes the pass, and a
+  missing group makes a side read empty.
 - **While it is drawn.** Show the author the engine's renders from every
   judged camera and from above as soon as each exists, one view at a time,
   with the plan. Ask what reads empty, wrong, missing or too lit; record each
@@ -895,11 +894,13 @@ The author confirms the scene twice before either sheet asks for a signature:
   narrowest walkable width, the clear floor the activity needs, the camera
   paths and their clearances. One studio fixes one door size for the whole
   game and makes the narrowest walkway at least two character widths
-  (Bethesda). A pool table needs its playing surface plus one cue length on
-  every side.
-- **Lay the room out from the focal object outward.** The focal object is the
-  centre of every judged frame, so the space between it and each wall decides
-  what each wall can hold.
+  (Bethesda). An activity needs its object plus the room that people use
+  round it: a workbench its working side, a door its swing, a vehicle its
+  turning path. Take the width from the published clearance for that activity.
+- **Lay the space out from the focal object outward.** The focal object is the
+  centre of the judged frames, so the space between it and each side decides
+  what that side can hold. Where a view has no single object, as in a
+  landscape, lay it out from the sight line to its main landmark.
 - **Test the metrics now.** Changing them after the art pass is costly (The
   Level Design Book).
 
@@ -907,18 +908,18 @@ The author confirms the scene twice before either sheet asks for a signature:
 
 Some space in a scene is not yours to fill. It belongs to a player, a camera, a
 door or a fixture, and an item placed in it is misplaced even when one frame
-looks fine. A rope coil that hangs inside a player's trophy bay, a prop under a
-camera path or a crate inside a door swing all pass their own renders and still
+looks fine. A coil of rope inside a display space, a prop under a camera path
+or a crate inside a door swing all pass their own renders and still
 break the scene.
 
 List the reserved zones before placing anything:
 
-- Each player-owned bay, from the floor to the head of its joinery and across
-  the whole surround, not only the piece's envelope. A hook above the clear
-  height still blocks the picture.
+- Each display space that a player or the author fills later, from its floor to
+  its head and across the whole surround, not only the piece's envelope. A hook
+  above the clear height still blocks the picture.
 - Every camera's path and the drop of any hanging fixture, walked from each
   camera stop.
-- Door swings and the clear floor at each door.
+- Door swings and the clear floor at each door; the path of each vehicle.
 - Each light fixture's own extent and the cone it casts.
 - The sight line from each judged camera to the subject it judges.
 
@@ -929,16 +930,16 @@ the table; a reviewer who placed nothing re-derives it from the pictures and
 compares. A row with no measured clearance fails.
 
 Assert the table in a test over the scene data: every placed item matches its
-signed row within 1 cm and 1 degree, no `by design` item is in the scene, and
-no item's anchor lies inside a reserved zone, at any height, with one test per
+signed row within 1 cm and 1 degree, no `by design` item is in the scene, and no
+item's anchor lies inside a reserved zone, at any height, with one test per
 zone. The anchor is the first test, not the last: a wide item's real box can
 cross the line while its anchor is clear. Measure each placed mesh's box from
 its geometry and transforms as well, and fail on any unsigned entry (the
-stand-in section above has the method). Check the
-drawn result in the browser too. Then walk the whole item list against the table
-in one pass, nearest first, and walk it again after any rebuild, new prop or
-change of a bay, camera or light. Misplacement returns with the next placement,
-not with the item that failed before.
+stand-in section above has the method). Check the drawn result in the target
+engine too. Then walk the whole item list against the table in one pass, nearest
+first, and walk it again after any rebuild, new prop or change of a zone, camera
+or light. Misplacement returns with the next placement, not with the item that
+failed before.
 
 ### The light pass on the mock-up
 
@@ -958,7 +959,7 @@ stand-ins now lit by the planned fixtures.
 
 Check the read on the value pass from every judged camera by squinting,
 blurring and a greyscale view: the focal surface is the brightest large shape,
-and the room falls away from it. Check it again after every later art and
+and the scene falls away from it. Check it again after every later art and
 light pass.
 
 Preview bakes are free to repeat. Epic's preview builds "do not do a very good
@@ -969,22 +970,22 @@ production bake.
 [metric contract](#measure-by-one-contract) from every judged camera on
 matched framing ([Stage 5](#compare-like-with-like)):
 
-- **Region values.** The lit wall, the darkest corner, the floor beside the
-  focal object, the floor at the front of the frame and the shadow under the
-  focal object, each in display stops against the focal surface, read on the
-  value pass, where each surface carries its planned albedo as the concept's
-  do. Each sits within 0.5 stop of the concept's value. A band is adopted only
-  after its controls: every concept view passes it, the known flat renders (an
-  even fill, the ambient term raised until it carries the room) fail it, and
-  it survives the photograph test in
-  [craft](craft.md#cheap-tests-before-you-trust-the-plan). The whole-frame
-  key-to-median ratio is reported, never gated: it ignores where the light is,
-  and an opening or a lit niche can set it.
-- **The activity's own lighting standard,** as an illuminance check in a unit
-  test, not as a ratio on a picture. For example, a sports table's lighting
-  standard such as pool's, for sanctioned tournament tables, asks for at least
-  520 lux on the bed at every point and at least 50 lux in the rest of the
-  venue. It sets two minimums, not a ratio between them.
+- **Region values.** The lit wall or face, the darkest area, the ground beside
+  the focal object, the ground at the front of the frame and the shadow under
+  the focal object, and outdoors the sky and the sunlit and shaded sides, each
+  in display stops against the focal surface, read on the value pass, where each
+  surface carries its planned albedo as the concept's do. Each sits within 0.5
+  stop of the concept's value. A band is adopted only after its controls: every
+  concept view passes it, the known flat renders (an even fill, the ambient term
+  raised until it carries the scene) fail it, and it survives the photograph
+  test in [craft](craft.md#cheap-tests-before-you-trust-the-plan). The
+  whole-frame key-to-median ratio is reported, never gated: it ignores where the
+  light is, and an opening or a lit niche can set it.
+- **The activity's own lighting standard,** where the place has one (a sports
+  field, a workplace, a road), as an illuminance check in a unit test, not as a
+  ratio on a picture. One example: the standard for tournament pool tables asks
+  for at least 520 lux at every point of the bed and at least 50 lux around it.
+  It sets two minimums, not a ratio between them.
 - **The light rules below,** each with its own check.
 
 Every light judgement names its capture mode: a display capture under the
@@ -993,8 +994,9 @@ post off.
 
 ### The light rules
 
-Study these before tuning, because a fill-lit room cannot be rescued by
-surface detail.
+Study these before tuning, because a fill-lit scene cannot be rescued by
+surface detail. They hold indoors and outdoors: outdoors the key is the sun, the
+moon or a lamp, and the sky is an occluded source like any other.
 
 1. **No constant, unoccluded ambient term.** Epic's words: "Avoid ambient
    lighting! Ambient lighting like the Ambient cubemap adds a constant ambient
@@ -1015,8 +1017,8 @@ surface detail.
    it is faint. Naughty Dog's lead level lighting artist: "It should never
    look like unnatural lights are placed anywhere, e.g. a light coming from an
    unseen source." A light in the bake with no fixture to explain it is a
-   fault. Fix a brightness shortfall with a motivated source, the room's shape
-   or the exposure, never by raising a constant term.
+   fault. Fix a brightness shortfall with a motivated source, the shape of the
+   space or the exposure, never by raising a constant term.
 3. **One tested conversion from physical units.** Live and baked lights share
    one conversion from lumens and Kelvin to the engine's values, and a unit
    test proves it: one light over a white plane, the engine against a path
@@ -1024,23 +1026,23 @@ surface detail.
 4. **The light-map strength is pinned to its physical value,** with a test
    that holds it within 5%. When the map reads wrong, fix the bake or the
    conversion and leave the strength alone.
-5. **Light the areas the light plan marks lit, and only those.** Each wall
-   area the plan marks lit gets a motivated source close enough for the
-   gradient the plan asks for: a point source's light falls by about 2.9/d
-   stops per metre at a distance of d metres, so about 2.9 stops a metre at
-   1 m, 1 at 3 m and 0.5 at 6 m. Add bounce, which is nearly even, and a wall
-   far from every source reads as an even wash. Areas the plan marks dark get
-   no source. A small source casts no shadow when no judged view would show
-   it.
-6. **Bake the static shadows of wall objects.** A frame, a shelf or a lamp on a
-   wall casts a shadow line about a centimetre soft: a 15 cm shade 0.5 m away,
-   over an object 5 cm off the wall, gives a penumbra of about 1.5 cm. Bake
-   those shadows into their light group at about 0.75 cm a texel on the lit
-   patches, two texels across the penumbra. Keep runtime shadows for what
-   moves. Elsewhere a light map of a few centimetres a texel holds indirect
-   light well.
+5. **Light the areas the light plan marks lit, and only those.** Each wall area
+   the plan marks lit gets a motivated source close enough for the gradient the
+   plan asks for: a point source's light falls by about 2.9/d stops per metre at
+   a distance of d metres, so about 2.9 stops a metre at 1 m, 1 at 3 m and 0.5
+   at 6 m. Add bounce, which is nearly even, and a wall far from every source
+   reads as an even wash. Areas the plan marks dark get no source. Sunlight does
+   not fall off across a scene: outdoors the gradient comes from shadow, sky
+   occlusion and haze. A small source casts no shadow when no judged view would
+   show it.
+6. **Bake the static shadows of small fixed objects.** A frame, a shelf or a
+   lamp on a wall casts a shadow line about a centimetre soft: a 15 cm shade 0.5
+   m away, over an object 5 cm off the wall, gives a penumbra of about 1.5 cm.
+   Bake those shadows into their light group at about 0.75 cm a texel on the lit
+   patches, two texels across the penumbra. Keep runtime shadows for what moves.
+   Elsewhere a light map of a few centimetres a texel holds indirect light well.
 7. **Openings show the outside in the same units and exposure.** A sky or a
-   lit street through a door is a source in lumens or nits under the room's
+   lit street through a door is a source in lumens or nits under the scene's
    exposure, not a picture tuned by eye; where the concept shows a brighter
    outside, the sky reads brighter than the floor inside.
 8. **Split a number into its sources before changing a light.** Capture each
@@ -1049,7 +1051,7 @@ surface detail.
    surface and to each wall. Every light change cites that table: the source,
    its share, and the number the change moves. Without it the easiest control,
    a fill or an ambient term, gets turned again and again while the real
-   fault, the room's shape or a missing fixture, stays.
+   fault, the shape of the space or a missing fixture, stays.
 9. **Store a direction where normal maps must shade.** Unity's docs say that
    non-directional light maps "don't work with normal maps". Store an ambient
    colour plus one direction per texel, as The Last of Us and Call of Duty
@@ -1101,7 +1103,7 @@ surface detail.
     with a test.
 13. **Every visible surface declares a light regime, and the scene proves it.**
     A surface takes one of four: the baked map, its own glow, the sky outdoors,
-    or an unlit draw. A surface with none draws black, and a venue is not
+    or an unlit draw. A surface with none draws black, and a scene is not
     finished while one does. Make the scene report every placed object and the
     table that declares no regime, and fail a test on any of them; keep a
     registry-level test that fails an object with no regime, with the objects
@@ -1124,17 +1126,18 @@ surface detail.
 
 ### A calibrated map stays fixed; new surfaces get their own page
 
-When a room's light map is approved and the surfaces it shares it with are still
-changing, split the bake by surface class: the room keeps its calibrated page,
-and the props that take the bake pack into a page of their own, sized to what
-they need. Both pages come from the same bake scene and the same compose
-settings, so the lighting agrees across them; the material path binds each
-surface to its page, and the tests and audits cover both. The gain is that the
-approved look never moves, density is not traded for space, a prop cannot
-overflow the room's page, and a prop page bakes in a fraction of the room's
-cost. The cost is one more texture pair and binding, and two pack, bake and
-compose runs to keep consistent; weigh that against a single shared page and
-record the choice. A page is a unit of change, not only of space.
+When the shell's light map is approved and the surfaces it shares it with are
+still changing, split the bake by surface class: the shell (the room, the
+facades, the terrain) keeps its calibrated page, and the props that take the
+bake pack into a page of their own, sized to what they need. Both pages come
+from the same bake scene and the same compose settings, so the lighting agrees
+across them; the material path binds each surface to its page, and the tests and
+audits cover both. The gain is that the approved look never moves, density is
+not traded for space, a prop cannot overflow the shell's page, and a prop page
+bakes in a fraction of the shell's cost. The cost is one more texture pair and
+binding, and two pack, bake and compose runs to keep consistent; weigh that
+against a single shared page and record the choice. A page is a unit of change,
+not only of space.
 
 ### Fidelity sets the density; the page count is a cost, not a limit
 
@@ -1143,12 +1146,12 @@ atlas: a light map carries smooth indirect light, so past a few hundred texels
 per metre extra density stops changing the drawn result. Then split into as many
 pages as the density needs (two is not a target), splitting by surface class
 rather than per object, and count every page against a stated budget: a
-full-size page is a fixed texture-memory and download cost for the whole venue,
+full-size page is a fixed texture-memory and download cost for the whole scene,
 and the bake, pack and compose runs multiply with each one. Below the budget,
 split to keep the density; above it, lower the page size, move the closest
 surfaces to a finer detail pass, or reduce samples, never coarsen every surface
 to fit one page. Record the chosen density per class, the budget and the pages
-against it in the venue's own notes.
+against it in the scene's own notes.
 
 ### Select every light-map UV set by name, and keep one
 
@@ -1205,15 +1208,15 @@ costs a rebake. Find it before any light is traced, in this order, and each gate
 catches what the previous misses. First read the model files: an unpainted
 proxy, a near-black colour with no texture, a metal (which a light map cannot
 light) or a transparent material is visible from the material table in seconds.
-Then draw the venue live-lit by its lamps at the judged cameras, with no bake,
-and look: black parts show at once, because nothing about them depends on the
-bake. Then run a quarter-density preview bake and audit its frames: a connected
-near-black region whose ring is lit is a hole in the light, not a shadow; keep a
-recorded allowance of legitimately dark surfaces per camera and let it only
-shrink. Only sources that pass all three reach the production bake. Every drawn
-object must also declare a regime (map, glow, sky or unlit), and every baked
-material must be dielectric with its environment off or metal with its
-reflections kept; both are code rules with tests, and both cost nothing when
+Then draw the scene live-lit by its own sources at the judged cameras, with no
+bake, and look: black parts show at once, because nothing about them depends on
+the bake. Then run a quarter-density preview bake and audit its frames: a
+connected near-black region whose ring is lit is a hole in the light, not a
+shadow; keep a recorded allowance of legitimately dark surfaces per camera and
+let it only shrink. Only sources that pass all three reach the production bake.
+Every drawn object must also declare a regime (map, glow, sky or unlit), and
+every baked material must be dielectric with its environment off or metal with
+its reflections kept; both are code rules with tests, and both cost nothing when
 they fail.
 
 **A dark face is not automatically a bake fault.** Sample the colour map and
@@ -1235,48 +1238,46 @@ UVs after the optimize pass. Record the test and its result with the fix.
 
 A game texture packs its UV islands close together, and mip filtering reads
 across the gaps: with a black background between islands, the smallest mip
-levels bleed black into every seam, and a thin part or a crate's edge shows
-dark bands at play distance. Padding is part of the texture: fill every unused
-texel of every page from its nearest island, until no unused texel is left,
-and make the fill before encoding, because a codec cannot invent what the
-image does not hold. A fixed ring around each island is not enough: at the
-lower mip levels the filter reaches the page's black background, and a lit
-surface then draws a thin black band along the island edge. A power-of-two
-resize or a block codec can widen a seam that was already thin. Bake a margin
-when the maps are authored, pad the exported texture, and check a close-range
-render of a UV-seamed object before a model ships. A texture audit that judges
-only mean colour misses this class; look at the seams. Measure each page's
-remaining pure-black share and the gutter around each island; fill every
-gutter and report its width before shipping. A report's gutter share is the
-area outside the islands, not a measure of black; read the pad tool's
-pure-black and near-black shares on their own.
-The gutter is also the map's border, so a UV coordinate that passes 0 or 1
-samples it and draws it as a line across the surface. A re-unwrap, including an
-optimizer's own, can put a panel's range across the edge: one packed paint panel
-took a u range of 0.82 to 1.18, which wrapped across the border and drew a hard
-dark line down the niche's centre. The fix belongs on the model: repoint those
-prims at a plain UV accessor over the safe square of the same texture, 0.02 to
-0.98, and leave the compressed geometry alone. Before blaming a light or a bake
-for a straight dark line, read the UV range against the texture's border: a
-border fault shows in every frame at every light.
+levels bleed black into every seam, and a thin part or a crate's edge shows dark
+bands at play distance. Padding is part of the texture: fill every unused texel
+of every page from its nearest island, until no unused texel is left, and make
+the fill before encoding, because a codec cannot invent what the image does not
+hold. A fixed ring around each island is not enough: at the lower mip levels the
+filter reaches the page's black background, and a lit surface then draws a thin
+black band along the island edge. A power-of-two resize or a block codec can
+widen a seam that was already thin. Bake a margin when the maps are authored,
+pad the exported texture, and check a close-range render of a UV-seamed object
+before a model ships. A texture audit that judges only mean colour misses this
+class; look at the seams. Measure each page's remaining pure-black share and the
+gutter around each island; fill every gutter and report its width before
+shipping. A report's gutter share is the area outside the islands, not a measure
+of black; read the pad tool's pure-black and near-black shares on their own. The
+gutter is also the map's border, so a UV coordinate that passes 0 or 1 samples
+it and draws it as a line across the surface. A re-unwrap, including an
+optimizer's own, can put a panel's range across the edge: a u range of 0.82 to
+1.18 wraps across the border and draws a hard dark line down the panel. The fix
+belongs on the model: repoint those prims at a plain UV accessor over the safe
+square of the same texture, 0.02 to 0.98, and leave the compressed geometry
+alone. Before blaming a light or a bake for a straight dark line, read the UV
+range against the texture's border: a border fault shows in every frame at every
+light.
 
 Padding removes black only between islands. It cannot change a texel inside
 an island. A black surface on a fully padded page is painted shading inside
 the islands, so padding it again cannot remove it. Read the colour map's dark
 content against the reference: a page that reports no black outside its
-islands can still paint a chair's legs black. Lift generator-baked shading as
+islands can still paint an object's legs black. Lift generator-baked shading as
 a recorded build step, as the Stage 3 rule says, and leave a material the
-reference shows dark, such as soot, iron, chalkboard or slate, at its
+reference shows dark, such as soot, iron, asphalt or slate, at its
 measured value.
 
 Padding must cover every variant that ships, not only the ones an optimizer
 rewrote: a batch that pads only its own exports leaves the direct exports'
-gutters intact, and each shows as a hard black patch wherever a seam falls.
-Gate the export on a per-image measure of pure black outside the islands, and
-measure the gutter around each island. Ship nothing while any image's after-pad
-black share is above zero; the report's numbers decide, not how the surface
-looks at one camera. The venue's own pipeline notes name its padding tool and
-report.
+gutters intact, and each shows as a hard black patch wherever a seam falls. Gate
+the export on a per-image measure of pure black outside the islands, and measure
+the gutter around each island. Ship nothing while any image's after-pad black
+share is above zero; the report's numbers decide, not how the surface looks at
+one camera. Name the padding tool and its report in the project's notes.
 
 ### Mips, filtering and alpha masks
 
@@ -1284,16 +1285,16 @@ Mip maps and sampler settings decide whether a texture holds its detail at
 distance or shimmers. Audit them on the files and on the material slots, not
 on the albedo alone.
 
-- **Every compressed texture carries a full mip chain.** Check each KTX2
-  file's levelCount and payload: every level down to 1x1, no missing level, no
-  truncation. Embedded PNG or JPEG images take engine-generated mips; verify
-  that they do. Judge the chain by its levels and payload, not by the albedo's
-  black share.
-- **Set linear magnification and linear mip filtering.** Every material
-  texture slot uses LINEAR magnification and LINEAR_MIPMAP_LINEAR minification.
-  Fail nearest magnification, minification without mips, and a missing
-  sampler. Record every omitted sampler and the wrap value it relies on;
-  wrap defaults to REPEAT.
+- **Every compressed texture carries a full mip chain.** Check each file's level
+  count and payload (`levelCount` in KTX2): every level down to 1x1, no missing
+  level, no truncation. Embedded PNG or JPEG images take engine-generated mips;
+  verify that they do. Judge the chain by its levels and payload, not by the
+  albedo's black share.
+- **Set linear magnification and linear mip filtering.** Every material texture
+  slot uses linear magnification and linear filtering between linear mips
+  (`LINEAR` and `LINEAR_MIPMAP_LINEAR` in glTF). Fail nearest magnification,
+  minification without mips, and a missing sampler. Record every omitted sampler
+  and the wrap value it relies on; in glTF, wrap defaults to `REPEAT`.
 - **Request anisotropy on slanted surfaces.** Surfaces seen at a grazing angle
   shimmer without anisotropic filtering. A glTF sampler has no anisotropy
   field, so the value comes from the engine loader. Verify that the loader
@@ -1312,24 +1313,26 @@ on the albedo alone.
 
 ### Light every display space from the top
 
-A display niche, trophy cabinet or cue rack holds items that change, so its
-light cannot be painted into what stands there; it belongs to the space. Give
-each niche one visible strip under its head and one bright spot standing at that
-strip, aimed straight down the back lining to the floor, wide and soft-edged,
-with shadows off. The spot's place does more than its power: a source set behind
-the back panel is 0.2 m from the head and 2 m from the floor, so the light dies
-at mid-height and the niche reads black below it, while the same source at the
-mouth keeps those distances within one order and the wash reaches the floor. One
-source is enough: a second spot that washes the same lining lights it twice and
-fights the first, so it goes. Give every venue the same arrangement so an item
-that moves between venues meets the same light, and include the source in the
-bake so its bounce is in the map. A niche lit only from outside the room reads
-black inside, and a black niche cannot show whichever item later stands in it.
+A display space, such as a shop window, a museum case, a lit niche or a product
+plinth, holds items that change, so its light cannot be painted into what stands
+there; it belongs to the space. Give each recess one visible strip under its
+head and one bright spot standing at that strip, aimed straight down the back
+lining to the floor, wide and soft-edged, with shadows off. The spot's place
+does more than its power: a source set behind the back panel is 0.2 m from the
+head and 2 m from the floor, so the light dies at mid-height and the recess
+reads black below it, while the same source at the mouth keeps those distances
+within one order and the wash reaches the floor. One source is enough: a second
+spot that washes the same lining lights it twice and fights the first, so it
+goes. Give display spaces of one kind the same arrangement, so an item that
+moves between them meets the same light, and include the source in the bake so
+its bounce is in the map. A recess lit only from outside reads black inside and
+cannot show whichever item later stands in it. An open plinth has no head: hang
+its source above it, out of the judged frames or as a visible lamp.
 
 ### Rebuild a model's materials once, never once per placement
 
 A renderer's material table is a fixed resource. Rebuilding materials for every
-placement of the same model spends it once per copy, and a venue that looked
+placement of the same model spends it once per copy, and a scene that looked
 fine grows past the limit the moment every prop takes its bake, and the failure
 is a whole-scene one, not a warning. Key the rebuild by the model's own file:
 placements that share a model share its materials, textures and shader. Count
@@ -1340,7 +1343,7 @@ lists, is a budget that a scene either stays inside or fails on.
 ### Hold the live scene to the look frame it was chosen from
 
 A look is chosen by comparing candidate frames, and the live scene drifts from
-the chosen one as the room, its bake and its props change. Keep the chosen
+the chosen one as the shell, its bake and its props change. Keep the chosen
 look's own frame and compare the live render at the same camera with it,
 numerically: mean luminance and the tonal histogram, not an impression. A large
 gap is a global problem, and the global controls (exposure first, then the
@@ -1354,7 +1357,7 @@ right.
 A baked irradiance map carries no specular response. Turning a baked material's
 environment reflections off is right for dielectrics, whose light is the map,
 and wrong for metals: with nothing to reflect they draw black, which reads as a
-defect on a bucket, a bolt, an oar's fitting or an iron edge. Scope the rule to
+defect on a bucket, a bolt, a hinge or an iron edge. Scope the rule to
 the page that carries the props: there, zero the environment for dielectrics and
 keep it for metals, and hold both cases in a test. A page whose look is already
 calibrated keeps the environment setting it was calibrated with, even for
@@ -1369,8 +1372,8 @@ removed) before it ships. No material rule can read inside a texture, so the
 drawn-frame audit is the check that catches what the map hides. Decide
 metalness from a numeric factor the source states and the baked variant keeps,
 above a recorded threshold, never from the presence of a map: set that factor
-on every genuinely metal prop (a bucket, a bell, a shackle) and leave it
-zero on wood, canvas and rope.
+on every genuinely metal prop (a bucket, a bell, a wheel rim) and leave it
+zero on wood, cloth and stone.
 
 ### Bake on the GPU; a wedged pass is retried or split
 
@@ -1414,27 +1417,27 @@ or by raising the prop density on its own page, never by accepting the blotches.
 Check the drawn result too: a flat prop at close camera distance must read even,
 not mottled. A texture audit that judges only the mean misses this class.
 
-### The fidelity review is a gate of the venue pipeline
+### The fidelity review is a gate of scene production
 
-Checking the actual visual fidelity belongs to the venue development pipeline,
-not only to its tests. Before a venue or a change to one is called finished,
+Checking the actual visual fidelity belongs to the making of the scene, not only
+to its tests. Before a scene or a change to one is called finished,
 render it at the judged cameras and stand each frame beside its reference; judge
 every visible item at the camera distance the player meets it (value, albedo,
 highlight shape and contact shadow), not only whether it draws. A scene that
 passes its tests but reads wrong beside its reference is not finished. Record
-the frames and the judgement with the venue; this gate runs during development,
+the frames and the judgement with the scene; this gate runs during development,
 not in CI.
 
 ### Every visible source glows from its real output
 
-A pool with no visible source breaks the first rule of a lit room. Each
-fixture's emissive surface takes its luminance from its light's output and the
-fixed exposure. A diffuser's luminance is about its flux over pi times its
-area, in candelas per square metre. Shades are translucent, with a visible
-bulb where the concept shows one. Where the concept shows them, shade glass
-and lit niches read at or above the focal surface, and bulb cores read at
-L* 85 or more. Bloom is one small spread with no threshold, the same for every
-scene, chosen once for the project and never tuned per shot.
+A pool of light with no visible source breaks the first rule of a lit scene.
+Each fixture's emissive surface takes its luminance from its light's output and
+the fixed exposure. A diffuser's luminance is about its flux over pi times its
+area, in candelas per square metre. Shades are translucent, with a visible bulb
+where the concept shows one. Where the concept shows them, shade glass and lit
+niches read at or above the focal surface, and bulb cores read at L* 85 or more.
+Bloom is one small spread with no threshold, the same for every scene, chosen
+once for the project and never tuned per shot.
 
 ### One colour pipeline, chosen by test
 
@@ -1444,7 +1447,9 @@ scene, chosen once for the project and never tuned per shot.
   basis".
 - **Fix the exposure from the focal surface,** one per lighting state. Auto
   exposure that meters the whole frame brightens or darkens the focal object
-  whenever the room changes. Interiors usually sit at EV100 4 to 7.
+  whenever the view changes. Take the starting value from a published exposure
+  table for the scene's light: interiors usually sit at EV100 4 to 7, and
+  daylight far above them.
 - **Keep the grade, the vignette and the bloom neutral during light work.** A
   Ready at Dawn lighter keeps all post off "except exposure" until the end.
 - **Measure light ratios on a linear capture,** with tone mapping and post
@@ -1453,23 +1458,23 @@ scene, chosen once for the project and never tuned per shot.
 
 ### Light is read by its edges, not only by its brightness
 
-A room reads as lit when four things are right together. Brightness numbers
+A scene reads as lit when four things are right together. Brightness numbers
 catch the large shapes; these catch the rest.
 
 - **Points of brightness.** Every bright patch has a fixture or a reflection of
-  one: a lamp core, a lit niche, a fire, a specular on a rail or a glass. A
-  bright patch with nothing to explain it is a fault, and a visible fixture
-  that throws nothing is the same fault the other way.
+  one: a lamp core, the sun, a lit window, a fire, a specular on a rail, wet
+  stone or glass. A bright patch with nothing to explain it is a fault, and a
+  visible fixture that throws nothing is the same fault the other way.
 - **Points of contact.** Where two surfaces meet, shadow gathers: feet, legs,
-  wall bases, a bench against the skirting. Every prop is seated, and the
-  floor beneath it darkens toward the contact. A prop that floats reads as
-  pasted on however good its material is.
+  wall bases, a trunk in the grass, a tyre on the road. Every prop is seated,
+  and the floor beneath it darkens toward the contact. A prop that floats reads
+  as pasted on however good its material is.
 - **Shadows.** Each fixture throws the shape that its size, height and cone
   imply, with the reference's direction, length and softness. The focal object
   casts across the floor, the shades cut their own beam, windows and doors
   throw light patches, and a shadow that climbs a wall means the light sits
   below its subject. Contact and cast shadows are separate jobs: check both.
-- **Reflections.** Gloss is where the room shows itself: the floor's sheen, the
+- **Reflections.** Gloss is where the scene shows itself: the floor's sheen, the
   rail's highlight, brass, glass, wet patches. Match the kind of surface the
   picture shows, and the surface reads. A glossy plane with no image in it
   reads as plastic.
@@ -1490,8 +1495,8 @@ each hides the ones after it.
 | Symptom | Usual cause | Fix and measure |
 | --- | --- | --- |
 | Walls read flat, relief invisible | Baked light without direction, or normal maps too weak | Write the map's direction and pass it; measure the wall's shading range |
-| Everything evenly lit, no pools | A constant ambient term or a large fill carries the room; lit walls far from every source | Split the frame into its sources; cut the constant term; give each wall the plan marks lit a motivated source; re-expose from the focal surface |
-| The visible lamp does not look like the source | The lamp's cone is aimed only at the focal object, or its glass is dark | Widen it or add a soft light for the room; give the glass its luminance from the light's output |
+| Everything evenly lit, no pools | A constant ambient term or a large fill carries the scene; lit walls far from every source | Split the frame into its sources; cut the constant term; give each wall the plan marks lit a motivated source; re-expose from the focal surface |
+| The visible lamp does not look like the source | The lamp's cone is aimed only at the focal object, or its glass is dark | Widen it or add a soft light for the surroundings; give the glass its luminance from the light's output |
 | Props look pasted on | No contact shadow or occlusion, mixed light regimes | The grounding stack, shadows on, one regime per prop |
 | Surfaces look plasticky | Flat roughness, no grime, albedo outside its band | Material standard: class band, roughness variation, wear masks, normal amplitude |
 | Frame is bright but dull | Grade lifts the shadows; exposure raised to fix the mean | Return contrast: black point, split tone, matched palette |
@@ -1514,7 +1519,7 @@ The final targets are painted after parity, for finish only
 ### The two signed sheets
 
 The author marks the clay pass up and the agent changes it and renders again,
-until the author signs the placement sheet. From every wall elevation, the
+until the author signs the placement sheet. From every elevation, the
 plan and every judged camera, the author checks:
 
 - the item list, the sizes and the counts against the tables;
@@ -1525,12 +1530,12 @@ The placement sheet holds:
 
 - **The item list:** every item, its size, its place and facing, its class,
   its support, and the pairs that touch.
-- **The dimension table:** the room's inside size; the distance from the focal
-  object to every wall, and whether it sits visually centred; each opening
-  that must stay and each that may shrink from the concept; each hero
-  object's size; per wall, the object counts and places, and what is absent by
-  design; and the material class and route of every surface
-  ([Stage 2](#choose-the-route-by-surface-class)).
+- **The dimension table:** the size of the space; the distance from the focal
+  object to each side, and whether it sits visually centred; each opening that
+  must stay and each that may shrink from the concept; each hero object's size;
+  per side, the object counts and places, and what is absent by design; and the
+  material class and route of every surface ([Stage
+  2](#choose-the-route-by-surface-class)).
 - **The placement table,** one row per item, as described
   [above](#reserve-the-zones-something-else-owns).
 - **The lens and heading of each judged camera.**
@@ -1572,15 +1577,17 @@ the assets exist.
 | Focal object | The item the frame is about | 250,000 |
 | Interactive | An item the player uses or moves | 25,000 each |
 | Near dressing | Read closely at a judged camera | 40,000 each |
-| Far dressing | Fills the room, never judged closely | 10,000 each |
+| Far dressing | Fills the scene, never judged closely | 10,000 each |
 | Background | A silhouette or a distant group | 2,000 each, or a card |
 
-The room shell takes its own cap, at most 400,000 triangles. The caps are a
-starting division of the first view's 800,000 triangles, not a published
-figure: retune a cap when a measured frame justifies it, and record the change
-with its numbers. The scene totals bind before the role caps: at most 800,000
-placed triangles before the first frame, and the device class's scene budget
-for the full scene.
+The shell (rooms, facades, terrain) takes its own cap, at most 400,000
+triangles. The caps are a starting division of the first view's 800,000
+triangles, not a published figure, and they suit a scene that must load in a
+browser: raise them for a desktop or a console from its own budget. Retune a cap
+when a measured frame justifies it, and record the change with its numbers. The
+scene totals bind before the role caps: in this example at most 800,000 placed
+triangles before the first frame, and the device class's scene budget for the
+full scene.
 
 - **Share one level-of-detail set between copies.** An item placed more than
   once ships one set, used by every copy. Four copies of a heavy prop cost
@@ -1599,16 +1606,17 @@ for the full scene.
   row.
 
 Set each texture's size from the pixels the item covers at the judged cameras
-and the closest play distance, never from the atlas or the source map. The
-measured caps for a room-scale scene are:
+and the closest play distance, never from the atlas or the source map. Starting
+caps for the same browser example are below; another target sets its own in the
+same form:
 
 | Class | Texture, texels a side |
 | --- | ---: |
 | Prop | 512 |
 | Hero prop | 1,024 |
-| Room | 1,024 |
-| Room stone and floor | 2,048 |
-| Table | 2,048 |
+| Large surface: walls, facades, ground | 1,024 |
+| Large surface with close relief: stone, the ground underfoot | 2,048 |
+| Focal object | 2,048 |
 
 The hero prop class covers the items the judged cameras read closely; the prop
 class covers far dressing and background. A map above its cap needs the same
@@ -1617,15 +1625,25 @@ that shows the gain.
 
 ## Set the first-frame budget before anything is built
 
-Name the reference device and the network before production, and hold the
-first frame to them. The budget is a pass line, not a range: the declared
-first view meets it, or an item leaves the first view for the staged set with
-the author's recorded decision.
+Name the target's reference devices before production: one for each class that
+ships, such as a desktop, a console, a phone or a browser on any of them. For
+each, write the limits for download or install size, memory for textures,
+pipelines, triangles, draw calls, frame time and time to the first frame. Take
+them from the platform's requirements and the engine's documentation, then
+measure on the device. Where the scene arrives over a network, name its speed
+too. Hold the first frame to these numbers. The budget is a pass line, not a
+range: the declared first view meets it, or an item leaves the first view for
+the staged set with the author's recorded decision.
 
 **A budget never removes a technique.** Meet it, here and in every later gate,
 with lighter assets, levels of detail and later loading. Only the measured
 [switch-off order](techniques.md#switch-off-only-at-run-time) takes a technique
 off a device.
+
+### Example: a browser on a mid-range phone
+
+These numbers are for this one target. For another, fill the same table from its
+own device.
 
 The reference device is a mid-range Android phone of the Pixel 8a class: 8 GB
 of RAM, Chrome, a 2400 by 1080 screen and the engine's low preset. The
@@ -1672,7 +1690,7 @@ The craft for this stage is in [craft](craft.md#materials-in-practice), with
 texel density in practice and the detail maps.
 
 For every surface class in the scene, such as stone, timber, cloth, leather,
-metal, rope, canvas, glass and paint, fix:
+metal, rock, bark, asphalt, glass and paint, fix:
 
 - the albedo band, from a calibrated reference;
 - the roughness range and what varies it;
@@ -1820,18 +1838,17 @@ measured against.
   redistribute raw. Substance 3D Assets third, usable only inside a larger
   work and tied to a subscription. Bought kits last, for shape and modularity
   that is cheap but rarely matches the material language without retexturing.
-- **Start with the free scan libraries.** Since November 2026 the whole
-  Megascans library is free on Fab under the Fab Standard License: about 23,000
-  scanned surfaces and props, usable in any engine and in commercial work, with
-  base colour, normal, roughness, AO and a separate displacement map. Poly Haven
-  and ambientCG are CC0. Search Fab with its Free pricing filter, so the
-  results are the free assets and no paid listing is assumed, and record the
-  licence each listing shows. Check a download's scan size and texel density
-  before judging it: a Megascans surface covers about 2 by 2 m at 4,096 px/m.
-  The Fab licence forbids reselling or redistributing the raw assets: keep
-  them in the private project, ship only derived maps, and record the licence.
-  A download behind an account is asked of the owner; never enter their
-  credentials.
+- **Start with the free scan libraries.** The Megascans library is free on Fab
+  (since November 2026) under the Fab Standard License: about 23,000 scanned
+  surfaces and props, usable in any engine and in commercial work, with base
+  colour, normal, roughness, AO and a separate displacement map. Poly Haven and
+  ambientCG are CC0. Search Fab with its Free pricing filter, so the results are
+  the free assets and no paid listing is assumed, and record the licence each
+  listing shows. Check a download's scan size and texel density before judging
+  it: a Megascans surface covers about 2 by 2 m at 4,096 px/m. The Fab licence
+  forbids reselling or redistributing the raw assets: keep them in the private
+  project, ship only derived maps, and record the licence. A download behind an
+  account is asked of the owner; never enter their credentials.
 - **A photograph of your own** follows the calibration steps above, with a
   scale in frame and its licence recorded.
 - **Derive the maps by recorded steps, whatever the source.** Remove the light
@@ -1877,15 +1894,15 @@ cloth flat or a stone waxy is a defect even when it costs less.
   size those maps cover and the density that results. A model directory holds
   several resolutions; without distance switching the engine draws exactly the
   file the scene names, so the scene must name the highest-detail build, and
-  any light-bake export must build from that same file. In the project this
-  skill comes from, seven props shipped at a quarter of their built density
-  and no new art was involved.
+  any light-bake export must build from that same file. A scene that
+  names the wrong file ships props at a quarter of their built density, and
+  the repair needs no new art.
 - **Use the free levers before new art.** Normal-map scale and occlusion
-  strength are authored values, and their defaults are not neutral: a
-  material carried a normal scale of 0.35, which cancelled the grain at the
-  closest camera. Check both on every item before rebuilding a map.
+  strength are authored values, and their defaults are not neutral: a normal
+  scale of 0.35 cancels fine grain at the closest camera. Check both on every
+  item before rebuilding a map.
 - **A baked-light set is judged by the drawn frame.** Where the albedo carries
-  the room's light, its roughness and occlusion numbers are light terms, not
+  the scene's light, its roughness and occlusion numbers are light terms, not
   material values; only the rendered result can be trusted.
 - **A material rebuilt for the bake states its own metalness.** Take the
   dielectric value unless the source names a factor or the object keeps live
@@ -1907,7 +1924,7 @@ first. They say which models need wind weights, bent normals, pinned edges,
 ground joins or far levels, and these are cheap only while a model is made.
 
 The craft for this stage is in [craft](craft.md): kits, trims and tiling;
-layers, blends and decals; levels of detail and bevels; and dressing a room.
+layers, blends and decals; levels of detail and bevels; and dressing a scene.
 
 ### References and models
 
@@ -1930,22 +1947,21 @@ right under a studio light goes back.
 
 ### Lift the painted shadow in a generated colour map
 
-A generated model's colour map can carry light that the generator painted
-into it. That light adds to the scene's own light, and under a dim source the
-painted dark side multiplies to black even when the map holds no black texel.
-The black sits inside the UV islands, so a fully padded page still draws it.
-Audit the colour map's dark content against the reference before any other
-change. A captain's chair with 24.8% of its surface texels below 90/255 drew
-black bands; removing its colour map removed every band, and lifting each
-texel below 90 to 90 fixed it with no surface texel left below 90. Request
-delight at generation when the model allows it, and lift the painted shadow
-the map still holds as a recorded build step. Raise every texel whose
-brightest channel is below a floor to that floor by scaling all channels
-together, which keeps the hue and leaves brighter grain alone. Judge the model
-in the scene's light after the lift, because a band from the painted shadow
-shows only there.
+A generated model's colour map can carry light that the generator painted into
+it. That light adds to the scene's own light, and under a dim source the painted
+dark side multiplies to black even when the map holds no black texel. The black
+sits inside the UV islands, so a fully padded page still draws it. Audit the
+colour map's dark content against the reference before any other change. For
+example, a chair with a quarter of its surface texels below 90/255 draws black
+bands; without its colour map the bands go, and lifting each texel below 90 to
+90 repairs it. Request delight at generation when the model allows it, and lift
+the painted shadow the map still holds as a recorded build step. Raise every
+texel whose brightest channel is below a floor to that floor by scaling all
+channels together, which keeps the hue and leaves brighter grain alone. Judge
+the model in the scene's light after the lift, because a band from the painted
+shadow shows only there.
 
-A deliberately dark material is content, not shading. Soot, iron, chalkboard
+A deliberately dark material is content, not shading. Soot, iron, asphalt
 and slate take their measured value from the reference, and a lift applied
 blindly changes the look the author approved. Decide which texels the
 reference shows dark, and lift only the shading the generator added.
@@ -1960,27 +1976,28 @@ across the whole face and draws the same flat mark. Repair that with the
 light-UV pass after the optimize pass, never by lifting the texture. Lift a
 page only after both tests leave the texture as the cause.
 
-### Dress the room
+### Dress the scene
 
-- **Write the room's people and history first.** Who works or lives here, what
-  they do at each wall, what happened last. Derive every prop from it and
-  reject a prop you cannot derive (Bethesda, Naughty Dog: "Nothing is random,
-  and everything must have a purpose or a cause").
-- **Big, then medium, then small, in clusters, from the focal object
-  outward.** Give each wall one large anchor first, then a few medium pieces,
+- **Write the place's people and history first.** Who works, lives or passes
+  here, what they do at each spot, what happened last; for nature, what water,
+  wind, frost and animals did. Derive every prop from it and reject a prop you
+  cannot derive (Bethesda, Naughty Dog: "Nothing is random, and everything must
+  have a purpose or a cause").
+- **Big, then medium, then small, in clusters, from the focal object outward.**
+  Give each side of the scene one large anchor first, then a few medium pieces,
   then small items in clusters with clear floor between them. Repeat
   irregularly, and keep calm areas beside busy ones.
 - **Measure clearances as widths in metres,** taken from the play metrics.
 - **Place decals by purpose:** one wear or grime decal for each contact zone,
-  such as a door sill, the wall under hooks, or the floor around legs. No
+  such as a door sill, a kerb, a wheel track, or the ground around legs. No
   studio publishes a decal count per area.
 - **Let physics settle loose items,** then check that nothing fell through a
   support (Bethesda's own tools do this).
 - **Cut in this order** when the budget is short: anything inside a reserved
   zone, items no judged camera sees, single small unique items that need their
-  own model, and copies that read as copies from one camera. Keep each wall's
-  large anchor last, because it carries the silhouette that makes a wall look
-  dressed.
+  own model, and copies that read as copies from one camera. Keep each
+  side's large anchor last, because it carries the silhouette that makes that
+  side look dressed.
 
 ### Carry a stain decal in a feathered alpha
 
@@ -1990,18 +2007,18 @@ rectangle on the stone. Build one deterministic texture instead: soft lobed
 noise, the alpha forced to zero at the panel's square edge, and a near-black
 core. Draw it with alpha blending and a roughness near 0.9, and the rectangle
 disappears into a smudge. Check the material path's colour space on the drawn
-frame: a base map the path read as linear turned a mid-grey core brown, and
-the core took an RGB 9/8/7 value to read as soot. Measure the drawn result
+frame: a base map that the path reads as linear turns a mid-grey core brown, and
+the core can need a value near black to read as soot. Measure the drawn result
 rather than trusting the texture's numbers.
 
 ### Place by the signed table, then check from the cameras
 
 Place every item at the position the signed placement table gives it, in the
-room's own coordinates, by a layout script that reads the one registry. Then
-check it from each judged camera against the concept: an overlay of the
-concept at partial opacity on the render, and each significant object's
-displacement in pixels.
-Correct occlusion order and correct relative sizes matter as much as position.
+scene's own coordinates, by a layout script that reads the one registry. Then
+check it from each judged camera against the concept: an overlay of the concept
+at partial opacity on the render, and each significant object's displacement in
+pixels. Correct occlusion order and correct relative sizes matter as much as
+position.
 
 Matching a camera to a concept to start a blockout is common practice; solving
 each object's place from its pixel in a generated concept is not, because the
@@ -2036,7 +2053,7 @@ thing the picture shows.
 
 A model is not placed because it is in the scene. For every item write down:
 
-- its position in the room's frame, its yaw and pitch, its size and scale;
+- its position in the scene's frame, its yaw and pitch, its size and scale;
 - what it stands on, rests against or hangs from, and where it touches;
 - its gap to its nearest neighbours and its place in the front-to-back order;
 - from each judged camera, its apparent size in pixels, the angle at which its
@@ -2044,9 +2061,9 @@ A model is not placed because it is in the scene. For every item write down:
 
 Check contact: no item floats above its support or sinks into it. Check
 alignment: frames and shelves parallel to their walls, furniture square to the
-room, posts vertical. Check the relation: a chair tucked to the furniture line,
-a board behind a lantern, a coil clear of a bay. An item turned, scaled or
-offset wrongly fails the view exactly as a missing one does.
+room, parked cars along the kerb, posts vertical. Check the relation: a chair
+tucked to its table, a sign behind a lamp, a crate clear of a doorway. An item
+turned, scaled or offset wrongly fails the view exactly as a missing one does.
 
 A reviewer who did not place the items measures each transform independently
 from the concept and the plan and fails any it cannot reproduce. A screenshot
@@ -2062,7 +2079,7 @@ Check both from the geometry, before anyone judges a frame.
 - **No item mesh enters another.** The allowance is a stated tolerance, not a
   visible share: no two item meshes share space beyond it, however small or
   well hidden the overlap. A pair that touches by design is a declared
-  exception in the scene file, with its reason: a rope wound on a bollard, a
+  exception in the scene file, with its reason: a rope wound on a post, a
   chair pushed under a table, a tool lying in its tray. A pair that overlaps
   without one is an accident.
 - **Every item is held by something named.** Its support is the floor, the top
@@ -2112,17 +2129,18 @@ transforms, and fail any exposed coincident or near-coplanar pair.
   face meets the other. A small normal offset of about 1 mm is the fallback
   when the source geometry cannot change.
 - **Separate surfaces beyond the depth precision of the worst supported path.**
-  Reversed 32-bit float depth on WebGPU and WebGL2 with EXT_clip_control
-  resolves about 1e-6 relative separation. The WebGL2 reversed-gl path without
-  EXT_clip_control resolves about 4e-5 relative separation. Set every close
-  gap for the coarser path. Exact coplanar faces fight on every path.
+  Read the depth format in the engine's documentation. Reversed 32-bit float
+  depth resolves about 1e-6 relative separation (WebGPU, and WebGL2 with
+  `EXT_clip_control`); the WebGL2 path without that extension resolves about
+  4e-5. Set every close gap for the coarsest path that ships. Exact coplanar
+  faces fight on every path.
 - **Lift decals and thin layers, or bias their material.** A flat decal on a
   host surface needs a real gap or a material depth bias set at creation. A
-  blended or alpha decal must set depthWrite false. Depth bias and alpha blend
+  blended or alpha decal must not write depth. Depth bias and alpha blend
   cannot separate coplanar faces in the same draw or material; fix that
   geometry instead.
 - **Preserve light-map UVs when editing baked geometry.** A normal offset in a
-  shipped GLB must keep every UV set, including the light-map UV1. Update each
+  shipped file must keep every UV set, including the light-map one. Update each
   recorded source hash for the edited file, and verify bake freshness.
 - **Validate the audit before trusting a zero count.** Run the triangle scan on
   a synthetic positive pair of two coincident quads and on known hidden pairs.
@@ -2199,13 +2217,12 @@ file the client loads is listed.
   author's recorded decision. The count to watch is production bakes made
   invalid by a later change to the shell or a prop: it should stay at 0.
 - **A bake keys on its frozen scene.** Record at build time the placements
-  export, the room source the bake imports, the rendered room the engine
+  export, the shell source the bake imports, the rendered shell the engine
   draws, and a manifest of every prop source file. The bake refuses an input
   that changed after it and names the one that moved; any placement or model
   edit rebuilds the bake. Never point a bake at a fit-out or intermediate
   file where a derived scene exists: bake the merge whose UV set the shipped
-  model samples, and record both rooms' hashes beside the map. The venue's
-  own pipeline notes hold its paths and tools.
+  model samples, and record both shells' hashes beside the map.
 
 ### Keep each bake pass saved, and recompose instead of re-baking
 
@@ -2221,7 +2238,7 @@ an old one. Keep the pass files until the composed map is signed.
 
 A bake scene, a probe capture or a collision build that repeats a placement is
 a copy, and copies drift. A prop left on an old wall line bakes contact and
-cast light where nothing stands, and no picture of the room catches it.
+cast light where nothing stands, and no picture of the scene catches it.
 
 - **Every such scene reads every placement from the one registry,** or from
   an export of it, and never holds coordinates of its own.
@@ -2231,10 +2248,9 @@ cast light where nothing stands, and no picture of the room catches it.
   light's position, cone, shadow flag, group and value from the registry, and
   rebuild the list after any light decision. A copied list, or values from
   before a change, leaves the map under-baked: the engine draws the direct
-  light live, so the error shows as a room that reads dark against the focal
-  surface rather than as a missing lamp. One production bake omitted the
-  wall lamps and the later dressing's lights entirely, and under-valued the
-  fire and the bay strips that the light decision had raised.
+  light live, so the error shows as a scene that reads dark against the
+  focal surface rather than as a missing lamp. The lights that came with later
+  dressing are the ones a copied list forgets.
 
 ### Tie the bake to its sources, and fail loudly
 
@@ -2290,14 +2306,13 @@ cast light where nothing stands, and no picture of the room catches it.
   triangles. On a shared page, uniqueness holds across every model: two props
   that overlap sample one texel, and one takes the other's light. A face whose
   light-map corners collapse onto a line samples a line of the atlas, and the
-  black patch that follows survives every change of light, probe and camera.
-  A headless island pack can leave collapsed faces and overlapping corners
-  without reporting failure (one room build finished with 655,006 overlapping
-  corners). Detection does not repair: audit after packing and abort the bake
-  on any overlap or collapse, listing the triangle pairs, and keep a separate
-  repair step for an atlas that already failed. A repair that runs in place of
-  the audit hides the next fault. Use a pack whose result is checked or a
-  deterministic one.
+  black patch that follows survives every change of light, probe and camera. A
+  headless island pack can leave collapsed faces and overlapping corners without
+  reporting failure, even hundreds of thousands of them. Detection does not
+  repair: audit after packing and abort the bake on any overlap or collapse,
+  listing the triangle pairs, and keep a separate repair step for an atlas that
+  already failed. A repair that runs in place of the audit hides the next fault.
+  Use a pack whose result is checked or a deterministic one.
 - **Chart the mesh that ships, or re-project it.** Build the light chart after
   the model is simplified, or re-project the chart onto the simplified mesh.
   A decimation after the chart is built folds the interpolated UVs, and the
@@ -2322,20 +2337,20 @@ cast light where nothing stands, and no picture of the room catches it.
   density, bring them to one value, then pack. Print a per-object density
   table and fail a chart whose objects disagree.
 - **A page holds only the surfaces that bind to it.** When one class of
-  props has a page of its own, remove them from the room's page in the same
+  props has a page of its own, remove them from the shell's page in the same
   change. Islands nothing samples still take atlas space, so the packer gives
   up its highest density (48, then 40, 32, 24 texels a metre) or fails
   outright, and the extra texels move the page's percentile normalisation and
   with it the drawn brightness. The walls and floor never lose density to
   this; the props' own page carries them, and they still import as light
   blockers so their shadows stay.
-- **Bake the room page from the room the shipped model was built from.** A
+- **Bake the shell's page from the shell the shipped model was built from.** A
   merge step that re-packs the second UV set produces a layout the shipped
   model samples and nothing older does. A scene built from the un-merged
   source bakes an atlas the engine never reads, and every wall samples
   arbitrary islands as blotchy light. Before paying for the bake, check the
   scene build's reported atlas share and texel density against the shipped
-  room's figures.
+  shell's figures.
 - Pad charts by at least 2 texels at the lowest light-map resolution the mesh
   will use, and about 4 when the map is block-compressed (Unity; Epic).
 - **State the island gap in baked-map texels at the shipped size.** A pack
@@ -2357,7 +2372,7 @@ cast light where nothing stands, and no picture of the room catches it.
 - **The compose floors every texel and fills the direction outside the
   surface.** The encoder's near-black line is about 0.0024 in decoded linear
   light, between sRGB bytes 7 and 8, and a texel below it draws black at the
-  venue's exposure; an encoded black still draws as a black patch. A bake
+  scene's exposure; an encoded black still draws as a black patch. A bake
   keeps a bounce or an occluded ambient source, so the page carries light on
   its own, or it writes a calibrated per-page floor and states the intensity
   convention it uses (the map scale times the material intensity). Raise every
@@ -2376,18 +2391,18 @@ Check these before any radiance bake is traced, and again before its output is
 judged. Each one fails in a way that no light or texture change can repair.
 
 1. **Bind every texture node to the material UV set, and refuse an unbound
-   node.** Textures sample the material UV set (`TEXCOORD_0`) and the light map
-   samples the light set (`TEXCOORD_1`). An importer can create image texture
-   nodes with no Vector input, and a bake that switches the active render UV to
-   the light set then samples every texture at the light UV: albedo draws black
-   or scrambled wherever it is dark in that mapping, in dark patches that no
-   light-direction work removes. Bind each texture node's Vector input to the
-   material UV layer before the scene is saved, refuse to bake a scene with an
-   unbound node, and prove it with a DIFFUSE COLOR pass. Its per-texel
+   node.** Textures sample the material UV set and the light map samples the
+   light set (`TEXCOORD_0` and `TEXCOORD_1` in glTF). An importer can create
+   image texture nodes with no Vector input, and a bake that switches the active
+   render UV to the light set then samples every texture at the light UV: albedo
+   draws black or scrambled wherever it is dark in that mapping, in dark patches
+   that no light-direction work removes. Bind each texture node's Vector input
+   to the material UV layer before the scene is saved, refuse to bake a scene
+   with an unbound node, and prove it with a DIFFUSE COLOR pass. Its per-texel
    correlation with a direct material-UV evaluation is about 1.0, with a mean
-   absolute difference near zero, and solved patches, such as a flat floor,
-   soot or slate, match the material values to rounding. This is the first
-   check of any bake scene, before any radiance bake.
+   absolute difference near zero, and solved patches, such as a flat floor, soot
+   or slate, match the material values to rounding. This is the first check of
+   any bake scene, before any radiance bake.
 
 2. **Store incident E/π, and keep the material's specular share in the
    interreflection.** The DIFFUSE INDIRECT pass stores incident E/π with no
@@ -2414,7 +2429,7 @@ judged. Each one fails in a way that no light or texture change can repair.
    and record a bake that applies one as a deliberate divergence.
 
 5. **Mirror the live rig's shadow flag on every bake light.** A bake uses each
-   light's `castShadows` as the live rig sets it, and the bake-only aperture
+   light's shadow flag as the live rig sets it, and the bake-only aperture
    meshes are the only unshadowed geometry by design. A bake that makes a
    shadowless light cast darkens recesses the engine lights.
 
@@ -2504,53 +2519,32 @@ these terms before anyone judges its output:
 Passing the engine's audits is the acceptance test. A baker that cannot pass
 them is not ready, however its frames look.
 
-## Delivery to a browser
+## Delivery
 
 The detail, with starting budgets and how to measure each loading stage, is in
-[craft](craft.md#browser-delivery-in-practice).
+[craft](craft.md#delivery-in-practice). The first part holds for every target;
+the second is for a browser only.
 
-For a browser target, the first thing a player sees is the loading screen, so
-its progress is part of the quality bar. A frozen bar for a few seconds reads
-as a hang. Other targets keep the rules that apply to them.
-
+- **Set the budgets per device class before building,** one set each for
+  desktop, console, phone and browser: GPU-resident bytes, draw calls,
+  triangles, download or install size, and time to the first frame. Enforce
+  them in the build's tests. The engine's documentation says how it loads,
+  streams and compresses; follow it, and measure on the device.
 - **Repair light UVs after every optimize pass, and before the bake.** An
   optimizer can collapse a face's light-map UVs to a point, and the face then
-  samples one texel across its whole area and draws a flat dark mark.
-  Changing the albedo or the light does not remove it. Measure every
-  triangle's light-map UV area after each optimize pass, move one corner by
-  one texel where the area is zero, and repeat until a dry run reports none.
-  Moving a triangle's light UVs after the bake makes it sample light that was
-  never baked for it, so a post-export repair is valid only for sub-texel
-  rounding, or for a collapse that keeps the triangle inside its own padded
-  island. A real move of a texel or more needs the atlas repaired before the
-  bake, then a rebake. One shipped room carried 44 such triangles that a
-  missed repair left in the model, and the repair removed the bands. Padding
-  and a rebake alone do not repair a collapsed face, because it still samples
-  one texel.
-- **Ship bulk data as binary files beside a small JSON manifest.** Base64 adds
-  a third to the download, and its decode is the slow step: on a fast desktop
-  at full CPU speed, 56 MB took about 10 ms with `Uint8Array.fromBase64`,
-  about 90 ms with `atob` and a byte loop, and about 2 s with
-  `Uint8Array.from` and a callback; a slower CPU multiplies each. The parse
-  itself is fast: a JSON file of a few huge strings parses in tens of
-  milliseconds. Decode in a worker and transfer the buffer instead of copying
-  it.
+  samples one texel across its whole area and draws a flat dark mark. Changing
+  the albedo or the light does not remove it. Measure every triangle's light-map
+  UV area after each optimize pass, move one corner by one texel where the area
+  is zero, and repeat until a dry run reports none. Moving a triangle's light
+  UVs after the bake makes it sample light that was never baked for it, so a
+  post-export repair is valid only for sub-texel rounding, or for a collapse
+  that keeps the triangle inside its own padded island. A real move of a texel
+  or more needs the atlas repaired before the bake, then a rebake. Padding and a
+  rebake alone do not repair a collapsed face, because it still samples one
+  texel.
 - **Repack the light-map atlas before choosing a codec.** Charts that fill a
   fifth of the atlas waste four fifths of every byte that follows; aim for at
   least 60% coverage.
-- **Store light maps as compressed HDR.** UASTC HDR in KTX2 transcodes to BC6H
-  on a desktop, at 1 byte a texel, and to RGB9E5 at 4 bytes where the GPU has
-  neither BC6H nor ASTC HDR, the format to use where nothing else exists;
-  WebGPU has no ASTC HDR format. Direction maps are
-  low-range data: UASTC LDR, transcoded to BC7 or ASTC 4x4. Avoid RGBM inside
-  block compression.
-- **Budget by the format each texture lands in, not by the file size.** Three
-  uncompressed RGBA8 maps with full mips cost 4, 16 and 64 MiB at 512, 1024
-  and 2048; block-compressed (BC7 or ASTC 4x4) they cost a quarter of that.
-  One 2048 map with its mips is 21.33 MiB as RGBA8 against 5.33 MiB in a
-  1-byte-a-texel block format; count the mips on both sides.
-  Have the loader report each texture's GPU format, so a silent fallback to
-  RGBA8 shows.
 - **The engine's per-role texture maximum is a load gate.** Read the target
   engine's stated maximum size for each texture role before compressing
   anything. A texture over that maximum can pass the asset tool and fail the
@@ -2559,26 +2553,49 @@ as a hang. Other targets keep the rules that apply to them.
   happens before a scene is drawn. If one is over, re-encode it from the
   pre-compressed export, such as the PNG the build wrote, never from the
   already-compressed file, where a resize decodes and re-encodes it.
-- **Set the budgets per device class before building,** and enforce them in
-  the browser test suite: GPU-resident bytes, draw calls and triangles. A phone
-  budget sits far below the page's memory cap: a WebKit engineer gives 2 to
-  3 GB for a whole iOS Safari page, GPU memory included, and kills are
-  reported from 0.3 GB.
-- **Count the loading in parts.** Make each part an item the engine's loader
-  counts, and make every stage (download, decode, transcode, upload) feed the
-  progress display. A stage the counts cannot see is a stall by definition.
-  Count in manifest items, not in `Content-Length` on a compressed response.
+- **Budget by the format each texture lands in, not by the file size.** Three
+  uncompressed RGBA8 maps with full mips cost 4, 16 and 64 MiB at 512, 1024
+  and 2048; block-compressed (BC7 or ASTC 4x4) they cost a quarter of that.
+  Count the mips on both sides. Have the loader report each texture's GPU
+  format, so a silent fallback to an uncompressed one shows.
+- **Count the loading in parts.** The first thing a player sees is the loading
+  screen, and a bar that stands still for a few seconds reads as a hang. Make
+  each part an item the engine's loader counts, and make every stage (read or
+  download, decode, transcode, upload) feed the progress display. A stage the
+  counts cannot see is a stall by definition.
 - **No silent gap over a second, on any device.** Measure the gaps between
   progress updates on a cold start, not only the total time, and re-measure
   after any asset change. One second keeps the flow of thought (Nielsen), and
-  nothing supports a looser limit on phones. Animate the indicator on the
-  compositor, with a CSS transform or opacity, so it moves while the main
-  thread works.
+  nothing supports a looser limit on phones.
 - **Ship the parts of baked data together.** The metadata, the radiance and
   the direction are separate files fetched together; a loading test and a
   test that the parts assemble are the proof.
 - **Ship only what the manifest references.** Fail the build on an
   unreferenced, missing or wrong-hash file.
+
+### For a browser target
+
+- **Ship bulk data as binary files beside a small JSON manifest.** Base64 adds
+  a third to the download, and its decode is the slow step: on a fast desktop
+  at full CPU speed, 56 MB took about 10 ms with `Uint8Array.fromBase64`,
+  about 90 ms with `atob` and a byte loop, and about 2 s with
+  `Uint8Array.from` and a callback; a slower CPU multiplies each. The parse
+  itself is fast: a JSON file of a few huge strings parses in tens of
+  milliseconds. Decode in a worker and transfer the buffer instead of copying
+  it.
+- **Store light maps as compressed HDR.** UASTC HDR in KTX2 transcodes to BC6H
+  on a desktop, at 1 byte a texel, and to RGB9E5 at 4 bytes where the GPU has
+  neither BC6H nor ASTC HDR, the format to use where nothing else exists;
+  WebGPU has no ASTC HDR format. Direction maps are
+  low-range data: UASTC LDR, transcoded to BC7 or ASTC 4x4. Avoid RGBM inside
+  block compression.
+- **A phone's page budget sits far below the page's memory cap.** A WebKit
+  engineer gives 2 to 3 GB for a whole iOS Safari page, GPU memory included,
+  and kills are reported from 0.3 GB. Enforce the budgets in the browser test
+  suite.
+- **Count progress in manifest items,** not in `Content-Length` on a compressed
+  response. Animate the indicator on the compositor, with a CSS transform or
+  opacity, so it moves while the main thread works.
 
 ## Stage 5: parity
 
@@ -2595,16 +2612,16 @@ each judged view, with the views on the lowest preset beside them.
 - Render the judged cameras at the strongest preset that ships, with the
   automatic quality control locked, headless, at a pinned viewport, from the
   frozen and baked scene.
-- **Draw the judged frames on the real GPU.** A headless browser defaults to
-  a software rasteriser: Playwright's headless Chromium starts with
-  SwiftShader, exposes no WebGPU adapter, and an engine falls back to WebGL2
-  on the CPU, where a frame can take minutes and neither its timing nor its
-  precision is the device's. Launch it with the platform's GPU flags instead
-  (on macOS Chromium, `--use-angle=metal --enable-gpu`), confirm the renderer
-  from `WEBGL_debug_renderer_info`, and record that string with each frame.
-  Fall back to software only where no GPU path exists, such as a bare CI
-  runner or a VM, and say so in the report: software timing is not the
-  device's timing.
+- **Draw the judged frames on the real GPU,** and record the renderer's name
+  with each frame. For a browser target, a headless browser defaults to a
+  software rasteriser: Playwright's headless Chromium starts with SwiftShader,
+  exposes no WebGPU adapter, and an engine falls back to WebGL2 on the CPU,
+  where a frame can take minutes and neither its timing nor its precision is the
+  device's. Launch it with the platform's GPU flags instead (on macOS Chromium,
+  `--use-angle=metal --enable-gpu`), and read the renderer from
+  `WEBGL_debug_renderer_info`. Fall back to software only where no GPU path
+  exists, such as a bare CI runner or a VM, and say so in the report: software
+  timing is not the device's timing.
 - Measure each frame against its concept by the
   [metric contract](#measure-by-one-contract), on matched framing, and refresh
   the inventory.
@@ -2616,13 +2633,13 @@ each judged view, with the views on the lowest preset beside them.
 
 ### Refresh the served assets before a capture
 
-A local dev server can keep serving the asset copy it linked or resolved when
-it started, so a file changed on disk is not the file in the capture. Re-run
-the step that links or copies the build's public assets before every capture,
-then check the served file's hash or modification time against the build. A
-capture of the old file shows the old scene and is not evidence. Where the
-project has a link or copy script, run it as part of the capture command, so
-the step cannot be forgotten.
+An editor's asset cache or a local dev server can keep serving the asset copy it
+linked or resolved when it started, so a file changed on disk is not the file in
+the capture. Re-run the step that links or copies the build's public assets
+before every capture, then check the served file's hash or modification time
+against the build. A capture of the old file shows the old scene and is not
+evidence. Where the project has a link or copy script, run it as part of the
+capture command, so the step cannot be forgotten.
 
 ### Audit the placed meshes before approval
 
@@ -2726,7 +2743,7 @@ things by guesswork is what costs the most time.
    joins darken the way the target's do. Many engines need a baked light map, a
    probe grid or ambient occlusion for this, and many ship those effects off
    until asked. A baked map without direction leaves flat walls; a constant
-   term that carries the room leaves no pools.
+   term that carries the scene leaves no pools.
 5. **Material response.** Compare highlights, roughness and colour for each
    surface class, at the size the camera sees them.
 6. **Geometry and silhouette.** Compare edges, bevels and proportions. A
@@ -2815,16 +2832,15 @@ only guess, the chance that at least one misidentifies the render is 87.5%, so
 (ITU-R BT.500); fewer is informal. BT.500 also says observers should not have
 worked on the system under test, so the people who built the scene are not
 observers. BT.500 is a television picture-quality method; using it here is by
-analogy. Show single images, renders mixed with
-photographs of comparable real rooms, for up to 5 seconds each, and report the
-observers' sensitivity (d prime) with its interval. A test against generated
-concept art measures style match, not realism. Keep blind tests for people; an
-image classifier is a different test.
+analogy. Show single images, renders mixed with photographs of comparable real
+places, for up to 5 seconds each, and report the observers' sensitivity (d
+prime) with its interval. A test against generated concept art measures style
+match, not realism. Keep blind tests for people; an image classifier is a
+different test.
 
 ## What does not help
 
-Five changes look like progress and buy little; each has cost real projects
-days.
+Five changes look like progress and buy little.
 
 1. **More polygons or larger textures everywhere.** Flat light stays flat.
    Raise density only where the closest camera resolves it.
@@ -2942,7 +2958,7 @@ Rules for every gate:
   switch changes the drawn frame before citing it as evidence.
 - A look gate also ships with a positive control that must pass: a
   path-traced frame of the planned fixtures, or a photograph of a comparable
-  space. A gate that nothing real can pass is as broken as one that nothing
+  place. A gate that nothing real can pass is as broken as one that nothing
   fails.
 - A re-baseline or a threshold change needs a recorded reason with the numbers
   before and after. Never move a threshold to make a failing frame pass.
@@ -2962,9 +2978,9 @@ and the risk.
 | Focal framing guard | Whole-frame numbers withheld when the focal object's share of the frame differs by more than 25% | 5 | Catches a gross framing error without a camera fit; risk: a coarse proxy for the 5-degree rule | synthesis |
 | Clay placement review | The author's dated signature on the placement sheet, for placement alone: the item list, sizes, clearances, supports and touching pairs; the placed-mesh audit passes before the sheet is shown; before any light work, final picture, paid run or production bake | 1 | A wrong size or place found after a bake costs a rebuild; risk: a slow author holds the work, and a derived support is not the author's decision | synthesis |
 | Lit mock-up review | The author's dated signature on the light sheet, for light alone, after the clay placement is frozen, before any final picture, paid run or production bake | 1 | A flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
-| First-view set declared and signed | The placement sheet carries the author's dated signature and names what the opening camera must see: the focal object, the interactive items and the near surroundings, against a named reference device and network; the declared set meets the first-frame pass line: at most 20 MiB downloaded and 80 MiB resident at 20 Mbit/s, 10 MiB downloaded and 64 MiB resident at 10 Mbit/s, 24 pipelines, 800,000 placed triangles and 200 draw calls; every item outside it is budgeted as staged | 1, 6 | A scene that waits for every asset puts minutes between navigation and play; risk: an opening camera that reveals an item the author left out sends a staged item into the first frame | synthesis |
-| First-frame load time | Navigation to the first drawn play frame at most 20 s on the reference device at 20 Mbit/s, and at most 20 s at the 10 Mbit/s floor with the first view under 10 MiB | 1, 6 | The term model gives 20.1 s at 20 Mbit/s and 19.8 s at 10 Mbit/s from engine start, download, pipelines, scene build and one draw; risk: the device and network rates are assumptions until measured on the phone | synthesis |
-| Per-class item caps | Every item ships at or under its class's texture size (props 512 texels a side, hero props 1,024, room 1,024 except stone and floor 2,048, table 2,048) and its role's triangle cap; a model over either carries the author's signed exception with the triangles, bytes and load time it adds | 1, 3 | A measured room-scale scene went 6 times over the phone triangle budget and 3.8 times over its draw budget; risk: a cap set too tight flattens a hero surface that the judged camera reads closely | synthesis |
+| First-view set declared and signed | The placement sheet carries the author's dated signature and names what the opening camera must see: the focal object, the interactive items and the near surroundings, against a named reference device for each class that ships; the declared set meets that device's first-frame pass line (for a browser on a mid-range phone: at most 20 MiB downloaded and 80 MiB resident at 20 Mbit/s, 10 MiB downloaded and 64 MiB resident at 10 Mbit/s, 24 pipelines, 800,000 placed triangles and 200 draw calls); every item outside it is budgeted as staged | 1, 6 | A scene that waits for every asset puts minutes between navigation and play; risk: an opening camera that reveals an item the author left out sends a staged item into the first frame | synthesis |
+| First-frame load time | Start to the first drawn play frame within the limit set for each device class; for a browser on a mid-range phone, at most 20 s at 20 Mbit/s, and at most 20 s at the 10 Mbit/s floor with the first view under 10 MiB | 1, 6 | The term model gives 20.1 s at 20 Mbit/s and 19.8 s at 10 Mbit/s from engine start, download, pipelines, scene build and one draw; risk: the device and network rates are assumptions until measured on the phone | synthesis |
+| Per-class item caps | Every item ships at or under its class's texture size (for a browser: props 512 texels a side, hero props 1,024, large surfaces 1,024, or 2,048 with close relief, focal object 2,048) and its role's triangle cap; a model over either carries the author's signed exception with the triangles, bytes and load time it adds | 1, 3 | Uncapped props can take a scene several times over a phone's triangle and draw budgets; risk: a cap set too tight flattens a hero surface that the judged camera reads closely | synthesis |
 | Signed placement table | 0 placed items more than 1 cm or 1 degree from their signed row without a recorded decision; 0 `by design` items in the scene | 1, 3 | One pixel at a judged camera is a few millimetres; risk: a leaning or settled item needs a recorded waiver | synthesis |
 | Reserved zones | 0 item anchors or placed boxes inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render, and an anchor test passes a wide item whose box crosses the line; risk: none beyond drawing the zones right | synthesis |
 | Region values | Each region, including the shadow under the focal object, within 0.5 stop of the concept's, in display stops against the focal surface, on matched framing; adopted only after every concept view passes and the known flat renders fail | 1, 5 | A starting band that the two controls test before it blocks anything; risk: a painted concept is not a photometric record | synthesis |
@@ -2974,13 +2990,13 @@ and the risk.
 | Value read | On the frame at 64 px wide, blurred and split at L* 33 and 66, the focal surface is one connected region in the top band, and no larger non-emitting region is there | 1, 5 | Values are planned before detail; risk: the band edges are a choice, and a lit opening may land in the top band | synthesis |
 | White point | One per lighting state; a grey card lit only by the chosen neutral source reads a* and b* within ±3 | 1 | A single chart cannot balance mixed light; risk: a warm look is chosen on purpose, so pick the neutral source on purpose | synthesis |
 | Probe spacing | About 0.5 m near static geometry; 2 m and more in open space | 1, 4 | Quantum Break's probe grid | primary |
-| Activity lighting standard | Passes as an illuminance unit test; for example, pool's standard for sanctioned tables asks at least 520 lux on the bed at every point and 50 lux in the venue | 1 | The activity's own published standard | primary |
+| Activity lighting standard | Passes as an illuminance unit test; the light gates give one example | 1 | The activity's own published standard | primary |
 | Live-to-baked conversion | One light over a white plane, engine against a path tracer, at five distances inside the light's range: within 1/4 stop, with a falloff exponent of 2 ± 0.1 | 1 | A quarter stop is under what a viewer notices in a large area; risk: the path tracer must model the same light shape | synthesis |
 | Light-map strength | Within 5% of its physical value | 1, 4 | A hand-tuned strength hides a wrong bake or conversion; risk: needs a path-traced or analytic reference | synthesis |
 | Planned light falloff | Each lit wall's measured fall within 0.5 stop of the light plan; 0 lights in the bake without a fixture | 1, 5 | A point source falls by about 2.9/d stops a metre; risk: bounce flattens near walls more than the formula says | synthesis |
 | Openings | Where the concept shows a brighter outside, the sky through an opening at least 1 stop above the floor inside | 1, 5 | An opening reads as a source only when it is brighter than the floor it lights; risk: a dusk or night look may want the opposite | synthesis |
 | Glowing sources | Where the concept shows them, shade glass and lit niches at or above the focal surface; bulb cores at L* 85 or more | 1, 5 | A source reads as a source when it is brighter than what it lights, and L* 85 is near a display frame's white; risk: a dim, shaded fixture may sit lower | synthesis |
-| Exposure | One fixed exposure per lighting state, set from the focal surface; interiors usually EV100 4 to 7 | 1 | Unity's lighting guide | primary |
+| Exposure | One fixed exposure per lighting state, set from the focal surface; for example, interiors usually EV100 4 to 7 | 1 | Unity's lighting guide | primary |
 | Colour pipeline | Unlit chart, tone mapping off or neutral: mean dE00 1 or less, maximum 2 or less | 1 | About 1 is a just-noticeable difference; a chart tool's seller counts a camera at a mean of about 3.4 as "very good"; risk: strict for a stylised curve | synthesis |
 | Non-metal albedo | Each source base-colour map's median inside its class band; with no band, 50 to 243 sRGB | 2 | Unity's validator; Lagarde's chart | primary |
 | Metal | F0 0.45 to 1.0 linear; base colour 186 to 255 sRGB | 2 | Unity's validators | primary |
@@ -2995,9 +3011,9 @@ and the risk.
 | Smallest readable feature | At least 3 texels and 2 screen pixels at the closest normal distance | 2 | Block compression needs 3 to 4 texels for a crisp edge; risk: temporal anti-aliasing blurs a little more | synthesis |
 | Mip chain | Every compressed texture has a complete mip chain to 1x1 with every level present and no truncation | 2 | Missing lower mips sample black or one texel and show bands at distance; risk: a single-level texture needs a recorded exemption; negative control: a texture with levelCount 1 | synthesis |
 | Sampler filtering | Every texture slot uses linear magnification and linear mip filtering, with anisotropy requested on surfaces seen at a slant | 2 | Nearest magnification shows texel edges and non-mipmapped minification shimmers; risk: the anisotropy cap varies by device preset; negative control: nearest or non-mipmapped sampler | synthesis |
-| Interior levels of detail | The full mesh plus one level at half the triangles, only for props of 5,000 triangles or more, switched by screen size; no impostors inside a room | 3 | Engines switch by screen size, and nothing in a room is far; risk: a pop on slow camera moves, so cross-fade | synthesis |
+| Levels of detail in a small space | The full mesh plus one level at half the triangles, only for props of 5,000 triangles or more, switched by screen size; no impostors | 3 | Engines switch by screen size, and nothing there is far; a landscape or street needs the whole range; risk: a pop on slow camera moves, so cross-fade | synthesis |
 | Bevel width | At least 2 screen pixels at the nearest normal distance | 3 | Below that the highlight on the edge vanishes; risk: thin triangles cost GPU time, so bevel trims in the normal map | synthesis |
-| Wall dressing | Every wall has a large anchor; each wall's dressed length within about 15 percentage points of the concept's, or a written reason | 3 | A wall without an anchor reads undressed; risk: a generated concept can overfill | synthesis |
+| Dressing of each side | Every side of the scene (a wall, a street front, a bank) has a large anchor; each side's dressed length within about 15 percentage points of the concept's, or a written reason | 3 | A side without an anchor reads undressed; risk: a generated concept can overfill | synthesis |
 | Silhouette | Overlap (IoU) 0.95 or more against the orthographic reference; warn from 0.90 | 3 | A starting value from the skill's view checks; risk: strict for thin or organic shapes | synthesis |
 | Proportion | Primary dimension within 2%; fail above 5% | 3 | A starting value; risk: loose for a part that must fit another | synthesis |
 | Size | Within 1% of the signed table; fail above 3% | 3 | A starting value; risk: loose for parts that must fit | synthesis |
@@ -3018,11 +3034,11 @@ and the risk.
 | Bake layers | Three or four separate light-group layers at most | 4 | Each layer costs memory and decode time; risk: fewer layers mean more rebakes | synthesis |
 | Light-map padding | At least 2 texels at the lowest resolution; about 4 when block-compressed | 4 | Unity; Epic | primary |
 | Light-map density | Neighbouring surfaces within a factor of 2 | 4 | Frostbite asks for consistent density but gives no ratio; risk: none known | synthesis |
-| Light-map atlas | At least 60% of the atlas covered by charts, for a browser target | 4 | Empty atlas space costs memory and download in every format; risk: tight packing bleeds without padding | synthesis |
+| Light-map atlas | At least 60% of the atlas covered by charts | 4 | Empty atlas space costs memory and download in every format; risk: tight packing bleeds without padding | synthesis |
 | Loading gap | No silent gap over 1.0 s on a cold start, on any device | 4, 6 | Nielsen's one-second limit | primary |
-| Main-thread work while loading | Chunks of 50 ms or less; input answered within 100 ms; a first load interactive in 5 s or less on a mid-range phone | 4, 6 | RAIL | primary |
+| Main-thread work while loading, browser | Chunks of 50 ms or less; input answered within 100 ms; a first load interactive in 5 s or less on a mid-range phone | 4, 6 | RAIL | primary |
 | Browser scene budgets | 1,000 draw calls a frame on a desktop and 200 on a phone; 3M and 750k triangles; 20 MB and 10 MB before the first frame | 4, 6 | PlayCanvas gives 100 to 200 draw calls as a rough target for low-end phones; risk: the triangle figures come from a native headset | synthesis |
-| GPU memory | Inside the device class's budget; a proposal for one scene is 512 MiB on a desktop and 256 MiB on a mid-range phone | 4, 6 | iOS Safari's page cap is 2 to 3 GB, and kills are reported from 0.3 GB; risk: iOS publishes no limit | synthesis |
+| GPU memory | Inside the device class's budget; a proposal for one browser scene is 512 MiB on a desktop and 256 MiB on a mid-range phone | 4, 6 | In a browser, iOS Safari's page cap is 2 to 3 GB, and kills are reported from 0.3 GB; risk: iOS publishes no limit | synthesis |
 | Region luminance | Within 10% of the target's region | 6 | A starting value; risk: strict in near-black regions | synthesis |
 | Colour difference | Mean dE00 5 or less, 95th percentile 10 or less, against the final target | 6 | A starting value; risk: a repaint shifts colour by design | synthesis |
 | Metric contract | The golden values reproduced within 1%; a stored report re-measures within 1% | all | One definition per number; risk: none | synthesis |
@@ -3048,8 +3064,8 @@ measuring is the skill's own script; the rest are per project.
 | Material board | The calibration board and the material samples in the engine |
 | Reference store | The signed sheets, the signed targets, the approved frames and their reports, with a regression check |
 
-The project's tools that render need the browser the project already ships, or
-Blender, to draw the frames; the measuring needs only Blender.
+The project's tools that render draw the frames in the target engine or in
+Blender; the measuring needs only Blender.
 
 ## Roles: builders and adversarial reviewers
 
@@ -3067,11 +3083,10 @@ Blender, to draw the frames; the measuring needs only Blender.
 - **Findings go to a file outside the project's documents.** Accepted findings
   are folded into the plan, the research or this process, and the review files
   are deleted.
-- **Grade findings, and act on the blockers before anything else.** In the first
-  run of this process the reviewer found four blockers the builders had passed:
-  a broken CI, asset links that only worked on the builder's machine, a flaky
-  test and a camera that could see through a wall. None were visible from
-  looking at the work; all were found by an agent told to break it.
+- **Grade findings, and act on the blockers before anything else.** Blockers
+  often do not show in the picture: a broken CI, asset links that work only on
+  the builder's machine, a flaky test, a camera that can see through a wall. An
+  agent told to break the work finds them.
 - **The author signs the gated steps.** A reviewer passes or fails the work
   against the gates; the author's signature releases a paid run, a production
   bake or a final target.
