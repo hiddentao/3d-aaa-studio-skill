@@ -79,8 +79,8 @@ the art that needed it is paid for. Before the mock-up:
 
 1. Name the scene's kinds and other subjects, then give every id in
    [techniques](references/techniques.md#the-technique-plan) a status. None is
-   optional: when its subject is in the scene, build it, or draw a named
-   substitute where the engine or platform lacks it.
+   optional: when its subject is in the scene, build it. A substitute stands
+   only until the build is done, or where no route exists.
 2. Read each setting in the engine's current documentation, never from
    memory, and prepare the art for it at the stage that the row names.
 3. At parity, prove each row that draws with an on and an off capture or its
@@ -188,9 +188,9 @@ One model from setup to a finished GLB; open references only as needed.
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
 | [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 719 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3075 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3089 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
-| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 645 |
+| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 676 |
 | [diagnosis](references/diagnosis.md) | looking at a frame that seems wrong, accepting a picture, or proving a rendering fix: common faults of light, buildings, ground, plants, water, cloth and lens with their causes, and the habits that keep a fix from moving the fault | 226 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

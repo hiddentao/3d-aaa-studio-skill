@@ -90,13 +90,13 @@ mesh tears. The glTF importer's `merge_vertices` option does not join them.
 source, and bake its colour, normal, roughness and metalness onto a game mesh
 of the budgeted triangles (`bake_maps.py`).
 
-**12. Approve in the game, not in the studio.** A model judged under
-Blender's default light is not judged. Render it in the game's light, at the
-game camera's distance, at the shipped preset, beside its concept crop. A model
-that only passes under a neutral studio light is not approved, and a scene is
-finished only in the target engine, in its own light. The scene pipeline is in
-`3d-aaa-studio/references/pipeline.md`, and it holds for any image
-model that makes the concept art and views.
+**12. Approve in the game, not in the studio.** A model judged under Blender's
+default light is not judged. Render it in the game's light, at the game
+camera's distance, at the strongest preset that ships, beside its concept crop.
+A model that only passes under a neutral studio light is not approved, and a
+scene is finished only in the target engine, in its own light. The scene
+pipeline is in `3d-aaa-studio/references/pipeline.md`, and it holds for any
+image model that makes the concept art and views.
 
 **13. For the web, hand the engine what it reads.** One GLB per model,
 compressed textures in the format the engine takes, levels of detail in a form
@@ -389,16 +389,19 @@ the rendering techniques with the subject that calls for each. No technique is
 optional: when its subject is in the scene, build it. Give every technique a
 status in the scene plan: `use` with its engine setting, read from the engine's
 current documentation; `engine lacks it` with the nearest thing drawn now and
-what must be built; `platform lacks it` with the missing feature and the
-substitute; `leave out` with the subject that the scene lacks, never with cost,
-time or taste; or `author's no` with the written decision. A row adds no item
-that the pictures lack. Prepare the art for each row at the stage it names. At
-parity, prove every row that draws something with two captures, on and off, or a
-named check, because a misspelt or disabled effect gives no error, and have a
-separate reviewer answer the reference's twenty-question frame checklist for
-each judged view. Ship with everything on. Only a device whose measured frame
-rate requires it lowers a technique's settings and then switches it off, at run
-time, in the plan's written order: what viewers miss least goes first.
+what must be built, which blocks the final gate until it is built or the author
+signs it; `platform lacks it` only when neither a hardware nor a software route
+exists, with the routes checked and the substitute; `leave out` with the
+subject that the scene lacks, never with cost, time or taste; or `author's no`
+with the written decision, which the agent never proposes for cost, time or
+speed. A row adds no item that the pictures lack. Prepare the art for each row
+at the stage it names. At parity, prove every row that draws something with two
+captures, on and off, or a named check, because a misspelt or disabled effect
+gives no error, and have a separate reviewer answer the reference's
+twenty-question frame checklist for each judged view. Ship with everything on.
+Only a device whose measured frame rate requires it lowers a technique's
+settings and then switches it off, at run time, in the plan's written order:
+what viewers miss least goes first.
 
 **42. Diagnose a wrong picture before you change it.** Compare before and
 after from the same camera, enlarged, from several sides, in every lighting

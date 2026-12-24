@@ -150,7 +150,7 @@ over 50 credits, any run on P2, and any batch over 150 credits.
 | Torn seams or a model facing the wrong way | Merge doubled vertices before filling holes or cutting the mesh; the importer's `merge_vertices` does not join them. Check `front.png` and change `--turn` on the raw file; Tripo's default forward axis is +x. |
 | Geometry from a concept picture | Concept pictures set mood, palette, contents and composition. Sizes and places come from the signed mock-up. |
 | Flat light or a colour picked from art | No constant, unoccluded ambient term; a fill needs a believable source. Take albedo from a calibrated reference inside its class band. |
-| Approval by look alone | Render in the game's own light, at the game camera's distance, at the shipped preset. Inventory every item in every judged view and fix the largest gap in order: framing, light, content, materials, post. |
+| Approval by look alone | Render in the game's own light, at the game camera's distance, at the strongest preset that ships. Inventory every item in every judged view and fix the largest gap in order: framing, light, content, materials, post. |
 | Scene data by eye | Place from the signed table and test each real bounding box against walls, floors and reserved zones. Every scene reads placements from one registry, one command rebuilds it with a diff, and a missing or mismatched bake stops it. |
 | A builder passing its own work | Use a separate reviewer agent that did not build the stage. |
 

@@ -746,10 +746,10 @@ cost, not the wait. Cut in this order:
    the matching normalisation, and render the judged cameras. This shows the
    lighting at the candidate density in minutes and costs no bake. Only when
    the author accepts the density does the full production bake run.
-3. **Geometry and pipelines.** Simplify and stage the overwrought meshes and
-   drop features that add pipelines. These cut the GPU's frame cost and the
-   pipeline build, and they shorten the staged set's arrival, not the first
-   view's download.
+3. **Geometry and pipelines.** Simplify and stage the overwrought meshes, and
+   build the pipelines of later features after the first frame. These cut the
+   GPU's frame cost and the first pipeline build, and they shorten the staged
+   set's arrival, not the first view's download.
 4. **The runtime split.** Give the first view its own texture group and load
    every other model in a later group, instantiated hidden and shown once its
    pipelines are warm and its maps are on the GPU. This is what lets a scene
@@ -1064,7 +1064,10 @@ surface detail.
     contact shadows); occlusion of the indirect light (baked occlusion in the
     floor's light map, and screen-space occlusion for what moves); specular
     occlusion, so a cubemap does not glow in the gap; and, for a wall object,
-    a light above it. Apply ambient occlusion to indirect light only. Unreal
+    a light above it. Apply ambient occlusion to indirect light only. The
+    [small shadows](techniques.md#shadow-and-contact) in joints and cracks (S5)
+    are the exception: they come from the material's own occlusion map and the
+    light's direction. Unreal
     offers distance-field occlusion as an option for moving props: it is
     "fully dynamic" and "can be used with precomputed lighting". Static props
     rest on "precomputed lighting to make objects feel grounded", with contact
@@ -1619,6 +1622,11 @@ first frame to them. The budget is a pass line, not a range: the declared
 first view meets it, or an item leaves the first view for the staged set with
 the author's recorded decision.
 
+**A budget never removes a technique.** Meet it, here and in every later gate,
+with lighter assets, levels of detail and later loading. Only the measured
+[switch-off order](techniques.md#switch-off-only-at-run-time) takes a technique
+off a device.
+
 The reference device is a mid-range Android phone of the Pixel 8a class: 8 GB
 of RAM, Chrome, a 2400 by 1080 screen and the engine's low preset. The
 reference network is 20 Mbit/s, with a 10 Mbit/s floor. Measure a production
@@ -1778,9 +1786,9 @@ measurement.
 - **The smallest readable feature** covers at least 3 texels, because block
   compression needs 3 to 4 for a crisp edge, and at least 2 screen pixels at
   the closest normal distance.
-- **One detail layer is the engine norm.** Keep a detail layer only if it
-  changes the surface's contrast at the play camera measurably, with the layer
-  on and off.
+- **Every near surface has a detail layer;** one is the engine norm. When the
+  surface's contrast at the play camera measures the same with the layer on and
+  off, correct its scale or strength.
 
 ### Tiling scans need real-scale UVs or world-aligned projection
 
@@ -1915,10 +1923,10 @@ base shape, finish and repair, bake albedo, roughness, normal and occlusion at
 the density the standard fixes, cut levels of detail, encode for the engine.
 
 **The gate, and it is the one that matters:** render the game mesh in the
-approval board's light, at the game camera's distance, at the shipped preset,
-and compare it with the item's crop. Silhouette overlap, colour difference,
-and how the surface answers the light. A model that only looks right under a
-studio light goes back.
+approval board's light, at the game camera's distance, at the strongest preset
+that ships, and compare it with the item's crop. Silhouette overlap, colour
+difference, and how the surface answers the light. A model that only looks
+right under a studio light goes back.
 
 ### Lift the painted shadow in a generated colour map
 
@@ -2579,10 +2587,10 @@ lens), neutral until now. Before the measurements, [prove each
 technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the plan
 draws, substitutes included, with an on and an off capture, or its named check.
 An effect that a preset or a misspelt setting turned off leaves no error, only a
-flatter picture. Then a reviewer answers the
-[frame checklist](techniques.md#the-frame-checklist) for each judged view.
-Last, measure the [switch-off
-order](techniques.md#switch-off-only-at-run-time) on each class of device.
+flatter picture. Next, measure the [switch-off
+order](techniques.md#switch-off-only-at-run-time) on each class of device. Then
+a reviewer answers the [frame checklist](techniques.md#the-frame-checklist) for
+each judged view, with the views on the lowest preset beside them.
 
 - Render the judged cameras at the strongest preset that ships, with the
   automatic quality control locked, headless, at a pinned viewport, from the
@@ -2755,6 +2763,9 @@ clearing both payloads or disabling the map, not by retuning lights.
 
 Composition, colour, grade and the photoreal checks are in
 [craft](craft.md#composition-colour-and-grade).
+
+No final target is signed while an `engine lacks it` row of the technique plan
+is open: the technique is built, or the author has signed the row with a date.
 
 The final target for each judged view is painted from the parity render, so it
 agrees with the scene by construction.
@@ -2994,7 +3005,7 @@ and the risk.
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
 | Exposed coincident surfaces | 0 exposed coplanar or near-coplanar visible triangle pairs at the judged and play cameras, inside one model and across objects | 3 | Coplanar faces fight at every depth precision; risk: a hidden pair needs an occlusion check, not a box test; negative control: two coincident quads | synthesis |
-| Technique plan | Every technique id is in the plan with a status, and a `leave out` row names a subject that the scene lacks; every `use` row names its engine setting; every row that draws something has an on/off pair that differs where the row says, or the named check where the technique has no off state | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
+| Technique plan | Every technique id is in the plan with a status, and a `leave out` row names a subject that the scene lacks; every `use` row names its engine setting; every row that draws something has an on/off pair that differs where the row says, or the named check where the technique has no off state; at stages 5 and 6, 0 open `engine lacks it` rows without the author's dated signature | 0b, 5, 6 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
 | Switch-off order | Every technique that a preset lowers or switches off has its frame time before and after, measured on that class of device, and each step before it was taken first | 5, 6 | A cost guessed beforehand removes work that the device can carry; risk: a hot device or a busy computer gives a false time; negative control: a step that saves nothing | synthesis |
 | Frame checklist | No `no` left open in any judged view, answered by a reviewer who did not build the scene | 5 | It asks if the frame is good, where a comparison asks only if it changed; risk: `cannot tell` read as a pass; negative control: a frame with contact shadows off | synthesis |
 | Surface separation and decals | Every close surface pair is separated by more than the depth precision of the worst supported path, or biased; blended decals write no depth | 2, 3 | A thin gap resolves on the best path and fails on the worst; risk: depth bias is set when the material is created; negative control: a coplanar decal | synthesis |
@@ -3017,13 +3028,13 @@ and the risk.
 | Metric contract | The golden values reproduced within 1%; a stored report re-measures within 1% | all | One definition per number; risk: none | synthesis |
 | Clipped highlights | Under 0.5% of pixels, leaving out fixtures and sky | 6 | A starting value; risk: a bright scene may want more | synthesis |
 | Post effects | Vignette 0.5 stop or less at the corner on flat grey; colour fringe 1 px or less at the corner at 1080p; grain 2 sRGB codes RMS or less at mid-grey | 6 | Engine sliders do not transfer, so the effect is measured; risk: these are taste, made measurable | synthesis |
-| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 1, 5, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
+| Bloom | Threshold off; one small spread for every scene, never tuned per shot | 5, 6 | Bloom spreads light from each bright point; risk: one spread may suit one lens look only | synthesis |
 | Blind test panel | At least 15 observers for a formal result, none of whom worked on the scene; fewer is informal | 6 | ITU-R BT.500, a television method used here by analogy | primary |
 | Blind test result | Pooled d prime 0.5 or less, with the upper 95% bound 1.0 or less | 6 | Chance alone fails one of three guessing artists 87.5% of the time; risk: observers who know the scene are biased | synthesis |
 
 ## The harness
 
-Five small tools, built once per project and reused for every scene. The
+Eight small tools, built once per project and reused for every scene. The
 measuring is the skill's own script; the rest are per project.
 
 | Tool | What it does |
@@ -3031,6 +3042,9 @@ measuring is the skill's own script; the rest are per project.
 | Measure | `tools/measure_frame.py`: every frame number, by the contract and its golden set |
 | Camera fit | Recovers a camera from landmarks, fits each concept to its judged camera, and checks a repaint's geometry |
 | Render compare | Renders the judged cameras headless at the pinned size, then calls the measure tool |
+| On and off captures | Draws one judged view with a named technique on and then off, with nothing else changed |
+| Picture comparison | The perceptual number and difference map of two aligned captures |
+| Frame times | Runs the shipped build on each class of device and records the frame time with a step of the switch-off order on and off |
 | Material board | The calibration board and the material samples in the engine |
 | Reference store | The signed sheets, the signed targets, the approved frames and their reports, with a regression check |
 
