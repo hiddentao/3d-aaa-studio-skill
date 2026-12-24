@@ -384,17 +384,21 @@ until the test passes.
 
 **41. Give every scene a technique plan before the mock-up.** Name the scene's
 kinds (interior, outdoor, night, plants, water, cloth, far, moving sun, fast,
-people). `3d-aaa-studio/references/techniques.md` lists the main rendering
-techniques with the kinds that make them core. Give each core technique a row in
-the scene plan: `use` with its engine setting, read from the engine's current
-documentation; `fallback` with its substitute; or `leave out` with a reason from
-the scene. A row adds no item that the pictures lack. Over the frame budget,
-lower a technique's resolution, distance or count before you drop it; dropping
-one that the scene does show is the author's recorded decision. Prepare the art
-for each row at the stage it names. At parity, prove every `use` row with two
-captures, on and off, or a named check, because a misspelt or disabled effect
-gives no error, and have a separate reviewer answer the reference's
-twenty-question frame checklist for each judged view.
+people) and its other subjects. `3d-aaa-studio/references/techniques.md` lists
+the rendering techniques with the subject that calls for each. No technique is
+optional: when its subject is in the scene, build it. Give every technique a
+status in the scene plan: `use` with its engine setting, read from the engine's
+current documentation; `engine lacks it` with the nearest thing drawn now and
+what must be built; `platform lacks it` with the missing feature and the
+substitute; `leave out` with the subject that the scene lacks, never with cost,
+time or taste; or `author's no` with the written decision. A row adds no item
+that the pictures lack. Prepare the art for each row at the stage it names. At
+parity, prove every row that draws something with two captures, on and off, or a
+named check, because a misspelt or disabled effect gives no error, and have a
+separate reviewer answer the reference's twenty-question frame checklist for
+each judged view. Ship with everything on. Only a device whose measured frame
+rate requires it lowers a technique's settings and then switches it off, at run
+time, in the plan's written order: what viewers miss least goes first.
 
 **42. Diagnose a wrong picture before you change it.** Compare before and
 after from the same camera, enlarged, from several sides, in every lighting

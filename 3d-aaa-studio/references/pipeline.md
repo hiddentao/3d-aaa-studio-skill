@@ -509,7 +509,7 @@ holds the method, the plan template and the review loop; the rules are:
   the author. Never substitute a guess or an approximate number.
 - **Plan the rendering techniques with the contents.** The plan holds a
   [technique plan](techniques.md#the-technique-plan), and no mock-up starts
-  while a technique that is core for the scene has no row.
+  while a technique id is missing from it.
 - **Exact specification and exact inventory of the plan.** The scene plan is
   an exact inventory and specification of everything in the scene under the
   hard rule in
@@ -1030,7 +1030,8 @@ surface detail.
    stops per metre at a distance of d metres, so about 2.9 stops a metre at
    1 m, 1 at 3 m and 0.5 at 6 m. Add bounce, which is nearly even, and a wall
    far from every source reads as an even wash. Areas the plan marks dark get
-   no source. Turn shadows off on the small sources to save cost.
+   no source. A small source casts no shadow when no judged view would show
+   it.
 6. **Bake the static shadows of wall objects.** A frame, a shelf or a lamp on a
    wall casts a shadow line about a centimetre soft: a 15 cm shade 0.5 m away,
    over an object 5 cm off the wall, gives a penumbra of about 1.5 cm. Bake
@@ -2576,13 +2577,16 @@ as a hang. Other targets keep the rules that apply to them.
 Turn on the finish that the technique plan names (bloom, grade, sharpening and
 lens), neutral until now. Before the measurements, [prove each
 technique](techniques.md#prove-each-technique-on-the-drawn-frame) that the plan
-marks `use` with an on and an off capture, or its named check. An effect that a
-preset or a misspelt option turned off leaves no error, only a flatter picture.
-Then a reviewer answers the [frame checklist](techniques.md#the-frame-checklist)
-for each judged view.
+draws, substitutes included, with an on and an off capture, or its named check.
+An effect that a preset or a misspelt setting turned off leaves no error, only a
+flatter picture. Then a reviewer answers the
+[frame checklist](techniques.md#the-frame-checklist) for each judged view.
+Last, measure the [switch-off
+order](techniques.md#switch-off-only-at-run-time) on each class of device.
 
-- Render the judged cameras at the shipped preset, headless, at a pinned
-  viewport, from the frozen and baked scene.
+- Render the judged cameras at the strongest preset that ships, with the
+  automatic quality control locked, headless, at a pinned viewport, from the
+  frozen and baked scene.
 - **Draw the judged frames on the real GPU.** A headless browser defaults to
   a software rasteriser: Playwright's headless Chromium starts with
   SwiftShader, exposes no WebGPU adapter, and an engine falls back to WebGL2
@@ -2743,9 +2747,9 @@ clearing both payloads or disabling the map, not by retuning lights.
 - **Turn on the effects the engine offers before blaming the assets.** Bloom,
   occlusion, reflections and grading are commonly off by default, and they
   change how the same asset reads.
-- **Favouring fidelity over performance is a decision, not a default.** Choose
-  what matches, then measure the cost and decide. State that choice to whoever
-  owns the budget.
+- **Fidelity is the default, and speed is measured.** Draw what matches first.
+  When a device then misses its frame rate, follow the [switch-off
+  order](techniques.md#switch-off-only-at-run-time).
 
 ## Stage 6: final targets and verification
 
@@ -2990,7 +2994,8 @@ and the risk.
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
 | Exposed coincident surfaces | 0 exposed coplanar or near-coplanar visible triangle pairs at the judged and play cameras, inside one model and across objects | 3 | Coplanar faces fight at every depth precision; risk: a hidden pair needs an occlusion check, not a box test; negative control: two coincident quads | synthesis |
-| Technique plan | Every technique that is core for the scene's kinds has a row with a status; every `use` row names its engine setting and has an on/off pair that differs where the row says, or the named check where the technique has no off state | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
+| Technique plan | Every technique id is in the plan with a status, and a `leave out` row names a subject that the scene lacks; every `use` row names its engine setting; every row that draws something has an on/off pair that differs where the row says, or the named check where the technique has no off state | 0b, 5 | A setting that does nothing gives no error; risk: a pair with something else changed; negative control: a misspelt option, whose pair is identical | synthesis |
+| Switch-off order | Every technique that a preset lowers or switches off has its frame time before and after, measured on that class of device, and each step before it was taken first | 5, 6 | A cost guessed beforehand removes work that the device can carry; risk: a hot device or a busy computer gives a false time; negative control: a step that saves nothing | synthesis |
 | Frame checklist | No `no` left open in any judged view, answered by a reviewer who did not build the scene | 5 | It asks if the frame is good, where a comparison asks only if it changed; risk: `cannot tell` read as a pass; negative control: a frame with contact shadows off | synthesis |
 | Surface separation and decals | Every close surface pair is separated by more than the depth precision of the worst supported path, or biased; blended decals write no depth | 2, 3 | A thin gap resolves on the best path and fails on the worst; risk: depth bias is set when the material is created; negative control: a coplanar decal | synthesis |
 | Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing; the audit passes before the clay placement signature | 1, 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |

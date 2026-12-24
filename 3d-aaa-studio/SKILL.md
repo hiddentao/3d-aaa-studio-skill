@@ -77,17 +77,17 @@ output, gate and numbers, and one table of thresholds with the source of each.
 **Every scene gets a technique plan.** A forgotten technique shows only after
 the art that needed it is paid for. Before the mock-up:
 
-1. Name the scene's kinds: interior, outdoor, night, plants, water, cloth,
-   far, moving sun, fast, people.
-2. Open [techniques](references/techniques.md#the-technique-plan) and give
-   every technique that is core for those kinds a row: `use` with its engine
-   setting, `fallback` with its substitute, or `leave out` with a reason from
-   the scene. Cost alone is no reason: make it cheaper first.
-3. Read each setting in the engine's current documentation, never from
+1. Name the scene's kinds and other subjects, then give every id in
+   [techniques](references/techniques.md#the-technique-plan) a status. None is
+   optional: when its subject is in the scene, build it, or draw a named
+   substitute where the engine or platform lacks it.
+2. Read each setting in the engine's current documentation, never from
    memory, and prepare the art for it at the stage that the row names.
-4. At parity, prove each `use` row with an on and an off capture or its named
+3. At parity, prove each row that draws with an on and an off capture or its
    check; then a separate reviewer answers the
    [frame checklist](references/techniques.md#the-frame-checklist).
+4. Ship with everything on. Only a measured frame rate [switches one
+   off](references/techniques.md#switch-off-only-at-run-time), at run time.
 
 **Exact scene plan (hard, unviolable rule):** exact rows, no skipping, no
 approximations, no size limit, no change log in it. Read, measure and compare
@@ -187,10 +187,10 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 714 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3070 |
+| [scene-plan](references/scene-plan.md) | decomposing concept pictures into a reviewed 3D scene plan: structural members and joints, items, supports, density, light and shadow evidence, the plan template and the adversarial review loop | 719 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art and the scene plan, the mock-up review, materials, dressing, the bake, parity and final targets; spending triangles and textures by role; setting the first-frame budget; measuring frames by the metric contract; or looking up a gate and its source | 3075 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 592 |
-| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the scenes that need it, the art it needs and how it fails; the technique plan, the on/off proof and the frame checklist | 517 |
+| [techniques](references/techniques.md) | planning a scene or making one look better: the rendering techniques for light, shadow, sky and haze, reflections, surfaces, ground, plants, water, cloth, particles, distance, characters, lens and final image, with the subject that calls for each, the art it needs and how it fails; the technique plan, the run-time switch-off order, the on/off proof and the frame checklist | 645 |
 | [diagnosis](references/diagnosis.md) | looking at a frame that seems wrong, accepting a picture, or proving a rendering fix: common faults of light, buildings, ground, plants, water, cloth and lens with their causes, and the habits that keep a fix from moving the fault | 226 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

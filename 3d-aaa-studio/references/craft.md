@@ -422,9 +422,9 @@ Sections:
 - **Fade the cubemap by roughness.** Unreal mixes the cubemap with the light
   map's indirect diffuse, fully at roughness 0.3 and not at all below 0.1, to
   stop leaks in dark areas.
-- **Planar reflections cost a second scene render.** Budget for it: one demo
-  added 23 ms, a scene with precomputed light 1.67 ms. Keep them for water or
-  a mirror that the frame needs.
+- **Planar reflections draw the scene a second time.** One demo added 23 ms, a
+  scene with precomputed light 1.67 ms, so measure yours. Use them for each
+  flat mirror and still water, with few objects in the mirror pass.
 
 ## Composition, colour and grade
 

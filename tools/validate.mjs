@@ -132,9 +132,11 @@ for (const needed of ["Draw the bare frame", "tools/check_edit.py", "never overr
 // --- the technique catalogue: its rules, unique ids, and no reference to a
 // technique that is not in it ------------------------------------------------
 const techniquesRef = readFileSync(`${SKILL_DIR}/references/techniques.md`, "utf8");
-for (const needed of ["The technique plan", "one row for each technique", "cost alone is not a reason",
-  "make a technique cheaper before you drop it", "never from memory", "with the technique on and then off",
-  "The frame checklist"]) {
+const TECHNIQUE_STATUSES = ["`use`", "`engine lacks it`", "`platform lacks it`", "`leave out`", "`author's no`"];
+for (const needed of ["The technique plan", "no technique in this file is optional",
+  "`leave out` has one valid reason: nothing to act on", "Switch off only at run time",
+  "The scene ships with every planned technique on", "Lower before you switch off", "Measure on the device",
+  "never from memory", "with the technique on and then off", "The frame checklist", ...TECHNIQUE_STATUSES]) {
   check(techniquesRef.replace(/\s+/g, " ").includes(needed), `references/techniques.md is missing the technique plan item "${needed}"`);
 }
 check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.md: the technique plan is not one of the plan's parts");
@@ -142,9 +144,22 @@ check(scenePlanRef.includes("11. **Technique plan.**"), "references/scene-plan.m
 const techniqueIds = [...techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|/gm)].map((m) => m[1]);
 const known = new Set(techniqueIds);
 check(known.size === techniqueIds.length, "references/techniques.md: a technique id is used twice");
+// A technique is called for by a subject. A cell that calls one optional lets
+// an agent drop it, and an empty cell leaves the plan's author to guess.
+for (const [row, id] of techniquesRef.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^\| ([A-Z]\d{1,2}) \|.*$/gm)) {
+  const cells = row.split("|").slice(1, -1).map((c) => c.trim());
+  check(cells.length === 6 && cells.every(Boolean), `references/techniques.md: technique ${id} needs six filled cells`);
+  check(!/\boption(al)?\b/i.test(cells[3] ?? ""), `references/techniques.md: technique ${id} is marked as an option`);
+}
+// The plan's states are named in three files, and they must be the same ones.
+for (const status of TECHNIQUE_STATUSES) {
+  const plain = status.replaceAll("`", "");
+  check(scenePlanRef.replace(/\s+/g, " ").includes(plain), `references/scene-plan.md: the template lacks the technique status "${plain}"`);
+  check(readFileSync(`${root}/AGENTS.md`, "utf8").includes(status), `AGENTS.md: rule 41 lacks the technique status "${plain}"`);
+}
 const diagnosisRef = readFileSync(`${SKILL_DIR}/references/diagnosis.md`, "utf8");
 for (const [file, text] of [["techniques", techniquesRef], ["diagnosis", diagnosisRef]]) {
-  for (const [, id] of text.matchAll(/\b([LSARMGPWCEDNVF]\d{1,2})\b/g)) {
+  for (const [, id] of text.matchAll(/\b([LSARMGPWCEDNVFT]\d{1,2})\b/g)) {
     check(known.has(id), `references/${file}.md: names technique ${id}, which has no row`);
   }
 }

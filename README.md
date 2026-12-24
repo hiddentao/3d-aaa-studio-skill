@@ -48,10 +48,10 @@ Blender and the Tripo3D CLI.
    neighbours, materials and display detail, clusters, per-state lighting and
    shadow evidence, and open questions. A separate reviewer attacks the plan
    over rounds, with a soft cap of ten before the author rules on open
-   findings. The plan also holds the technique plan: which rendering
-   techniques the scene needs, such as bounce light, soft shadows, haze,
-   ground joins, wind and local exposure, and the engine setting for each. No
-   stand-in is built until the plan is signed.
+   findings. The plan also holds the technique plan: every rendering technique
+   that the scene has a subject for, such as bounce light, soft shadows, haze,
+   ground joins, wind and local exposure, and the engine setting for each. None
+   is optional. No stand-in is built until the plan is signed.
 2. **The mock-up review.** A true-size, low-fidelity mock-up from the signed
    plan and the one placement registry. An independent reviewer fails it
    against the concept pictures for structure, items and relative placement
@@ -66,7 +66,9 @@ Blender and the Tripo3D CLI.
    the light geometry, then bake and record the hashes of the sources.
 6. **Parity.** Measure the render against the concept on matched framing, and
    fix the scene rather than the picture. Prove each planned technique with an
-   on and an off capture, because a disabled effect gives no error.
+   on and an off capture, because a disabled effect gives no error. The scene
+   ships with all of them on; a device switches one off at run time only when
+   its measured frame rate requires it.
 7. **Final targets and verification.** Paint each target from the parity render
    for finish only, sign it, and store the frames and numbers.
 

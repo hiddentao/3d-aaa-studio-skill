@@ -409,12 +409,14 @@ with the crop, formula or ruling behind each value.
    part to the picture and region that shows it, and later to its mock-up id
    and its model. An item that no picture shows needs the author's recorded
    reason before it enters the registry.
-11. **Technique plan.** One row for each rendering technique that is core for
-   the scene's kinds, by the rules in
+11. **Technique plan.** One row for each rendering technique whose subject is
+   in the scene, by the rules in
    [techniques](techniques.md#the-technique-plan): its status, the engine
    setting or substitute, what the art must carry, and the stage that
-   prepares it. A core technique with no row is a missing item, and the plan
-   review fails it like any other.
+   prepares it. The techniques with nothing to act on are listed with the
+   missing subject. A technique id that the plan does not hold is a missing
+   item, and the plan review fails it like any other. The [switch-off
+   order](techniques.md#switch-off-only-at-run-time) stands under the table.
 
 ## Pose, contact and orientation
 
@@ -681,9 +683,12 @@ Source: scene-record.json; scene_record.py generates every marked block
 10. Provenance: plan id -> picture region -> registry id -> model
 <!-- scene-record:provenance -->
 <!-- /scene-record:provenance -->
-11. Technique plan: scene kinds, then id | technique | status (use, fallback,
-    leave out) | setting, substitute or reason | devices and loss | what the
-    art must carry | stage | proof
+11. Technique plan: scene kinds and other subjects, then id | technique |
+    status (use, engine lacks it, platform lacks it, leave out, author's no) |
+    setting, substitute or reason | devices and loss | what the art must
+    carry | stage | proof
+    Switch-off order: step | id | lower first | then switch off, and draw |
+    what the eye loses | device | frame time before and after
 ```
 
 `scene_record.py build` fills each pair of markers with its table. The items
